@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="JOKPE EDUTRK wave logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#4cc9f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="64" fill="url(#bg)"/>
+  <circle cx="186" cy="66" r="26" fill="#ffc93c"/>
+  <path d="M20 150 Q64 112 108 150 T196 150 T284 150 V236 H20 Z" fill="#2ec4a6"/>
+  <path d="M20 178 Q64 140 108 178 T196 178 T284 178 V236 H20 Z" fill="#fffaf2" opacity="0.9"/>
+  <path d="M20 206 Q64 168 108 206 T196 206 T284 206 V236 H20 Z" fill="#0e7490" opacity="0.8"/>
+  <text x="128" y="112" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="58" font-weight="900" fill="#fffaf2">VE</text>
+</svg>

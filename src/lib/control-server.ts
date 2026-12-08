@@ -1,0 +1,167 @@
+import { Prisma, Role } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import {
+  rankRegions,
+  type RankedRegion,
+  type RegionActivity,
+  type SchoolPerformance,
+} from "@/lib/control";
+
+const inviteInclude = {
+  inviter: { select: { name: true, emoji: true } },
+  invitee: { select: { name: true, emoji: true } },
+  region: { select: { name: true } },
+  district: { select: { name: true } },
+  circuit: { select: { name: true } },
+  school: { select: { name: true } },
+} as const;
+
+export type ControlInvite = Prisma.InviteGetPayload<{ include: typeof inviteInclude }>;
+
+export async function getControlRoomData() {
+  const now = new Date();
+  const since30 = new Date(now.getTime() - 30 * 86_400_000);
+  const since7 = new Date(now.getTime() - 7 * 86_400_000);
+  const startOfDay = new Date(now);
+  startOfDay.setUTCHours(0, 0, 0, 0);
+
+  const [
+    roleCounts,
+    regionCount,
+    districtCount,
+    circuitCount,
+    schoolCount,
+    activeToday,
+    pendingInvites,
+    announcementCount,
+    regionActivityRows,
+    schoolPerformance,
+    invites,
+    regions,
+    districts,
+    schools,
+    recentLogs,
+  ] = await Promise.all([
+    prisma.user.groupBy({ by: ["role"], _count: { _all: true } }),
+    prisma.region.count(),
+    prisma.district.count(),
+    prisma.circuit.count(),
+    prisma.school.count(),
+    prisma.user.count({ where: { lastLoginAt: { gte: startOfDay } } }),
+    prisma.invite.count({ where: { status: "PENDING", expiresAt: { gt: now } } }),
+    prisma.announcement.count(),
+    prisma.$queryRaw<RegionActivity[]>`
+      SELECT
+        r.id,
+        r.name,
+        (SELECT COUNT(*) FROM users u WHERE u."regionId" = r.id)::int AS "userCount",
+        (SELECT COUNT(*) FROM users u
+          WHERE u."regionId" = r.id AND u."lastLoginAt" >= ${since30})::int AS "activeUsers",
+        (SELECT COUNT(*) FROM game_plays gp
+          JOIN users u ON u.id = gp."userId"
+          WHERE u."regionId" = r.id AND gp."createdAt" >= ${since7})::int AS "gamePlays",
+        (SELECT COUNT(*) FROM scores sc
+          JOIN users u ON u.id = sc."studentId"
+          WHERE u."regionId" = r.id AND sc."updatedAt" >= ${since30})::int AS "recentScores",
+        (SELECT COUNT(*) FROM attendance a
+          JOIN users u ON u.id = a."studentId"
+          WHERE u."regionId" = r.id AND a.date >= ${since30}::date)::int AS "recentAttendance"
+      FROM regions r
+      ORDER BY r.name ASC
+    `,
+    prisma.$queryRaw<SchoolPerformance[]>`
+      SELECT
+        s.id,
+        s.name,
+        r.name AS "regionName",
+        AVG(sc.value)::float AS "average",
+        COUNT(sc.id)::int AS "marks"
+      FROM schools s
+      JOIN circuits c ON c.id = s."circuitId"
+      JOIN districts d ON d.id = c."districtId"
+      JOIN regions r ON r.id = d."regionId"
+      JOIN classes cl ON cl."schoolId" = s.id
+      JOIN scores sc ON sc."classId" = cl.id
+      GROUP BY s.id, s.name, r.name
+      HAVING COUNT(sc.id) >= 3
+      ORDER BY "average" DESC, "marks" DESC
+      LIMIT 8
+    `,
+    prisma.invite.findMany({
+      include: inviteInclude,
+      orderBy: { createdAt: "desc" },
+      take: 200,
+    }),
+    prisma.region.findMany({
+      include: { _count: { select: { districts: true, users: true } } },
+      orderBy: { name: "asc" },
+    }),
+    prisma.district.findMany({
+      include: {
+        region: { select: { name: true } },
+        _count: { select: { circuits: true, schools: true, users: true } },
+      },
+      orderBy: { name: "asc" },
+    }),
+    prisma.school.findMany({
+      include: {
+        circuit: { select: { name: true } },
+        district: { select: { name: true } },
+        _count: { select: { users: true, classes: true } },
+      },
+      orderBy: { name: "asc" },
+    }),
+    prisma.auditLog.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 8,
+      select: {
+        id: true,
+        actorName: true,
+        action: true,
+        summary: true,
+        createdAt: true,
+      },
+    }),
+  ]);
+
+  const countByRole: Record<string, number> = {};
+  for (const row of roleCounts) countByRole[row.role] = row._count._all;
+
+  const ranking = rankRegions(regionActivityRows);
+  const mostActiveRegion = ranking.find((row) => row.activity > 0) ?? null;
+  const topRegions = ranking.slice(0, 7);
+  const pendingRegions = regions.filter((region) => !region.approved);
+  const suspendedAreas =
+    regions.filter((region) => region.suspendedAt || !region.approved).length +
+    districts.filter((district) => district.suspendedAt).length +
+    schools.filter((school) => school.suspendedAt).length;
+
+  return {
+    now,
+    totals: {
+      regions: regionCount,
+      districts: districtCount,
+      circuits: circuitCount,
+      schools: schoolCount,
+      teachers: countByRole[Role.TEACHER] ?? 0,
+      students: countByRole[Role.STUDENT] ?? 0,
+      parents: countByRole[Role.PARENT] ?? 0,
+      users: roleCounts.reduce((sum: number, row) => sum + row._count._all, 0),
+      activeToday,
+      pendingInvites,
+      announcements: announcementCount,
+      suspendedAreas,
+    },
+    regionActivity: ranking,
+    topRegions,
+    mostActiveRegion,
+    schoolPerformance,
+    bestSchool: schoolPerformance[0] ?? null,
+    invites,
+    regions,
+    districts,
+    schools,
+    pendingRegions,
+    recentLogs,
+  };
+}

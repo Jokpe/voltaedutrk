@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A school garden with tall plants and flowers">
+  <rect width="800" height="600" fill="#fff4c9"/>
+  <circle cx="120" cy="100" r="52" fill="#ffc93c"/>
+  <path d="M0 340 Q200 280 400 340 T800 340 V600 H0 Z" fill="#2ec4a6"/>
+  <g stroke="#20244a" stroke-width="10" stroke-linecap="round">
+    <path d="M200 520 V300" stroke="#15803d"/>
+    <path d="M400 540 V250" stroke="#15803d"/>
+    <path d="M600 520 V330" stroke="#15803d"/>
+    <path d="M200 360 q-80 -40 -90 -110 q80 20 90 110Z" fill="#4ade80"/>
+    <path d="M200 400 q80 -40 90 -110 q-80 20 -90 110Z" fill="#4ade80"/>
+    <path d="M400 320 q-90 -50 -100 -130 q90 25 100 130Z" fill="#4ade80"/>
+    <path d="M400 380 q90 -50 100 -130 q-90 25 -100 130Z" fill="#4ade80"/>
+    <path d="M600 390 q-80 -40 -90 -110 q80 20 90 110Z" fill="#4ade80"/>
+    <path d="M600 430 q80 -40 90 -110 q-80 20 -90 110Z" fill="#4ade80"/>
+  </g>
+  <g stroke="#20244a" stroke-width="9">
+    <circle cx="200" cy="280" r="32" fill="#ff6fa5"/>
+    <circle cx="400" cy="225" r="38" fill="#7c5cff"/>
+    <circle cx="600" cy="310" r="30" fill="#ff8a4c"/>
+  </g>
+</svg>

@@ -1,0 +1,661 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  REGION_ADMIN
+  DISTRICT_ADMIN
+  CIRCUIT_ADMIN
+  SCHOOL_ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum Term {
+  FIRST
+  SECOND
+  THIRD
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  DEACTIVATED
+  EXPIRED
+}
+
+/// One automatically generated public website per area level.
+enum SiteLevel {
+  REGION
+  DISTRICT
+  CIRCUIT
+  SCHOOL
+}
+
+/// Developer-published learning resource types.
+enum ResourceKind {
+  AUDIO
+  VIDEO
+  PDF
+  PHOTO
+  QUIZ
+  LINK
+}
+
+/// Broad Ghanaian class bands used to target resources at learners.
+enum ClassBand {
+  KG
+  PRIMARY
+  JHS
+  SHS
+}
+
+model Region {
+  id              String         @id @default(cuid())
+  name            String         @unique
+  code            String         @unique
+  /// New regions can be queued by the Developer and switched on in the Control Room.
+  approved        Boolean        @default(true)
+  /// A suspended area keeps its data, but its people cannot sign in or use the app.
+  suspendedAt     DateTime?
+  suspendedReason String?
+  createdAt       DateTime       @default(now())
+  districts       District[]
+  users           User[]         @relation("UserRegion")
+  announcements   Announcement[]
+  invites         Invite[]       @relation("InviteRegion")
+  siteContent     SiteContent?   @relation("SiteRegion")
+
+  @@index([approved])
+  @@map("regions")
+}
+
+model District {
+  id              String         @id @default(cuid())
+  name            String
+  code            String         @unique
+  regionId        String
+  region          Region         @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  suspendedAt     DateTime?
+  suspendedReason String?
+  circuits        Circuit[]
+  schools         School[]
+  users           User[]         @relation("UserDistrict")
+  announcements   Announcement[]
+  invites         Invite[]       @relation("InviteDistrict")
+  siteContent     SiteContent?   @relation("SiteDistrict")
+
+  @@unique([regionId, name])
+  @@index([regionId])
+  @@map("districts")
+}
+
+model Circuit {
+  id            String         @id @default(cuid())
+  name          String
+  code          String         @unique
+  districtId    String
+  district      District       @relation(fields: [districtId], references: [id], onDelete: Cascade)
+  schools       School[]
+  users         User[]         @relation("UserCircuit")
+  announcements Announcement[]
+  invites       Invite[]       @relation("InviteCircuit")
+  siteContent   SiteContent?   @relation("SiteCircuit")
+
+  @@unique([districtId, name])
+  @@index([districtId])
+  @@map("circuits")
+}
+
+model School {
+  id              String         @id @default(cuid())
+  name            String
+  code            String         @unique
+  circuitId       String
+  circuit         Circuit        @relation(fields: [circuitId], references: [id], onDelete: Cascade)
+  districtId      String?
+  district        District?      @relation(fields: [districtId], references: [id], onDelete: SetNull)
+  suspendedAt     DateTime?
+  suspendedReason String?
+  classes         SchoolClass[]
+  users         User[]         @relation("UserSchool")
+  subjects      Subject[]
+  assignments   Assignment[]
+  resources     Resource[]
+  announcements Announcement[]
+  invites       Invite[]       @relation("InviteSchool")
+  timetable     TimetableEntry[]
+  siteContent   SiteContent?   @relation("SiteSchool")
+  createdAt     DateTime       @default(now())
+
+  @@index([circuitId])
+  @@map("schools")
+}
+
+model SchoolClass {
+  id           String        @id @default(cuid())
+  name         String
+  level        String
+  schoolId     String
+  school       School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  students     User[]        @relation("UserClass")
+  teachers     TeacherClass[]
+  scores       Score[]
+  attendances  Attendance[]
+  assignments  Assignment[]
+  resources    Resource[]
+  enrollments  Enrollment[]
+  subjectLinks ClassSubject[]
+  timetable    TimetableEntry[]
+  createdAt    DateTime      @default(now())
+
+  @@unique([schoolId, name])
+  @@index([schoolId])
+  @@map("classes")
+}
+
+model TeacherClass {
+  id        String      @id @default(cuid())
+  teacherId String
+  classId   String
+  teacher   User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@unique([teacherId, classId])
+  @@map("teacher_classes")
+}
+
+model Subject {
+  id          String       @id @default(cuid())
+  name        String
+  code        String       @unique
+  emoji       String       @default("📘")
+  schoolId    String?
+  school      School?      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  scores      Score[]
+  assignments Assignment[]
+  classLinks  ClassSubject[]
+  timetable   TimetableEntry[]
+  resources   Resource[]
+
+  @@map("subjects")
+}
+
+/// A subject taught to a class, optionally with its own teacher.
+model ClassSubject {
+  id        String      @id @default(cuid())
+  classId   String
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId String
+  subject   Subject     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacherId String?
+  teacher   User?       @relation("ClassSubjectTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+
+  @@unique([classId, subjectId])
+  @@index([classId])
+  @@map("class_subjects")
+}
+
+/// One weekly lesson slot. Everything is tied to a class AND a school.
+model TimetableEntry {
+  id        String      @id @default(cuid())
+  schoolId  String
+  school    School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  classId   String
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId String
+  subject   Subject     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacherId String?
+  teacher   User?       @relation("TimetableTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+  dayOfWeek Int
+  period    Int
+  startTime String
+  endTime   String
+
+  @@unique([classId, dayOfWeek, period])
+  @@index([schoolId])
+  @@map("timetable")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  name            String
+  email           String           @unique
+  passwordHash    String
+  role            Role
+  phone           String?
+  emoji           String           @default("🙂")
+  active          Boolean          @default(true)
+  regionId        String?
+  region          Region?          @relation("UserRegion", fields: [regionId], references: [id], onDelete: SetNull)
+  districtId      String?
+  district        District?        @relation("UserDistrict", fields: [districtId], references: [id], onDelete: SetNull)
+  circuitId       String?
+  circuit         Circuit?         @relation("UserCircuit", fields: [circuitId], references: [id], onDelete: SetNull)
+  schoolId        String?
+  school          School?          @relation("UserSchool", fields: [schoolId], references: [id], onDelete: SetNull)
+  classId         String?
+  class           SchoolClass?     @relation("UserClass", fields: [classId], references: [id], onDelete: SetNull)
+  createdAt       DateTime         @default(now())
+  lastLoginAt     DateTime?
+
+  teacherClasses  TeacherClass[]
+  classSubjects   ClassSubject[]   @relation("ClassSubjectTeacher")
+  timetable       TimetableEntry[] @relation("TimetableTeacher")
+  scoresGiven     Score[]          @relation("ScoreTeacher")
+  attendanceTaken Attendance[]     @relation("AttendanceTeacher")
+  assignmentsMade Assignment[]     @relation("AssignmentTeacher")
+  resourcesAdded  Resource[]       @relation("ResourceUploader")
+  resourceLikes   ResourceLike[]   @relation("ResourceLikes")
+  resourceComments ResourceComment[] @relation("ResourceComments")
+  announcements   Announcement[]   @relation("AnnouncementAuthor")
+  auditLogs       AuditLog[]       @relation("AuditActor")
+  children        ParentStudent[]  @relation("ParentChildren")
+  parents         ParentStudent[]  @relation("StudentParents")
+  scores          Score[]          @relation("ScoreStudent")
+  attendances     Attendance[]     @relation("AttendanceStudent")
+  submissions     Submission[]     @relation("SubmissionStudent")
+  studentProfile  Student?
+  teacherProfile  Teacher?
+  invitesSent     Invite[]         @relation("InvitesSent")
+  inviteReceived  Invite?          @relation("InviteAccepted")
+  gameProfile     GameProfile?
+  gamePlays       GamePlay[]
+
+  @@index([role])
+  @@index([schoolId])
+  @@index([regionId])
+  @@map("users")
+}
+
+/// Learner profile. `userId` is the auth identity and also the id used in scores/attendance.
+model Student {
+  id           String       @id @default(cuid())
+  userId       String       @unique
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  indexNumber  String?
+  enrollments  Enrollment[]
+  createdAt    DateTime     @default(now())
+
+  @@map("students")
+}
+
+/// Teacher profile linked 1:1 to the auth user.
+model Teacher {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  staffId   String?
+  createdAt DateTime @default(now())
+
+  @@map("teachers")
+}
+
+/// Which class a learner belongs to in a given academic year.
+model Enrollment {
+  id         String      @id @default(cuid())
+  studentId  String
+  student    Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  classId    String
+  class      SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  year       Int
+  active     Boolean     @default(true)
+  enrolledAt DateTime    @default(now())
+
+  @@unique([studentId, classId, year])
+  @@index([classId, year])
+  @@map("enrollments")
+}
+
+/// A signed invitation that lets a new admin register straight into their
+/// parent's area. The token is the secret: /join/<role>/<TOKEN>.
+model Invite {
+  id         String       @id @default(cuid())
+  token      String       @unique
+  role       Role
+  status     InviteStatus @default(PENDING)
+  email      String?
+  message    String?
+  regionId   String?
+  region     Region?      @relation("InviteRegion", fields: [regionId], references: [id], onDelete: SetNull)
+  districtId String?
+  district   District?    @relation("InviteDistrict", fields: [districtId], references: [id], onDelete: SetNull)
+  circuitId  String?
+  circuit    Circuit?     @relation("InviteCircuit", fields: [circuitId], references: [id], onDelete: SetNull)
+  schoolId   String?
+  school     School?      @relation("InviteSchool", fields: [schoolId], references: [id], onDelete: SetNull)
+  classIds   String[]     @default([])
+  inviterId  String
+  inviter    User         @relation("InvitesSent", fields: [inviterId], references: [id], onDelete: Cascade)
+  inviteeId  String?      @unique
+  invitee    User?        @relation("InviteAccepted", fields: [inviteeId], references: [id], onDelete: SetNull)
+  createdAt  DateTime     @default(now())
+  expiresAt  DateTime
+  acceptedAt DateTime?
+
+  @@index([inviterId])
+  @@index([status])
+  @@map("invites")
+}
+
+model ParentStudent {
+  id        String @id @default(cuid())
+  parentId  String
+  studentId String
+  parent    User   @relation("ParentChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  student   User   @relation("StudentParents", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([parentId, studentId])
+  @@map("parent_students")
+}
+
+model Score {
+  id        String      @id @default(cuid())
+  studentId String
+  student   User        @relation("ScoreStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  classId   String
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId String
+  subject   Subject     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacherId String
+  teacher   User        @relation("ScoreTeacher", fields: [teacherId], references: [id])
+  term      Term
+  year      Int
+  /// 30% of the final mark, entered by the teacher.
+  classwork Float?
+  /// 70% of the final mark, entered by the teacher.
+  exam      Float?
+  /// Weighted total = classwork * 0.3 + exam * 0.7.
+  value     Float
+  updatedAt DateTime    @updatedAt
+
+  @@unique([studentId, subjectId, term, year])
+  @@index([classId, term, year])
+  @@map("scores")
+}
+
+model Attendance {
+  id        String           @id @default(cuid())
+  studentId String
+  student   User             @relation("AttendanceStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  classId   String
+  class     SchoolClass      @relation(fields: [classId], references: [id], onDelete: Cascade)
+  date      DateTime         @db.Date
+  status    AttendanceStatus @default(PRESENT)
+  note      String?
+  teacherId String
+  teacher   User             @relation("AttendanceTeacher", fields: [teacherId], references: [id])
+  createdAt DateTime         @default(now())
+
+  @@unique([studentId, date])
+  @@index([classId, date])
+  @@map("attendance")
+}
+
+model Assignment {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  dueDate     DateTime     @db.Date
+  classId     String
+  class       SchoolClass  @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId   String
+  subject     Subject      @relation(fields: [subjectId], references: [id])
+  teacherId   String
+  teacher     User         @relation("AssignmentTeacher", fields: [teacherId], references: [id])
+  schoolId    String
+  school      School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+
+  @@index([classId])
+  @@map("assignments")
+}
+
+model Submission {
+  id           String     @id @default(cuid())
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId    String
+  student      User       @relation("SubmissionStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  content      String
+  grade        Float?
+  submittedAt  DateTime   @default(now())
+
+  @@unique([assignmentId, studentId])
+  @@map("submissions")
+}
+
+model Resource {
+  id           String       @id @default(cuid())
+  title        String
+  description  String?
+  url          String?
+  emoji        String       @default("📚")
+  classId      String?
+  class        SchoolClass? @relation(fields: [classId], references: [id], onDelete: Cascade)
+  schoolId     String?
+  school       School?      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  kind         ResourceKind @default(LINK)
+  band         ClassBand?
+  subjectId    String?
+  subject      Subject?     @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  fileName     String?
+  mimeType     String?
+  sizeBytes    Int?
+  published    Boolean      @default(true)
+  uploadedById String
+  uploadedBy   User         @relation("ResourceUploader", fields: [uploadedById], references: [id])
+  likes        ResourceLike[]
+  comments     ResourceComment[]
+  quizQuestions QuizQuestion[]
+  createdAt    DateTime     @default(now())
+
+  @@index([band])
+  @@index([kind])
+  @@index([schoolId])
+  @@map("resources")
+}
+
+/// A learner's heart on a resource. One like per learner per resource.
+model ResourceLike {
+  id         String   @id @default(cuid())
+  resourceId String
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation("ResourceLikes", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([resourceId, userId])
+  @@index([resourceId])
+  @@map("resource_likes")
+}
+
+/// A friendly comment under a resource, visible to the learner community.
+model ResourceComment {
+  id         String   @id @default(cuid())
+  resourceId String
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation("ResourceComments", fields: [userId], references: [id], onDelete: Cascade)
+  body       String
+  createdAt  DateTime @default(now())
+
+  @@index([resourceId])
+  @@map("resource_comments")
+}
+
+/// A multiple-choice question belonging to a developer-created quiz resource.
+model QuizQuestion {
+  id          String   @id @default(cuid())
+  resourceId  String
+  resource    Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  prompt      String
+  options     Json
+  answerIndex Int
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([resourceId])
+  @@map("quiz_questions")
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  title       String
+  body        String
+  emoji       String   @default("📣")
+  authorId    String
+  author      User     @relation("AnnouncementAuthor", fields: [authorId], references: [id])
+  regionId    String?
+  region      Region?  @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  districtId  String?
+  district    District? @relation(fields: [districtId], references: [id], onDelete: Cascade)
+  circuitId   String?
+  circuit     Circuit? @relation(fields: [circuitId], references: [id], onDelete: Cascade)
+  schoolId    String?
+  school      School?  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@index([schoolId])
+  @@index([regionId])
+  @@map("announcements")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  actorName String
+  action    String
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+/// A public site is created automatically with every Region, District, Circuit
+/// and School. Exactly one of the four area ids is set, matching `level`.
+model SiteContent {
+  id                 String     @id @default(cuid())
+  level              SiteLevel
+  slug               String     @unique
+  regionId           String?    @unique
+  region             Region?    @relation("SiteRegion", fields: [regionId], references: [id], onDelete: Cascade)
+  districtId         String?    @unique
+  district           District?  @relation("SiteDistrict", fields: [districtId], references: [id], onDelete: Cascade)
+  circuitId          String?    @unique
+  circuit            Circuit?   @relation("SiteCircuit", fields: [circuitId], references: [id], onDelete: Cascade)
+  schoolId           String?    @unique
+  school             School?    @relation("SiteSchool", fields: [schoolId], references: [id], onDelete: Cascade)
+  logo               String?
+  heroPhoto          String?
+  tagline            String?
+  about              String?
+  headteacherName    String?
+  headteacherPhoto   String?
+  headteacherMessage String?
+  primaryColor       String     @default("#7c5cff")
+  accentColor        String     @default("#2ec4a6")
+  contactEmail       String?
+  contactPhone       String?
+  address            String?
+  published          Boolean    @default(true)
+  news               SiteNews[]
+  photos             SitePhoto[]
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@index([level])
+  @@map("site_content")
+}
+
+/// A news post on a public site. Written by the School Admin for school sites.
+model SiteNews {
+  id        String      @id @default(cuid())
+  siteId    String
+  site      SiteContent @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  emoji     String      @default("📰")
+  image     String?
+  published Boolean     @default(true)
+  createdAt DateTime    @default(now())
+
+  @@index([siteId])
+  @@map("site_news")
+}
+
+/// A gallery photo on a public site, uploaded from the School Admin dashboard.
+model SitePhoto {
+  id        String      @id @default(cuid())
+  siteId    String
+  site      SiteContent @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  url       String
+  caption   String?
+  createdAt DateTime    @default(now())
+
+  @@index([siteId])
+  @@map("site_photos")
+}
+
+/// The playful arcade games. XP from these games is separate from school marks.
+enum GameType {
+  DAILY_QUIZ
+  MEMORY_MATHS
+  SPELLING_BEE
+  SCIENCE_TRIVIA
+}
+
+/// One learner's arcade progress: XP, streak, chosen avatar and earned badges.
+model GameProfile {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  xp           Int       @default(0)
+  avatar       String    @default("🐣")
+  badges       String[]  @default([])
+  streak       Int       @default(0)
+  plays        Int       @default(0)
+  lastPlayedAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([xp])
+  @@map("game_profiles")
+}
+
+/// A finished game round. Daily-quiz rows carry a YYYY-MM-DD dayKey.
+model GamePlay {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      GameType
+  points    Int      @default(0)
+  correct   Int      @default(0)
+  total     Int      @default(0)
+  moves     Int      @default(0)
+  perfect   Boolean  @default(false)
+  dayKey    String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, game])
+  @@index([game, dayKey])
+  @@index([userId, createdAt])
+  @@map("game_plays")
+}

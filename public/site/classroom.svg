@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A bright classroom with desks and a chalkboard">
+  <rect width="800" height="600" fill="#fff4c9"/>
+  <rect x="0" y="440" width="800" height="160" fill="#ffc93c"/>
+  <rect x="90" y="70" width="620" height="270" rx="22" fill="#15803d" stroke="#20244a" stroke-width="16"/>
+  <g fill="#fffaf2" font-family="Nunito, Trebuchet MS, sans-serif" font-weight="900" text-anchor="middle">
+    <text x="400" y="170" font-size="52">A B C</text>
+    <text x="400" y="238" font-size="38">1 2 3</text>
+    <text x="400" y="296" font-size="30">Welcome!</text>
+  </g>
+  <g fill="#4cc9f0" stroke="#20244a" stroke-width="10">
+    <rect x="110" y="420" width="180" height="34" rx="14"/>
+    <rect x="310" y="420" width="180" height="34" rx="14"/>
+    <rect x="510" y="420" width="180" height="34" rx="14"/>
+  </g>
+  <g fill="#ff6fa5" stroke="#20244a" stroke-width="10">
+    <rect x="140" y="454" width="20" height="80" rx="8"/>
+    <rect x="250" y="454" width="20" height="80" rx="8"/>
+    <rect x="340" y="454" width="20" height="80" rx="8"/>
+    <rect x="450" y="454" width="20" height="80" rx="8"/>
+    <rect x="540" y="454" width="20" height="80" rx="8"/>
+    <rect x="650" y="454" width="20" height="80" rx="8"/>
+  </g>
+  <circle cx="150" cy="90" r="28" fill="#ffc93c" stroke="#20244a" stroke-width="10"/>
+</svg>

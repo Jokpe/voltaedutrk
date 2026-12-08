@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Children playing football on a green field">
+  <rect width="800" height="600" fill="#bdefff"/>
+  <circle cx="690" cy="90" r="46" fill="#ffc93c"/>
+  <rect x="0" y="260" width="800" height="340" fill="#2ec4a6"/>
+  <g stroke="#fffaf2" stroke-width="10" fill="none">
+    <line x1="0" y1="420" x2="800" y2="420"/>
+    <circle cx="400" cy="420" r="90"/>
+    <rect x="250" y="260" width="300" height="110"/>
+  </g>
+  <g stroke="#20244a" stroke-width="10">
+    <circle cx="250" cy="390" r="34" fill="#ff6fa5"/>
+    <rect x="220" y="422" width="60" height="80" rx="24" fill="#ff6fa5"/>
+    <circle cx="540" cy="380" r="34" fill="#7c5cff"/>
+    <rect x="510" y="412" width="60" height="88" rx="24" fill="#7c5cff"/>
+  </g>
+  <circle cx="405" cy="500" r="34" fill="#fffaf2" stroke="#20244a" stroke-width="10"/>
+  <path d="M405 468 l14 20 -14 20 -14 -20 Z" fill="#20244a"/>
+</svg>

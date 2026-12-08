@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playful: "Nunito";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fffaf2;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 201, 60, 0.18) 0, transparent 28%),
+    radial-gradient(circle at 88% 4%, rgba(124, 92, 255, 0.14) 0, transparent 30%),
+    radial-gradient(circle at 60% 95%, rgba(46, 196, 166, 0.12) 0, transparent 32%);
+  color: #20244a;
+  font-family: var(--font-playful), ui-rounded, "Nunito", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: #ffc93c;
+  color: #20244a;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(32, 36, 74, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

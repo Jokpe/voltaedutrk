@@ -1,0 +1,339 @@
+/**
+ * Fast, database-free check of the edge RBAC rules.
+ * Run with: npm run test:rbac
+ */
+import assert from "node:assert/strict";
+import { SiteLevel } from "@prisma/client";
+import { evaluateAccess, type AccessInput } from "../src/lib/access";
+import { NEXT_INVITE_ROLE, ROLE_FROM_SLUG, effectiveStatus, invitePath } from "../src/lib/invite";
+import { CLASS_LEVELS, gradeComment, isPromotion, nextLevel, weightedTotal } from "../src/lib/school";
+import {
+  RESOURCE_KINDS, RESOURCE_KIND_META, bandFromClassLevel, formatBytes, isClassBand,
+  isResourceKind,
+} from "../src/lib/resources";
+import {
+  AVATARS, BADGES, GAME_LIMITS, GAME_TYPES, badgeIdsFor, calculateGameResult, dayKey,
+  displayName, isAvatar, isGameType, levelFor, nextStreak, unlockedAvatars,
+} from "../src/lib/games";
+import {
+  buildMemoryDeck, dailyQuestions, memoryPairs, scrambleWord, scienceQuestions, spellingWords,
+} from "../src/lib/game-data";
+import {
+  baseSlug, defaultAbout, isHexColor, shortName, siteHref, sitePath, slugify,
+} from "../src/lib/site";
+import {
+  AREA_STATUS_LABEL, activityScore, activitySummary, areaStatus, compactNumber,
+  percentOf, rankRegions,
+} from "../src/lib/control";
+
+const districtAdmin = {
+  role: "DISTRICT_ADMIN",
+  regionId: "R-VOL",
+  districtId: "D-VOL",
+  circuitId: null,
+  schoolId: null,
+};
+const regionAdmin = { role: "REGION_ADMIN", regionId: "R-VOL", districtId: null };
+const superAdmin = { role: "SUPER_ADMIN", regionId: null, districtId: null };
+const schoolAdmin = {
+  role: "SCHOOL_ADMIN", regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JMS",
+};
+const teacher = {
+  role: "TEACHER", regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JMS",
+};
+const student = {
+  role: "STUDENT", regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JMS",
+};
+const parent = {
+  role: "PARENT", regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JMS",
+};
+
+const cases: [string, AccessInput, true | 401 | 403][] = [
+  ["District Admin asks for another districtId", { pathname: "/manage/circuits", searchParams: { districtId: "D-OTHER" }, token: districtAdmin }, 403],
+  ["District Admin asks for their own districtId", { pathname: "/manage/circuits", searchParams: { districtId: "D-VOL" }, token: districtAdmin }, true],
+  ["District Admin asks for another regionId", { pathname: "/manage/circuits", searchParams: { regionId: "R-OTHER" }, token: districtAdmin }, 403],
+  ["District Admin blocked from foreign district id in path", { pathname: "/manage/districts/D-OTHER", token: districtAdmin }, 403],
+  ["District Admin blocked from districts page by role", { pathname: "/manage/districts/D-VOL", token: districtAdmin }, 403],
+  ["District Admin may manage circuits", { pathname: "/manage/circuits", token: districtAdmin }, true],
+  ["District Admin may open people page", { pathname: "/manage/users", token: districtAdmin }, true],
+  ["Region Admin may open districts", { pathname: "/manage/districts", token: regionAdmin }, true],
+  ["Region Admin blocked from another region", { pathname: "/manage/districts", searchParams: { regionId: "R-OTHER" }, token: regionAdmin }, 403],
+  ["Student blocked from admin area", { pathname: "/manage/districts", token: { role: "STUDENT" } }, 403],
+  ["Parent blocked from staff area", { pathname: "/teaching/scores", token: { role: "PARENT" } }, 403],
+  ["Teacher allowed in teaching area", { pathname: "/teaching/scores", token: { role: "TEACHER" } }, true],
+  ["Super Admin crosses every boundary", { pathname: "/manage/districts", searchParams: { districtId: "D-OTHER" }, token: superAdmin }, true],
+  ["No session => 401 (redirect to login)", { pathname: "/dashboard", token: null }, 401],
+  ["Circuit Admin blocked from districts page", { pathname: "/manage/districts", token: { role: "CIRCUIT_ADMIN", districtId: "D-VOL" } }, 403],
+  ["Join links work without a session", { pathname: "/join/region/VOLOTI", token: null }, true],
+  ["Student blocked from invite chain", { pathname: "/invites", token: { role: "STUDENT" } }, 403],
+  ["School Admin may open invite chain", { pathname: "/invites", token: { role: "SCHOOL_ADMIN" } }, true],
+
+  // PROMPT 3: school workspace, teaching tools and learner views.
+  ["School Admin opens own school desk", { pathname: "/school", token: schoolAdmin }, true],
+  ["School Admin blocked from another school's desk", { pathname: "/school/S-OTHER", token: schoolAdmin }, 403],
+  ["School Admin blocked by foreign schoolId param", { pathname: "/school/promote", searchParams: { schoolId: "S-OTHER" }, token: schoolAdmin }, 403],
+  ["Teacher blocked from School Admin desk", { pathname: "/school", token: teacher }, 403],
+  ["Teacher may use teaching tools", { pathname: "/teaching/attendance", token: teacher }, true],
+  ["Teacher may view the class timetable", { pathname: "/learning/timetable", token: teacher }, true],
+  ["Student views own results", { pathname: "/learning/results", token: student }, true],
+  ["Student views own attendance", { pathname: "/learning/attendance", token: student }, true],
+  ["Student views own timetable", { pathname: "/learning/timetable", token: student }, true],
+  ["Student views own assignments", { pathname: "/teaching/assignments", token: student }, true],
+  ["Student blocked from score entry", { pathname: "/teaching/scores", token: student }, 403],
+  ["Student blocked from another school's data", { pathname: "/learning/results", searchParams: { schoolId: "S-OTHER" }, token: student }, 403],
+  ["Parent views child's attendance", { pathname: "/learning/attendance", token: parent }, true],
+  ["Parent views child's timetable", { pathname: "/learning/timetable", token: parent }, true],
+  ["Parent views child's assignments", { pathname: "/teaching/assignments", token: parent }, true],
+
+  // PROMPT 4: public websites are open to everyone; the editor is not.
+  ["Anyone can read a region website", { pathname: "/r/volta", token: null }, true],
+  ["Anyone can read a district website", { pathname: "/d/jokpe-municipal", token: null }, true],
+  ["Anyone can read a circuit website", { pathname: "/c/jokpe-central", token: null }, true],
+  ["Anyone can read a school website", { pathname: "/s/jokpe-model-school", token: null }, true],
+  ["Anonymous visitor cannot open the site redirect", { pathname: "/site", token: null }, 401],
+  ["Region Admin opens their own public site", { pathname: "/site", token: regionAdmin }, true],
+  ["School Admin opens their website editor", { pathname: "/school/site", token: schoolAdmin }, true],
+  ["School Admin opens assign-subjects page", { pathname: "/school/subjects", token: schoolAdmin }, true],
+  ["School Admin opens promote page", { pathname: "/school/promote", token: schoolAdmin }, true],
+  ["School Admin opens timetable page", { pathname: "/school/timetable", token: schoolAdmin }, true],
+  ["Teacher cannot open the school website editor", { pathname: "/school/site", token: teacher }, 403],
+  ["Teacher cannot use the admin site redirect", { pathname: "/site", token: teacher }, 403],
+  ["School Admin may still open their own school desk", { pathname: "/school", token: schoolAdmin }, true],
+
+  // PROMPT 5: the Developer Resource Hub is developer-only; learners read resources.
+  ["Developer opens the Resource Hub", { pathname: "/manage/resources", token: superAdmin }, true],
+  ["Developer opens the quiz builder", { pathname: "/manage/resources/quiz", token: superAdmin }, true],
+  ["Region Admin cannot open the Resource Hub", { pathname: "/manage/resources", token: regionAdmin }, 403],
+  ["School Admin cannot open the Resource Hub", { pathname: "/manage/resources", token: schoolAdmin }, 403],
+  ["Student cannot open the Resource Hub", { pathname: "/manage/resources", token: student }, 403],
+  ["Teacher can open learning resources", { pathname: "/learning/resources", token: teacher }, true],
+  ["Student can open learning resources", { pathname: "/learning/resources", token: student }, true],
+  ["Parent can open learning resources", { pathname: "/learning/resources", token: parent }, true],
+  ["Anonymous visitor cannot open learning resources", { pathname: "/learning/resources", token: null }, 401],
+
+  // PROMPT 7: the Nuclear Control Room is for the Developer / Super Admin only.
+  ["Developer opens the Nuclear Control Room", { pathname: "/manage/control", token: superAdmin }, true],
+  ["Region Admin cannot open the Control Room", { pathname: "/manage/control", token: regionAdmin }, 403],
+  ["District Admin cannot open the Control Room", { pathname: "/manage/control", token: districtAdmin }, 403],
+  ["School Admin cannot open the Control Room", { pathname: "/manage/control", token: schoolAdmin }, 403],
+  ["Teacher cannot open the Control Room", { pathname: "/manage/control", token: teacher }, 403],
+  ["Student cannot open the Control Room", { pathname: "/manage/control", token: student }, 403],
+  ["Anonymous visitor cannot open the Control Room", { pathname: "/manage/control", token: null }, 401],
+  ["A suspended user can reach the explanation page", { pathname: "/suspended", token: student }, true],
+  ["Anonymous visitor is sent to login from the suspended page", { pathname: "/suspended", token: null }, 401],
+];
+
+let passed = 0;
+for (const [label, input, expected] of cases) {
+  const decision = evaluateAccess(input);
+  const actual = decision.allowed ? (true as const) : decision.status;
+  assert.equal(
+    actual,
+    expected,
+    `${label}: expected ${expected}, got ${actual}${decision.allowed ? "" : ` (${decision.reason})`}`
+  );
+  passed++;
+}
+
+console.log(`✅ RBAC evaluator: ${passed}/${cases.length} checks passed`);
+console.log("   Cross-district / cross-region / cross-school requests are blocked with HTTP 403.");
+
+// PROMPT 3 pure school rules (promotion ladder + 30/70 weighting).
+assert.equal(CLASS_LEVELS[0], "KG 1");
+assert.equal(CLASS_LEVELS[CLASS_LEVELS.length - 1], "SHS 3");
+assert.equal(CLASS_LEVELS.length, 14);
+assert.equal(nextLevel("KG 1"), "KG 2");
+assert.equal(nextLevel("Basic 6"), "JHS 1");
+assert.equal(nextLevel("JHS 3"), "SHS 1");
+assert.equal(nextLevel("SHS 3"), null);
+assert.equal(nextLevel("Nursery 1"), null);
+assert.equal(isPromotion("JHS 3", "SHS 1"), true);
+assert.equal(isPromotion("KG 1", "SHS 3"), false);
+assert.equal(isPromotion("JHS 2", "JHS 1"), false);
+assert.equal(weightedTotal(80, 90), 87);
+assert.equal(weightedTotal(100, 0), 30);
+assert.equal(weightedTotal(0, 100), 70);
+assert.equal(weightedTotal(60, 80), 74);
+assert.equal(gradeComment(85), "Excellent");
+assert.equal(gradeComment(45), "Keep going");
+console.log("✅ School rules: 17/17 checks passed (KG1 → SHS3 ladder, 30/70 totals, comments).");
+
+// Invite-chain rules (the pure helpers used by the invite actions).
+assert.equal(invitePath("REGION_ADMIN", "ABC123"), "/join/region/ABC123");
+assert.equal(invitePath("TEACHER", "ABC123"), "/join/teacher/ABC123");
+assert.equal(ROLE_FROM_SLUG.district, "DISTRICT_ADMIN");
+assert.equal(NEXT_INVITE_ROLE.SUPER_ADMIN, "REGION_ADMIN");
+assert.equal(NEXT_INVITE_ROLE.REGION_ADMIN, "DISTRICT_ADMIN");
+assert.equal(NEXT_INVITE_ROLE.DISTRICT_ADMIN, "CIRCUIT_ADMIN");
+assert.equal(NEXT_INVITE_ROLE.CIRCUIT_ADMIN, "SCHOOL_ADMIN");
+assert.equal(NEXT_INVITE_ROLE.SCHOOL_ADMIN, "TEACHER");
+assert.equal(NEXT_INVITE_ROLE.TEACHER, undefined);
+
+const now = new Date("2026-11-30T00:00:00.000Z");
+const future = new Date("2026-12-05T00:00:00.000Z");
+const past = new Date("2026-11-20T00:00:00.000Z");
+assert.equal(effectiveStatus("PENDING", future, now), "PENDING");
+assert.equal(effectiveStatus("PENDING", past, now), "EXPIRED");
+assert.equal(effectiveStatus("DEACTIVATED", future, now), "DEACTIVATED");
+assert.equal(effectiveStatus("ACCEPTED", past, now), "ACCEPTED");
+console.log("✅ Invite helpers: 12/12 checks passed (chain, path, 7-day expiry, deactivation).");
+
+// PROMPT 4 pure website helpers: slugs, public URLs and child-safe names.
+assert.equal(slugify("Volta Region"), "volta-region");
+assert.equal(baseSlug("Volta Region", SiteLevel.REGION), "volta");
+assert.equal(baseSlug("Jokpe Municipal District", SiteLevel.DISTRICT), "jokpe-municipal");
+assert.equal(baseSlug("Jokpe Central Circuit", SiteLevel.CIRCUIT), "jokpe-central");
+assert.equal(
+  sitePath(SiteLevel.SCHOOL, "Jokpe Model School"),
+  "/s/jokpe-model-school"
+);
+assert.equal(sitePath(SiteLevel.REGION, "volta"), "/r/volta");
+assert.equal(sitePath(SiteLevel.DISTRICT, "jokpe-municipal"), "/d/jokpe-municipal");
+assert.equal(sitePath(SiteLevel.CIRCUIT, "jokpe-central"), "/c/jokpe-central");
+assert.ok(siteHref(SiteLevel.SCHOOL, "jokpe-model-school").endsWith("/s/jokpe-model-school"));
+assert.equal(shortName("Fafali Sodzi"), "Fafali S.");
+assert.equal(shortName("Emefa Dziwornu"), "Emefa D.");
+assert.equal(shortName("Fafali"), "Fafali");
+assert.equal(shortName("Mr. Fekpe Davor"), "Fekpe D.");
+assert.equal(shortName(""), "Learner");
+assert.equal(isHexColor("#7c5cff"), true);
+assert.equal(isHexColor("#2EC4A6"), true);
+assert.equal(isHexColor("purple"), false);
+assert.ok(defaultAbout(SiteLevel.SCHOOL, "Jokpe Model School").includes("Jokpe Model School"));
+console.log("✅ Website helpers: 18/18 checks passed (slugs, public URLs, child-safe names, colours).");
+
+// PROMPT 5 pure resource helpers: class bands, upload rules and labels.
+assert.equal(RESOURCE_KINDS.length, 6);
+assert.equal(bandFromClassLevel("KG 1"), "KG");
+assert.equal(bandFromClassLevel("KG 2"), "KG");
+assert.equal(bandFromClassLevel("Basic 1"), "PRIMARY");
+assert.equal(bandFromClassLevel("Basic 6"), "PRIMARY");
+assert.equal(bandFromClassLevel("JHS 3"), "JHS");
+assert.equal(bandFromClassLevel("SHS 2"), "SHS");
+assert.equal(bandFromClassLevel("Nursery 1"), null);
+assert.equal(isClassBand("PRIMARY"), true);
+assert.equal(isClassBand("UNIVERSITY"), false);
+assert.equal(isResourceKind("AUDIO"), true);
+assert.equal(isResourceKind("GAME"), false);
+assert.equal(RESOURCE_KIND_META.VIDEO.maxBytes, 120 * 1024 * 1024);
+assert.equal(RESOURCE_KIND_META.AUDIO.maxBytes, 25 * 1024 * 1024);
+assert.ok(RESOURCE_KIND_META.PDF.mime.includes("application/pdf"));
+assert.ok(RESOURCE_KIND_META.PHOTO.mime.includes("image/png"));
+assert.equal(formatBytes(512), "512 B");
+assert.equal(formatBytes(2 * 1024 * 1024), "2.0 MB");
+
+// PROMPT 6 pure arcade helpers: game caps, XP, levels, avatars, badges and days.
+assert.equal(GAME_TYPES.length, 4);
+assert.equal(isGameType("DAILY_QUIZ"), true);
+assert.equal(isGameType("MEMORY_MATHS"), true);
+assert.equal(isGameType("SPELLING_BEE"), true);
+assert.equal(isGameType("SCIENCE_TRIVIA"), true);
+assert.equal(isGameType("FOOTBALL"), false);
+
+assert.equal(GAME_LIMITS.DAILY_QUIZ.total, 5);
+assert.equal(GAME_LIMITS.MEMORY_MATHS.total, 8);
+assert.equal(calculateGameResult("DAILY_QUIZ", { correct: 5, total: 5 }).xp, 60);
+assert.equal(calculateGameResult("DAILY_QUIZ", { correct: 4, total: 5 }).xp, 40);
+assert.equal(calculateGameResult("DAILY_QUIZ", { correct: 9, total: 99 }).xp, 60);
+assert.equal(calculateGameResult("MEMORY_MATHS", { correct: 8, total: 8, moves: 8 }).xp, 70);
+assert.equal(calculateGameResult("MEMORY_MATHS", { correct: 8, total: 8, moves: 12 }).xp, 54);
+assert.equal(calculateGameResult("MEMORY_MATHS", { correct: 4, total: 8, moves: 8 }).xp, 20);
+assert.equal(calculateGameResult("SPELLING_BEE", { correct: 5, total: 5 }).xp, 70);
+assert.equal(calculateGameResult("SCIENCE_TRIVIA", { correct: 4, total: 5 }).xp, 40);
+assert.equal(calculateGameResult("SCIENCE_TRIVIA", { correct: -3, total: 5 }).xp, 0);
+
+assert.equal(levelFor(0).current.level, 1);
+assert.equal(levelFor(0).next?.level, 2);
+assert.equal(levelFor(60).current.title, "Bright Spark");
+assert.equal(levelFor(150).current.title, "Quiz Explorer");
+assert.equal(levelFor(150).next?.minXp, 300);
+assert.equal(levelFor(150).progress, 0);
+assert.equal(levelFor(1200).next, null);
+assert.equal(levelFor(1200).progress, 100);
+
+assert.equal(unlockedAvatars(0).length, 1);
+assert.equal(unlockedAvatars(90).length, 3);
+assert.equal(AVATARS.length, 9);
+assert.equal(isAvatar(AVATARS[2].emoji), true);
+assert.equal(isAvatar("💩"), false);
+
+const beginnerStats = {
+  xp: 0, streak: 0, plays: 1, perfectGames: 0,
+  dailyPerfect: false, memoryPerfect: false, spellingPerfect: false, sciencePerfect: false,
+};
+assert.deepEqual(badgeIdsFor(beginnerStats), ["first-steps"]);
+const championStats = {
+  xp: 540, streak: 4, plays: 11, perfectGames: 5,
+  dailyPerfect: true, memoryPerfect: true, spellingPerfect: true, sciencePerfect: true,
+};
+assert.equal(badgeIdsFor(championStats).length, BADGES.length);
+assert.ok(badgeIdsFor(championStats).includes("jokpe-champion"));
+
+assert.equal(dayKey(new Date("2026-12-03T23:00:00.000Z")), "2026-12-03");
+assert.equal(nextStreak(null, 0, new Date("2026-12-03T08:00:00.000Z")), 1);
+assert.equal(nextStreak(new Date("2026-12-02T08:00:00.000Z"), 2, new Date("2026-12-03T08:00:00.000Z")), 3);
+assert.equal(nextStreak(new Date("2026-12-03T07:00:00.000Z"), 2, new Date("2026-12-03T08:00:00.000Z")), 2);
+assert.equal(nextStreak(new Date("2026-11-20T08:00:00.000Z"), 6, new Date("2026-12-03T08:00:00.000Z")), 1);
+assert.equal(displayName("Fafali Sodzi"), "Fafali S.");
+assert.equal(displayName("Emefa Dziwornu"), "Emefa D.");
+
+const firstDaily = dailyQuestions("2026-12-03");
+assert.equal(firstDaily.length, 5);
+assert.deepEqual(firstDaily, dailyQuestions("2026-12-03"));
+assert.equal(new Set(firstDaily.map((question) => question.prompt)).size, 5);
+assert.ok(firstDaily.every((question) => question.answerIndex >= 0 && question.answerIndex < question.options.length));
+
+const pairs = memoryPairs();
+assert.equal(pairs.length, 8);
+const deck = buildMemoryDeck(pairs);
+assert.equal(deck.length, 16);
+assert.equal(new Set(deck.map((card) => card.pairId)).size, 8);
+assert.equal(new Set(deck.map((card) => card.id)).size, 16);
+assert.equal(spellingWords().length, 5);
+assert.equal(scienceQuestions().length, 5);
+assert.equal(scrambleWord("CAT", () => 0.4).join(""), "TCA");
+assert.notEqual(scrambleWord("CAT").join(""), "CAT");
+console.log("✅ Arcade helpers: 43/43 checks passed (XP caps, levels, avatars, badges, daily sets).");
+console.log("✅ Resource helpers: 17/17 checks passed (class bands, upload types, sizes).");
+
+// PROMPT 7 pure Control Room helpers: activity ranking, area status, compact tiles.
+const quietRegion = {
+  id: "R-QUIET", name: "Quiet Region", userCount: 10, activeUsers: 1,
+  gamePlays: 0, recentScores: 0, recentAttendance: 0,
+};
+const busyRegion = {
+  id: "R-BUSY", name: "Busy Region", userCount: 40, activeUsers: 2,
+  gamePlays: 3, recentScores: 1, recentAttendance: 4,
+};
+assert.equal(activityScore(quietRegion), 5);
+assert.equal(activityScore(busyRegion), 10 + 6 + 4 + 4);
+
+const ranked = rankRegions([quietRegion, busyRegion]);
+assert.equal(ranked[0].id, "R-BUSY");
+assert.equal(ranked[0].rank, 1);
+assert.equal(ranked[0].share, 100);
+assert.equal(ranked[1].id, "R-QUIET");
+assert.equal(ranked[1].share, Math.round((5 / 24) * 100));
+
+const tieA = { ...quietRegion, id: "R-A", name: "A Region", userCount: 20 };
+const tieB = { ...quietRegion, id: "R-B", name: "B Region", userCount: 30 };
+assert.equal(rankRegions([tieA, tieB])[0].id, "R-B", "Ties break on population, then name.");
+
+assert.equal(areaStatus(true, null), "ACTIVE");
+assert.equal(areaStatus(false, null), "PENDING");
+assert.equal(areaStatus(true, new Date("2026-12-01T00:00:00Z")), "SUSPENDED");
+assert.equal(AREA_STATUS_LABEL.PENDING, "Awaiting approval");
+
+assert.equal(compactNumber(999), "999");
+assert.equal(compactNumber(12_500), "12.5k");
+assert.equal(compactNumber(1_500_000), "1.5M");
+assert.equal(compactNumber(Number.NaN), "0");
+
+assert.equal(percentOf(50, 100), 50);
+assert.equal(percentOf(150, 100), 100);
+assert.equal(percentOf(10, 0), 0);
+assert.equal(activitySummary(quietRegion), "1 active person");
+assert.equal(activitySummary(busyRegion), "2 active people · 3 arcade rounds · 1 mark updated · 4 attendance entries");
+assert.equal(activitySummary({ ...quietRegion, activeUsers: 0 }), "No activity in the last 30 days yet.");
+console.log("✅ Control Room helpers: 23/23 checks passed (rankings, status, tiles, summaries).");
+

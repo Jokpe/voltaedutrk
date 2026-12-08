@@ -1,0 +1,48 @@
+{
+  "name": "jokpe-edutrk",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:rbac": "tsx scripts/verify-rbac.ts",
+    "test:suspension": "tsx scripts/verify-suspension.ts",
+    "smoke:login": "node scripts/smoke-login.mjs",
+    "smoke:pages": "node scripts/smoke-pages.mjs",
+    "smoke:rebrand": "node scripts/smoke-rebrand.mjs",
+    "db:local": "tsx scripts/dev-db.ts",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "prisma db push && tsx prisma/seed.ts",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.16.2",
+    "bcryptjs": "^3.0.2",
+    "framer-motion": "^14.14.0",
+    "jspdf": "^3.0.4",
+    "next": "^15.5.4",
+    "next-auth": "^4.24.11",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@embedded-postgres/windows-x64": "^17.12.0-beta.19",
+    "@types/node": "^24.5.2",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "autoprefixer": "^10.4.21",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "postcss": "^8.5.6",
+    "prisma": "^6.16.2",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
