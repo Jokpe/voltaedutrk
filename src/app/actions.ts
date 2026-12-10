@@ -97,6 +97,102 @@ function assertManagedSchool(scope: Scope, schoolId: string | null | undefined):
   if (SCHOOL_BOUND.includes(scope.role)) assertSchoolScope(scope, schoolId);
 }
 
+/**
+ * Validates a chosen area against the live geography tree and fills in the
+ * parent ids. An admin may pick only a school; its region / district / circuit
+ * are derived from the database, so a forged cross-tenant id cannot slip in
+ * and every account gets the complete chain it needs to log in and see data.
+ */
+async function resolveGeoPlacement(input: GeoTarget): Promise<GeoTarget> {
+  let regionId = input.regionId ?? null;
+  let districtId = input.districtId ?? null;
+  let circuitId = input.circuitId ?? null;
+  const schoolId = input.schoolId ?? null;
+
+  if (schoolId) {
+    const school = await prisma.school.findUnique({
+      where: { id: schoolId },
+      select: {
+        circuitId: true,
+        circuit: {
+          select: { districtId: true, district: { select: { regionId: true } } },
+        },
+      },
+    });
+    if (!school) throw new Error("That school does not exist.");
+    if (circuitId && school.circuitId !== circuitId)
+      throw new Error("That school is not in the selected circuit.");
+    if (districtId && school.circuit.districtId !== districtId)
+      throw new Error("That school is not in the selected district.");
+    if (regionId && school.circuit.district.regionId !== regionId)
+      throw new Error("That school is not in the selected region.");
+    circuitId = school.circuitId;
+    districtId = school.circuit.districtId;
+    regionId = school.circuit.district.regionId;
+  } else if (circuitId) {
+    const circuit = await prisma.circuit.findUnique({
+      where: { id: circuitId },
+      select: { districtId: true, district: { select: { regionId: true } } },
+    });
+    if (!circuit) throw new Error("That circuit does not exist.");
+    if (districtId && circuit.districtId !== districtId)
+      throw new Error("That circuit is not in the selected district.");
+    if (regionId && circuit.district.regionId !== regionId)
+      throw new Error("That circuit is not in the selected region.");
+    districtId = circuit.districtId;
+    regionId = circuit.district.regionId;
+  } else if (districtId) {
+    const district = await prisma.district.findUnique({
+      where: { id: districtId },
+      select: { regionId: true },
+    });
+    if (!district) throw new Error("That district does not exist.");
+    if (regionId && district.regionId !== regionId)
+      throw new Error("That district is not in the selected region.");
+    regionId = district.regionId;
+  }
+
+  return { regionId, districtId, circuitId, schoolId };
+}
+
+/** A person only carries the levels their role actually belongs to. */
+function trimGeoForRole(role: Role, geo: GeoTarget): GeoTarget {
+  switch (role) {
+    case Role.SUPER_ADMIN:
+      return { regionId: null, districtId: null, circuitId: null, schoolId: null };
+    case Role.REGION_ADMIN:
+      return { regionId: geo.regionId ?? null, districtId: null, circuitId: null, schoolId: null };
+    case Role.DISTRICT_ADMIN:
+      return { regionId: geo.regionId ?? null, districtId: geo.districtId ?? null, circuitId: null, schoolId: null };
+    case Role.CIRCUIT_ADMIN:
+      return {
+        regionId: geo.regionId ?? null,
+        districtId: geo.districtId ?? null,
+        circuitId: geo.circuitId ?? null,
+        schoolId: null,
+      };
+    default:
+      return {
+        regionId: geo.regionId ?? null,
+        districtId: geo.districtId ?? null,
+        circuitId: geo.circuitId ?? null,
+        schoolId: geo.schoolId ?? null,
+      };
+  }
+}
+
+/** The area every role must select before the account can be used. */
+function assertRolePlacement(role: Role, geo: GeoTarget): void {
+  if (role === Role.REGION_ADMIN && !geo.regionId)
+    throw new Error("Choose the region this person will manage.");
+  if (role === Role.DISTRICT_ADMIN && !geo.districtId)
+    throw new Error("Choose the district this person will manage.");
+  if (role === Role.CIRCUIT_ADMIN && !geo.circuitId)
+    throw new Error("Choose the circuit this person will manage.");
+  if (SCHOOL_BOUND.includes(role) && !geo.schoolId)
+    throw new Error("Choose the school this person belongs to.");
+}
+
 /** Optional free text with a hard length limit, blank => null. */
 function bounded(value: string, max: number): string | null {
   return value ? z.string().max(max).parse(value) : null;
@@ -505,24 +601,15 @@ export async function createUser(formData: FormData) {
   } else if (scope.role === Role.CIRCUIT_ADMIN) {
     geo.schoolId = text(formData, "schoolId") || null;
   }
-  assertInScope(scope, geo);
-  assertSchoolScope(scope, geo.schoolId);
+  const resolved = await resolveGeoPlacement(geo);
+  Object.assign(geo, resolved);
 
-  if (geo.districtId) {
-    const district = await prisma.district.findUnique({ where: { id: geo.districtId } });
-    if (!district || (geo.regionId && district.regionId !== geo.regionId))
-      throw new Error("District does not belong to that region.");
-  }
-  if (geo.circuitId) {
-    const circuit = await prisma.circuit.findUnique({ where: { id: geo.circuitId } });
-    if (!circuit || (geo.districtId && circuit.districtId !== geo.districtId))
-      throw new Error("Circuit does not belong to that district.");
-  }
-  if (geo.schoolId) {
-    const school = await prisma.school.findUnique({ where: { id: geo.schoolId } });
-    if (!school || (geo.circuitId && school.circuitId !== geo.circuitId))
-      throw new Error("School does not belong to that circuit.");
-  }
+  assertInScope(scope, geo);
+  // Region / district / circuit admins own no single school, so only
+  // school-bound creators are pinned to their own school here.
+  assertManagedSchool(scope, geo.schoolId);
+  assertRolePlacement(role, geo);
+  const placement = trimGeoForRole(role, geo);
 
   let classId: string | null = text(formData, "classId") || null;
   const classIds = role === Role.TEACHER
@@ -530,7 +617,7 @@ export async function createUser(formData: FormData) {
     : [];
   for (const id of [...classIds, classId].filter(Boolean) as string[]) {
     const schoolClass = await prisma.schoolClass.findUnique({ where: { id } });
-    if (!schoolClass || (geo.schoolId && schoolClass.schoolId !== geo.schoolId))
+    if (!schoolClass || (placement.schoolId && schoolClass.schoolId !== placement.schoolId))
       throw new Error("A chosen class is outside this school.");
   }
   if (role === Role.STUDENT && !classId) throw new Error("Please choose a class for the learner.");
@@ -544,10 +631,10 @@ export async function createUser(formData: FormData) {
       role,
       emoji,
       phone,
-      regionId: geo.regionId,
-      districtId: geo.districtId,
-      circuitId: geo.circuitId,
-      schoolId: geo.schoolId,
+      regionId: placement.regionId,
+      districtId: placement.districtId,
+      circuitId: placement.circuitId,
+      schoolId: placement.schoolId,
       classId: role === Role.STUDENT ? classId : null,
     },
   });
