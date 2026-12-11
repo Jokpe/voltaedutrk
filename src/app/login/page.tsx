@@ -6,23 +6,36 @@ import { signIn } from "next-auth/react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button, Card, inputClass, labelClass } from "@/components/ui";
 
-const DEMO_ACCOUNTS = [
-  { label: "👑 Super Admin", email: "super@jokpe-edu.gov.gh" },
-  { label: "🌍 Volta Region", email: "region@jokpe-edu.gov.gh" },
-  { label: "🏙️ Jokpe Municipal", email: "district@jokpe-edu.gov.gh" },
-  { label: "🧭 Jokpe Central", email: "circuit@jokpe-edu.gov.gh" },
-  { label: "🏫 Headteacher", email: "school@jokpe-edu.gov.gh" },
+type DemoAccount = { label: string; email: string; note?: string };
+
+const LEARNER_DEMOS: DemoAccount[] = [
+  { label: "🧒 Student", email: "student1@jokpe-edu.gov.gh", note: "Learner account" },
+  { label: "👨‍👩‍👧 Parent", email: "parent1@jokpe-edu.gov.gh", note: "Parent / guardian" },
+];
+
+const STAFF_DEMOS: DemoAccount[] = [
   { label: "👩‍🏫 Teacher", email: "teacher1@jokpe-edu.gov.gh" },
-  { label: "🧒 Student", email: "student1@jokpe-edu.gov.gh" },
-  { label: "👨‍👩‍👧 Parent", email: "parent1@jokpe-edu.gov.gh" },
-  { label: "🌍 Other region", email: "accra-region@jokpe-edu.gov.gh" },
+  { label: "🏫 Headteacher", email: "school@jokpe-edu.gov.gh" },
+  { label: "🧭 Circuit Admin", email: "circuit@jokpe-edu.gov.gh" },
+  { label: "🏙️ District Admin", email: "district@jokpe-edu.gov.gh" },
+  { label: "🌍 Region Admin", email: "region@jokpe-edu.gov.gh" },
+  { label: "🌍 Other Region (test)", email: "accra-region@jokpe-edu.gov.gh" },
+  { label: "👑 Super Admin", email: "super@jokpe-edu.gov.gh" },
 ];
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("region@jokpe-edu.gov.gh");
-  const [password, setPassword] = useState("Volta123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
+  const [showStaffDemo, setShowStaffDemo] = useState(false);
+
+  function pickDemo(account: DemoAccount) {
+    setEmail(account.email);
+    setPassword("Volta123!");
+    setError("");
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,7 +43,7 @@ export default function LoginPage() {
     setError("");
     const result = await signIn("credentials", { email, password, redirect: false });
     if (result?.error) {
-      setError("That email or password did not work. Try a demo account below.");
+      setError("That email or password did not work. Check your details and try again.");
       setBusy(false);
       return;
     }
@@ -43,41 +56,36 @@ export default function LoginPage() {
         <BrandLogo priority className="h-14 w-auto" />
       </Link>
 
-      <div className="mt-8 grid flex-1 items-start gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+      <div className="mt-8 grid flex-1 items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <Card tint="sky">
           <BrandLogo variant="tagline" className="mb-5 h-auto w-full max-w-[300px]" />
           <span className="text-5xl animate-wiggle">👋</span>
           <h1 className="mt-4 text-4xl font-black text-ink">Welcome back!</h1>
-          <p className="mt-2 font-semibold text-ink/70">
-            Pick a demo account to explore a different level of the GES chain. Volta Region is the
-            prioritised example.
+          <p className="mt-3 max-w-md text-base font-semibold leading-relaxed text-ink/70">
+            Sign in with the account given to you by your school or GES office.
+            Your dashboard is personal to you.
           </p>
-          <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {DEMO_ACCOUNTS.map((account) => (
-              <button
-                key={account.email}
-                type="button"
-                onClick={() => {
-                  setEmail(account.email);
-                  setPassword("Volta123!");
-                  setError("");
-                }}
-                className={`rounded-2xl border-[3px] px-3 py-2.5 text-left text-sm font-extrabold transition ${
-                  email === account.email
-                    ? "border-grape bg-grape text-white shadow-pop"
-                    : "border-ink/10 bg-white text-ink hover:bg-sunshine/25"
-                }`}
-              >
-                {account.label}
-                <span className="block truncate text-[10px] font-bold opacity-70">{account.email}</span>
-              </button>
-            ))}
+          <div className="mt-6 space-y-3">
+            <div className="rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
+              <p className="text-sm font-extrabold text-ink">🔒 Your own account only</p>
+              <p className="mt-1 text-xs font-bold text-ink/60">
+                Do not use another person&apos;s account. If you need access, ask your school or administrator.
+              </p>
+            </div>
+            <div className="rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
+              <p className="text-sm font-extrabold text-ink">🧭 One sign-in, the right dashboard</p>
+              <p className="mt-1 text-xs font-bold text-ink/60">
+                After you sign in, Jokpe EduTrk takes you to the dashboard for your role automatically.
+              </p>
+            </div>
           </div>
         </Card>
 
         <Card tint="white">
-          <h2 className="text-2xl font-black text-ink">🔑 Log in</h2>
-          <p className="mt-1 text-sm font-semibold text-ink/60">Demo password for every account: Volta123!</p>
+          <h2 className="text-2xl font-black text-ink">🔑 Sign in</h2>
+          <p className="mt-1 text-sm font-semibold text-ink/60">
+            Enter your school email and password.
+          </p>
 
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div>
@@ -92,7 +100,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 className={inputClass}
-                placeholder="you@jokpe-edu.gov.gh"
+                placeholder="you@school.edu.gh"
               />
             </div>
             <div>
@@ -107,6 +115,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 className={inputClass}
+                placeholder="Enter your password"
               />
             </div>
             {error && (
@@ -115,9 +124,97 @@ export default function LoginPage() {
               </p>
             )}
             <Button type="submit" tone="grape" className="w-full text-lg" disabled={busy}>
-              {busy ? "Opening the door…" : "🚀 Let's go!"}
+              {busy ? "Opening the door…" : "🚀 Sign in"}
             </Button>
           </form>
+
+          <div className="mt-6 border-t-2 border-ink/10 pt-4">
+            <button
+              type="button"
+              onClick={() => setShowDemo((value) => !value)}
+              className="text-sm font-extrabold text-ink/55 underline decoration-2 underline-offset-2 hover:text-grape"
+              aria-expanded={showDemo}
+              aria-controls="demo-access"
+            >
+              {showDemo ? "Hide demo access" : "Need a demo account?"}
+            </button>
+
+            {showDemo && (
+              <div
+                id="demo-access"
+                className="mt-4 rounded-2xl border-2 border-ink/10 bg-sunshine/10 p-4"
+              >
+                <p className="text-sm font-black text-ink">Demo access (for testers only)</p>
+                <p className="mt-1 text-xs font-bold text-ink/60">
+                  Use these only for testing or training. Real users should sign in with their own account.
+                  Demo password: <span className="font-black text-ink/80">Volta123!</span>
+                </p>
+
+                <div className="mt-4">
+                  <p className="mb-2 text-xs font-black uppercase tracking-wide text-ink/50">
+                    Learner / parent demos
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {LEARNER_DEMOS.map((account) => (
+                      <button
+                        key={account.email}
+                        type="button"
+                        onClick={() => pickDemo(account)}
+                        className={`rounded-2xl border-[3px] px-3 py-2.5 text-left text-sm font-extrabold transition ${
+                          email === account.email
+                            ? "border-grape bg-grape text-white shadow-pop"
+                            : "border-ink/10 bg-white text-ink hover:bg-sunshine/25"
+                        }`}
+                      >
+                        {account.label}
+                        {account.note && (
+                          <span className="block text-[10px] font-bold opacity-70">{account.note}</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t border-ink/10 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowStaffDemo((value) => !value)}
+                    className="flex w-full items-center justify-between gap-3 rounded-xl px-1 py-1 text-left text-xs font-black text-ink/60 hover:text-ink"
+                    aria-expanded={showStaffDemo}
+                    aria-controls="staff-demo-access"
+                  >
+                    <span>🔒 Staff &amp; admin demos (authorized testers)</span>
+                    <span aria-hidden="true">{showStaffDemo ? "▲" : "▼"}</span>
+                  </button>
+
+                  {showStaffDemo && (
+                    <div id="staff-demo-access" className="mt-3">
+                      <p className="mb-3 rounded-xl border border-bubblegum/30 bg-bubblegum/10 px-3 py-2 text-[11px] font-bold text-ink/70">
+                        Authorized testing only. These accounts can view or manage other people&apos;s data.
+                        Do not use them unless you are testing that role.
+                      </p>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {STAFF_DEMOS.map((account) => (
+                          <button
+                            key={account.email}
+                            type="button"
+                            onClick={() => pickDemo(account)}
+                            className={`rounded-2xl border-2 px-3 py-2 text-left text-xs font-extrabold transition ${
+                              email === account.email
+                                ? "border-grape bg-grape text-white"
+                                : "border-ink/10 bg-white text-ink/80 hover:bg-ink/5"
+                            }`}
+                          >
+                            {account.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </Card>
       </div>
     </main>
