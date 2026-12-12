@@ -252,6 +252,8 @@ model User {
   class           SchoolClass?     @relation("UserClass", fields: [classId], references: [id], onDelete: SetNull)
   createdAt       DateTime         @default(now())
   lastLoginAt     DateTime?
+  /// Incremented after a password reset so every older session stops working.
+  sessionVersion  Int              @default(0)
 
   teacherClasses  TeacherClass[]
   classSubjects   ClassSubject[]   @relation("ClassSubjectTeacher")
@@ -275,11 +277,42 @@ model User {
   inviteReceived  Invite?          @relation("InviteAccepted")
   gameProfile     GameProfile?
   gamePlays       GamePlay[]
+  passwordResetTokens PasswordResetToken[] @relation("PasswordResetUser")
+  passwordResetsCreated PasswordResetToken[] @relation("PasswordResetCreatedBy")
 
   @@index([role])
   @@index([schoolId])
   @@index([regionId])
   @@map("users")
+}
+
+/// A one-time password reset link. Only the SHA-256 hash of the token is stored,
+/// so a database leak cannot be used to reset anybody's password.
+model PasswordResetToken {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation("PasswordResetUser", fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdById String?
+  createdBy   User?     @relation("PasswordResetCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+
+  @@index([userId, usedAt])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+/// Small durable counters used to rate-limit password reset requests. A bucket
+/// has one key and a fixed window; expired buckets are reset on the next hit.
+model AuthThrottle {
+  key       String   @id
+  count     Int      @default(0)
+  windowEnd DateTime
+
+  @@index([windowEnd])
+  @@map("auth_throttles")
 }
 
 /// Learner profile. `userId` is the auth identity and also the id used in scores/attendance.

@@ -60,6 +60,18 @@ Developer 👑  ──invite──>  Region Admin 🌍  ──>  District Admin 
 
 The link base URL comes from `NEXT_PUBLIC_APP_URL` (see `.env.example`) — set it to your real domain in production. No external email service is required: email invites open the visitor's mail app with the link prefilled.
 
+### Password reset (implemented)
+
+Forgotten passwords use **one-time links**, never a password sent by email or typed by an admin.
+
+- **Self-service:** `/forgot-password` emails a reset link. Add a `RESEND_API_KEY` (or point `EMAIL_WEBHOOK_URL` at any HTTPS email bridge) and set `MAIL_FROM`. The response is identical for real and unknown addresses, so the form cannot be used to discover who has an account.
+- **Admin-assisted:** on **People**, a manager sees a 🔑 button next to everyone below them. It generates the same one-time link for the admin to hand over privately. The admin never sees or chooses the final password. This works even when the school has no email.
+- **Safety:** tokens are 256-bit random values; only their SHA-256 hash is stored. A link is single-use and expires after **45 minutes**. Creating a new link cancels older unused links for that person. Requests are rate-limited per email, per IP and per link. Every request, link and completed reset is written to the audit log.
+- **Sessions:** a completed reset increments `User.sessionVersion`, so every older browser/device is signed out immediately (no waiting for the 12-hour JWT to expire).
+- **Lockout recovery:** `npm run admin:reset -- --email super@jokpe-edu.gov.gh` prints a one-time link on the server console. It never prints or sets a password.
+
+Existing databases need the two new tables and the `User.sessionVersion` column. Development databases can apply them with `npm run db:push`; production databases should apply the reviewed migrations in `prisma/migrations` (the same additive SQL is in `deploy/password-reset.sql`).
+
 ### PROMPT 3 — School Admin, Teacher & Learner dashboards (implemented)
 
 **School Admin** (`/school` and the four tools linked there):
@@ -198,7 +210,7 @@ Open <http://localhost:3000>.
 
 ## Demo accounts
 
-Every seeded account uses password **`Volta123!`**. The login page has one-click demo chips.
+Every seeded account uses password **`Volta123!`**. Demo chips are hidden behind **“Need a demo account?”** on the login page, and privileged demos sit under an extra “authorized testers” section.
 
 | Role | Email |
 | --- | --- |
@@ -248,6 +260,7 @@ Try logging in as the Volta Region admin and the Greater Accra admin: each sees 
 | `npm run db:seed` | Re-seed demo data (idempotent upserts) |
 | `npm run db:setup` | `db:push` + `db:seed` |
 | `npm run db:studio` | Browse data with Prisma Studio |
+| `npm run admin:reset -- --email <address>` | Print a one-time password-reset link (server recovery) |
 
 ## Production notes
 

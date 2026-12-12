@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Prisma, Role } from "@prisma/client";
 import { authOptions } from "@/lib/auth";
 import { getAreaSuspension } from "@/lib/suspension";
+import { getSessionState, sessionIsCurrent } from "@/lib/session-state";
 
 export type Scope = {
   id: string;
@@ -16,6 +17,7 @@ export type Scope = {
   classId?: string | null;
   classIds: string[];
   childIds: string[];
+  sessionVersion: number;
 };
 
 export type GeoTarget = {
@@ -32,6 +34,12 @@ export async function requireScope(): Promise<Scope> {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   const user = session.user;
+
+  // Password resets bump sessionVersion, so a cookie issued before the reset
+  // stops working immediately instead of lasting another 12 hours.
+  const state = await getSessionState(user.id);
+  if (!sessionIsCurrent(state, user.sessionVersion)) redirect("/login?expired=1");
+
   const scope: Scope = {
     id: user.id,
     name: user.name ?? "Friend",
@@ -44,6 +52,7 @@ export async function requireScope(): Promise<Scope> {
     classId: user.classId,
     classIds: user.classIds ?? [],
     childIds: user.childIds ?? [],
+    sessionVersion: user.sessionVersion ?? 0,
   };
 
   // A Control Room suspension takes effect immediately for every page, even
@@ -57,6 +66,10 @@ export async function getOptionalScope(): Promise<Scope | null> {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) return null;
   const user = session.user;
+
+  const state = await getSessionState(user.id);
+  if (!sessionIsCurrent(state, user.sessionVersion)) return null;
+
   return {
     id: user.id,
     name: user.name ?? "Friend",
@@ -69,6 +82,7 @@ export async function getOptionalScope(): Promise<Scope | null> {
     classId: user.classId,
     classIds: user.classIds ?? [],
     childIds: user.childIds ?? [],
+    sessionVersion: user.sessionVersion ?? 0,
   };
 }
 

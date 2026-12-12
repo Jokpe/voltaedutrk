@@ -56,6 +56,7 @@ export const authOptions: NextAuthOptions = {
           classId: user.classId,
           classIds: classLinks.map((link) => link.classId),
           childIds: childLinks.map((link) => link.studentId),
+          sessionVersion: user.sessionVersion,
         };
       },
     }),
@@ -74,6 +75,7 @@ export const authOptions: NextAuthOptions = {
           classId: user.classId,
           classIds: user.classIds ?? [],
           childIds: user.childIds ?? [],
+          sessionVersion: user.sessionVersion ?? 0,
         });
       }
       return token;
@@ -90,6 +92,7 @@ export const authOptions: NextAuthOptions = {
         session.user.classId = token.classId;
         session.user.classIds = token.classIds ?? [];
         session.user.childIds = token.childIds ?? [];
+        session.user.sessionVersion = token.sessionVersion ?? 0;
       }
       return session;
     },

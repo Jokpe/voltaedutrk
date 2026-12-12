@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button, Card, inputClass, labelClass } from "@/components/ui";
@@ -23,7 +24,9 @@ const STAFF_DEMOS: DemoAccount[] = [
   { label: "👑 Super Admin", email: "super@jokpe-edu.gov.gh" },
 ];
 
-export default function LoginPage() {
+function LoginContent() {
+  const searchParams = useSearchParams();
+  const sessionExpired = searchParams.get("expired") === "1";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -87,6 +90,13 @@ export default function LoginPage() {
             Enter your school email and password.
           </p>
 
+          {sessionExpired && (
+            <div className="mt-4 rounded-2xl border-2 border-sunshine bg-sunshine/20 px-4 py-3 text-sm font-bold text-ink">
+              🔐 Your password was changed, so older sessions were signed out. Please sign in with
+              your new password.
+            </div>
+          )}
+
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div>
               <label className={labelClass} htmlFor="email">
@@ -104,9 +114,17 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className={labelClass} htmlFor="password">
-                Password
-              </label>
+              <div className="flex items-center justify-between gap-3">
+                <label className={labelClass} htmlFor="password">
+                  Password
+                </label>
+                <Link
+                  href="/forgot-password"
+                  className="mb-1.5 text-xs font-extrabold text-grape underline decoration-2 underline-offset-2 hover:text-grape/80"
+                >
+                  Forgot password?
+                </Link>
+              </div>
               <input
                 id="password"
                 type="password"
@@ -218,5 +236,19 @@ export default function LoginPage() {
         </Card>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="grid min-h-screen place-items-center px-4">
+          <p className="font-black text-ink/60">Loading sign in…</p>
+        </main>
+      }
+    >
+      <LoginContent />
+    </Suspense>
   );
 }

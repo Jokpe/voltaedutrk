@@ -15,6 +15,7 @@ declare module "next-auth" {
       classId?: string | null;
       classIds: string[];
       childIds: string[];
+      sessionVersion: number;
     } & DefaultSession["user"];
   }
 
@@ -28,6 +29,7 @@ declare module "next-auth" {
     classId?: string | null;
     classIds?: string[];
     childIds?: string[];
+    sessionVersion?: number;
   }
 }
 
@@ -43,5 +45,6 @@ declare module "next-auth/jwt" {
     classId?: string | null;
     classIds?: string[];
     childIds?: string[];
+    sessionVersion?: number;
   }
 }

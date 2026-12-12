@@ -1,13 +1,14 @@
 import { Role } from "@prisma/client";
 import { createUser, deleteUser, toggleUserActive } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
+import { ResetPasswordButton } from "@/components/ResetPasswordButton";
 import {
   Alert, Button, Card, EmptyState, Field, PageHeader, RoleBadge, Table,
   inputClass, tdClass, thClass,
 } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
-import { ADMIN_ROLES, ROLE_LABEL, assignableRoles } from "@/lib/roles";
+import { ADMIN_ROLES, ROLE_LABEL, assignableRoles, canManage } from "@/lib/roles";
 import {
   circuitWhere, classWhere, districtWhere, regionWhere, requireScope, schoolWhere, userWhere,
 } from "@/lib/scope";
@@ -216,6 +217,9 @@ export default async function PeoplePage() {
                   </td>
                   <td className={tdClass}>
                     <div className="flex gap-2">
+                      {user.active && canManage(scope.role, user.role) && (
+                        <ResetPasswordButton userId={user.id} name={user.name} />
+                      )}
                       {user.id !== scope.id && (
                         <form action={toggleUserActive}>
                           <input type="hidden" name="id" value={user.id} />
@@ -237,7 +241,13 @@ export default async function PeoplePage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 You cannot create, edit or delete accounts at your own level or above.</Alert></p>
+        <div className="mt-3">
+          <Alert kind="info">
+            🔒 You cannot create, edit or delete accounts at your own level or above.
+            Use the 🔑 button to create a one-time password reset link for someone below you —
+            the link works once and expires after 45 minutes.
+          </Alert>
+        </div>
       </section>
     </>
   );
