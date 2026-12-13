@@ -69,6 +69,8 @@ export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
   { prefix: "/announcements", roles: EVERYONE },
   { prefix: "/profile", roles: EVERYONE },
   { prefix: "/audit", roles: ADMINS },
+  // A transfer touches two schools, so every supervising level may read it.
+  { prefix: "/transfers", roles: ADMINS },
 ];
 
 /**

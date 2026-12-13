@@ -20,13 +20,17 @@ export default async function ResultsPage({
   const term = Object.values(Term).includes(params.term as Term) ? (params.term as Term) : Term.FIRST;
 
   const learnerWhere: Prisma.UserWhereInput =
-    scope.role === Role.STUDENT || scope.role === Role.PARENT
-      ? {
-          id: { in: scope.role === Role.STUDENT ? [scope.id] : scope.childIds.length ? scope.childIds : ["__none__"] },
-          role: Role.STUDENT,
-          ...(scope.schoolId ? { schoolId: scope.schoolId } : {}),
-        }
-      : { ...userWhere(scope), role: Role.STUDENT };
+    scope.role === Role.STUDENT
+      ? { id: scope.id, role: Role.STUDENT }
+      : scope.role === Role.PARENT
+        ? {
+            // A guardian follows the child, not the school. After a transfer the
+            // parent's own schoolId may still be the old school, so filtering by
+            // it would hide the child's new results.
+            id: { in: scope.childIds.length ? scope.childIds : ["__none__"] },
+            role: Role.STUDENT,
+          }
+        : { ...userWhere(scope), role: Role.STUDENT };
 
   const learners = await prisma.user.findMany({
     where: learnerWhere,
@@ -54,7 +58,10 @@ export default async function ResultsPage({
   const [scores, attendance, areaLabel] = await Promise.all([
     prisma.score.findMany({
       where: { studentId: selected.id, term, year: YEAR },
-      include: { subject: { select: { name: true, emoji: true } } },
+      include: {
+        subject: { select: { name: true, emoji: true } },
+        class: { select: { name: true, school: { select: { name: true } } } },
+      },
       orderBy: { subject: { name: "asc" } },
     }),
     prisma.attendance.groupBy({
@@ -77,6 +84,15 @@ export default async function ResultsPage({
     total: score.value,
     comment: gradeComment(score.value),
   }));
+
+  // Label the report with where the marks were actually earned. After a
+  // transfer this may be the old school/class, which is the truthful record.
+  const earnedSchools = [...new Set(scores.map((score) => score.class.school.name))];
+  const earnedClasses = [...new Set(scores.map((score) => score.class.name))];
+  const reportSchoolName =
+    earnedSchools.length === 1 ? earnedSchools[0] : selected.school?.name ?? "JOKPE EDUTRK";
+  const reportClassName =
+    earnedClasses.length === 1 ? earnedClasses[0] : selected.class?.name ?? "—";
 
   return (
     <>
@@ -114,8 +130,8 @@ export default async function ResultsPage({
               <ReportCardPdf
                 report={{
                   studentName: selected.name,
-                  className: selected.class?.name ?? "—",
-                  schoolName: selected.school?.name ?? "JOKPE EDUTRK",
+                  className: reportClassName,
+                  schoolName: reportSchoolName,
                   areaLabel,
                   term,
                   year: YEAR,
@@ -139,6 +155,7 @@ export default async function ResultsPage({
                 <thead>
                   <tr>
                     <th className={thClass}>Subject</th>
+                    <th className={thClass}>Earned in</th>
                     <th className={thClass}>CW (30%)</th>
                     <th className={thClass}>Exam (70%)</th>
                     <th className={thClass}>Total</th>
@@ -149,6 +166,11 @@ export default async function ResultsPage({
                   {rows.map((row, index) => (
                     <tr key={`${row.subject}-${index}`}>
                       <td className={tdClass}><span className="font-black">{scores[index].subject.emoji} {row.subject}</span></td>
+                      <td className={tdClass}>
+                        <span className="text-xs font-bold text-ink/60">
+                          {scores[index].class.name} · {scores[index].class.school.name}
+                        </span>
+                      </td>
                       <td className={tdClass}>{row.classwork ?? "—"}</td>
                       <td className={tdClass}>{row.exam ?? "—"}</td>
                       <td className={tdClass}>
@@ -175,7 +197,7 @@ export default async function ResultsPage({
               </div>
             ))}
           </div>
-          <p className="mt-4"><Alert kind="info">🔒 Results are limited to learners in your own school and area.</Alert></p>
+          <p className="mt-4"><Alert kind="info">🔒 Results follow the learner across a transfer and show the class and school where each mark was earned.</Alert></p>
         </Card>
       </div>
     </>

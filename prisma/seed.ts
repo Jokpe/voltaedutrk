@@ -373,6 +373,21 @@ async function main() {
       update: { active: true },
       create: { studentId: profile.id, classId, year, active: true },
     });
+    const activeRegistration = await prisma.schoolRegistration.findFirst({
+      where: { studentUserId: students[studentIndex].id, status: "ACTIVE" },
+      select: { id: true },
+    });
+    if (!activeRegistration) {
+      await prisma.schoolRegistration.create({
+        data: {
+          studentUserId: students[studentIndex].id,
+          schoolId: mainSchoolId,
+          schoolName: "Jokpe Model School",
+          admissionNumber: `VOL-${String(studentIndex + 1).padStart(3, "0")}`,
+          status: "ACTIVE",
+        },
+      });
+    }
   }
   for (let teacherIndex = 0; teacherIndex < teachers.length; teacherIndex++) {
     await prisma.teacher.upsert({

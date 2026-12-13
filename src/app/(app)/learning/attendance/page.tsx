@@ -26,7 +26,9 @@ export default async function MyAttendancePage({
   const learnerWhere: Prisma.UserWhereInput = {
     id: { in: learnerIds.length ? learnerIds : ["__none__"] },
     role: Role.STUDENT,
-    ...(scope.schoolId ? { schoolId: scope.schoolId } : {}),
+    // Parents follow the child across a transfer; their own schoolId may still
+    // point at the old school, so do not filter children by it.
+    ...(scope.role !== Role.PARENT && scope.schoolId ? { schoolId: scope.schoolId } : {}),
   };
   const learners = await prisma.user.findMany({
     where: learnerWhere,

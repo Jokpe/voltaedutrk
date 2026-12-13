@@ -40,7 +40,7 @@ Developer / Super Admin  👑   everything
 Verify the boundary rules without a database:
 
 ```bash
-npm run test:rbac   # 64 RBAC + 17 school-rule + 12 invite + 18 website + 17 resource + 43 arcade + 23 control checks
+npm run test:rbac   # 72 RBAC + 17 school-rule + 29 transfer + 12 invite + 18 website + 17 resource + 43 arcade + 23 control checks
 ```
 
 ### PROMPT 2 — The Nuclear Invite System (implemented)
@@ -71,6 +71,22 @@ Forgotten passwords use **one-time links**, never a password sent by email or ty
 - **Lockout recovery:** `npm run admin:reset -- --email super@jokpe-edu.gov.gh` prints a one-time link on the server console. It never prints or sets a password.
 
 Existing databases need the two new tables and the `User.sessionVersion` column. Development databases can apply them with `npm run db:push`; production databases should apply the reviewed migrations in `prisma/migrations` (the same additive SQL is in `deploy/password-reset.sql`).
+
+### Student transfers (implemented)
+
+A learner can move to another school in the same circuit, another circuit or district, or another region — with the whole record following the learner and an unerasable footprint staying behind.
+
+- **Where it starts:** the releasing school's headteacher opens **Transfers → New transfer request**, picks one of their own learners, searches the whole country for the destination school, chooses the class and a **term/year boundary** (1 September, 1 January or 1 April).
+- **Durable identity, fresh school ID:** `User.id` / `Student.id` never change. The school-facing ID is the per-school `SchoolRegistration.admissionNumber`; the source registration is closed as `TRANSFERRED` and the destination issues a brand-new number such as `JCBS002-2027-0001` from an atomic per-school/year counter.
+- **Approval matrix:** destination headteacher, then releasing headteacher, then each crossed supervisory level (circuit → district → region), with **both sides signing** when a boundary is crossed and the **lowest common authority** giving the final signature. A cross-region move adds both regions and ends with the Developer / Super Admin.
+- **No double-signing:** the request always waits on one stage, and a person who signed an earlier stage cannot sign a later one.
+- **Approvals early, move at the boundary:** signatures can be collected before the term ends, but the learner stays at the releasing school. Once every stage is approved the request shows **Approved · awaiting term start** and moves automatically on the selected 1 September / 1 January / 1 April.
+- **Atomic completion:** on the boundary the move runs in one transaction — close the old registration/enrolment, open the destination registration/enrolment, move the learner's region/district/circuit/school/class, bump `sessionVersion` (so old cookies expire), seal the archive and close the request.
+- **Boundary runner:** `applyDueTransfers()` runs before signed-in pages render and is also exposed at `POST/GET /api/transfers/due` for a scheduler. Protect that endpoint with `TRANSFER_CRON_SECRET` (16+ characters), sent as `Authorization: Bearer <secret>` or `x-transfer-cron-secret`. An atomic claim means concurrent runners process each request only once; a failed move stays scheduled and is retried.
+- **Permanent footprint:** `TransferArchive` stores an append-only JSON snapshot of the learner, both schools, every registration, enrolment, score, attendance entry, submission, guardian and approval. A database trigger refuses **every UPDATE and DELETE**, so the releasing school's proof can never be edited or erased.
+- **Parents follow the child:** guardian accounts are not moved; results and attendance resolve children from `childIds`, so a parent keeps seeing the child after the move.
+- **History stays truthful:** scores and attendance remain attached to the class and school where they were earned; pages label the "earned in" class/school. Learner records can no longer be deleted — deleting a learner with history deactivates the account instead, and classes/schools with transfer history are protected.
+- **Files:** `src/lib/transfers.ts` (pure matrix/boundary/ID rules), `src/lib/transfer-runner.ts` (boundary completion), `src/app/transfer-actions.ts`, `src/app/api/transfers/due/route.ts`, `/transfers`, `/transfers/new`, `/transfers/[id]`, `/transfers/archive/[id]`, migration `0003_transfers`.
 
 ### PROMPT 3 — School Admin, Teacher & Learner dashboards (implemented)
 
@@ -233,6 +249,7 @@ Try logging in as the Volta Region admin and the Greater Accra admin: each sees 
 - **Hierarchy management** — create/delete Regions → Districts → Circuits → Schools with inherited scope.
 - **People management** — create users at any role *below* the actor, with scoped location, class assignment, teacher–class links, parent–child links, suspend/reinstate and delete.
 - **Classes & subjects** — fixed KG 1 → SHS 3 level ladder, national or school-level subjects, per-class subject assignment and one-step promotion.
+- **Student transfers** — multi-level approval (both heads, then circuit → district → region, plus both regions + Developer for cross-region), term-boundary moves, fresh destination student IDs and a permanent append-only footprint at the releasing school.
 - **Teaching** — 30/70 score entry, one-click daily attendance, assignments with submissions and grading, class performance charts and real PDF report cards.
 - **Learning** — my scores, attendance, assignments and timetable; parent view of children, scoped resources, **New Resources For You** with audio/video/PDF/photo/quiz cards, likes, comments and downloads.
 - **The Jokpe Arcade** — a colourful, game-like learner space with Daily Quiz, Maths Memory, Spelling Bee and Science Trivia, plus XP levels, badges, streak tracking, avatar unlocks and privacy-safe class leaderboards.
@@ -270,6 +287,7 @@ Try logging in as the Volta Region admin and the Greater Accra admin: each sees 
 - Set `NEXT_PUBLIC_SITE_URL` to the real public domain so website links display correctly.
 - Persist `public/uploads/` on a volume (or swap `saveSiteImage()` / `saveDeveloperFile()` for your object store) so school photos and developer resources survive deployments.
 - Use `prisma migrate deploy` with checked-in migrations instead of `db push` for schema changes.
+- Set `TRANSFER_CRON_SECRET` and call `POST /api/transfers/due` from a daily scheduler so fully-approved transfers still move on a boundary day when nobody is signed in. The app also runs the same check before signed-in pages render.
 - Arcade question banks are bundled for offline play; only the final score submission touches the server. Arcade XP does **not** contribute to official school scores.
 
 ## Project layout

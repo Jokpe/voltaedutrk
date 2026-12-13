@@ -32,6 +32,7 @@ import {
   AVATARS, GAME_LIMITS, badgeIdsFor, calculateGameResult, dayKey, isAvatar, isGameType,
   levelFor, nextStreak, type GameReward, type GameStats,
 } from "@/lib/games";
+import { admissionPrefix, makeAdmissionNumber } from "@/lib/transfers";
 
 async function begin(): Promise<Scope> {
   const scope = await getOptionalScope();
@@ -367,6 +368,7 @@ function refresh() {
     "/announcements",
     "/profile",
     "/audit",
+    "/transfers",
     "/invites",
     "/suspended",
   ]) {
@@ -563,6 +565,14 @@ export async function deleteSchool(formData: FormData) {
   assertInScope(scope, school);
   if ((await prisma.user.count({ where: { schoolId: school.id } })) > 0)
     throw new Error("Remove the people in this school first.");
+  const [registrations, transfers] = await Promise.all([
+    prisma.schoolRegistration.count({ where: { schoolId: school.id } }),
+    prisma.transferRequest.count({
+      where: { OR: [{ fromSchoolId: school.id }, { toSchoolId: school.id }] },
+    }),
+  ]);
+  if (registrations + transfers > 0)
+    throw new Error("This school has learner history in a transfer archive. Suspend it in the Control Room instead of deleting it.");
   await prisma.school.delete({ where: { id: school.id } });
   await audit(scope, "DELETE_SCHOOL", `Deleted school ${school.name}`);
   refresh();
@@ -571,6 +581,24 @@ export async function deleteSchool(formData: FormData) {
 /* ------------------------------------------------------------------ */
 /* People, classes and subjects                                        */
 /* ------------------------------------------------------------------ */
+
+/** Atomic per-school/year counter used for a fresh, school-scoped student ID. */
+async function issueAdmissionNumber(schoolId: string, year: number) {
+  const school = await prisma.school.findUnique({
+    where: { id: schoolId },
+    select: { name: true, code: true },
+  });
+  if (!school) throw new Error("School not found.");
+  const sequence = await prisma.schoolSequence.upsert({
+    where: { schoolId_year: { schoolId, year } },
+    update: { value: { increment: 1 } },
+    create: { schoolId, year, prefix: admissionPrefix(school.code), value: 1 },
+  });
+  return {
+    admissionNumber: makeAdmissionNumber(sequence.prefix, year, sequence.value),
+    schoolName: school.name,
+  };
+}
 
 export async function createUser(formData: FormData) {
   const scope = await begin();
@@ -641,8 +669,19 @@ export async function createUser(formData: FormData) {
 
   if (role === Role.STUDENT && classId) {
     const profile = await prisma.student.create({ data: { userId: user.id } });
+    const year = new Date().getUTCFullYear();
     await prisma.enrollment.create({
-      data: { studentId: profile.id, classId, year: new Date().getUTCFullYear(), active: true },
+      data: { studentId: profile.id, classId, year, active: true },
+    });
+    const admission = await issueAdmissionNumber(placement.schoolId!, year);
+    await prisma.schoolRegistration.create({
+      data: {
+        studentUserId: user.id,
+        schoolId: placement.schoolId!,
+        schoolName: admission.schoolName,
+        admissionNumber: admission.admissionNumber,
+        status: "ACTIVE",
+      },
     });
   }
   if (role === Role.TEACHER) {
@@ -688,6 +727,30 @@ export async function deleteUser(formData: FormData) {
   if (!canManage(scope.role, target.role)) throw new Error("You cannot manage that user.");
   assertInScope(scope, target);
   assertManagedSchool(scope, target.schoolId);
+
+  // A learner's record is never erased. Scores, attendance, enrolments and the
+  // school registration are part of the permanent footprint, so "delete"
+  // becomes "deactivate" for any learner with history.
+  if (target.role === Role.STUDENT) {
+    const [scores, attendance, enrollments, registrations, transfers] = await Promise.all([
+      prisma.score.count({ where: { studentId: id } }),
+      prisma.attendance.count({ where: { studentId: id } }),
+      prisma.student.findUnique({ where: { userId: id }, select: { _count: { select: { enrollments: true } } } }),
+      prisma.schoolRegistration.count({ where: { studentUserId: id } }),
+      prisma.transferRequest.count({ where: { studentUserId: id } }),
+    ]);
+    if (scores + attendance + (enrollments?._count.enrollments ?? 0) + registrations + transfers > 0) {
+      await prisma.user.update({ where: { id }, data: { active: false } });
+      await audit(
+        scope,
+        "DEACTIVATE_USER",
+        `Deactivated ${target.name} instead of deleting their permanent learner record`
+      );
+      refresh();
+      return;
+    }
+  }
+
   const [scores, attendance, assignments, resources, announcements] = await Promise.all([
     prisma.score.count({ where: { teacherId: id } }),
     prisma.attendance.count({ where: { teacherId: id } }),
@@ -731,6 +794,20 @@ export async function deleteClass(formData: FormData) {
   const schoolClass = await prisma.schoolClass.findUnique({ where: { id: text(formData, "id") } });
   if (!schoolClass) throw new Error("Class not found.");
   assertInScope(scope, schoolClass);
+  const [learners, scores, attendance, enrollments, assignments, transfers] = await Promise.all([
+    prisma.user.count({ where: { classId: schoolClass.id } }),
+    prisma.score.count({ where: { classId: schoolClass.id } }),
+    prisma.attendance.count({ where: { classId: schoolClass.id } }),
+    prisma.enrollment.count({ where: { classId: schoolClass.id } }),
+    prisma.assignment.count({ where: { classId: schoolClass.id } }),
+    prisma.transferRequest.count({
+      where: { OR: [{ fromClassId: schoolClass.id }, { toClassId: schoolClass.id }] },
+    }),
+  ]);
+  if (learners + scores + attendance + enrollments + assignments + transfers > 0)
+    throw new Error(
+      "This class has learners or history. Move the learners and keep the class so old scores and attendance stay intact."
+    );
   await prisma.schoolClass.delete({ where: { id: schoolClass.id } });
   await audit(scope, "DELETE_CLASS", `Deleted class ${schoolClass.name}`);
   refresh();

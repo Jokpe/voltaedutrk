@@ -26,6 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "My Website", href: "/school/site", emoji: "🌐", roles: [Role.SCHOOL_ADMIN], group: "Manage" },
   { label: "Assign Subjects", href: "/school/subjects", emoji: "📚", roles: [Role.SCHOOL_ADMIN], group: "Manage" },
   { label: "Promote Learners", href: "/school/promote", emoji: "🎓", roles: [Role.SCHOOL_ADMIN], group: "Manage" },
+  { label: "Transfers", href: "/transfers", emoji: "🔁", roles: ADMIN_ROLES, group: "Manage" },
   { label: "Build Timetable", href: "/school/timetable", emoji: "🗓️", roles: [Role.SCHOOL_ADMIN], group: "Manage" },
   {
     label: "Regions",

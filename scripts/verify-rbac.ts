@@ -3,7 +3,7 @@
  * Run with: npm run test:rbac
  */
 import assert from "node:assert/strict";
-import { SiteLevel } from "@prisma/client";
+import { Role, SiteLevel, TransferStatus } from "@prisma/client";
 import { evaluateAccess, type AccessInput } from "../src/lib/access";
 import { NEXT_INVITE_ROLE, ROLE_FROM_SLUG, effectiveStatus, invitePath } from "../src/lib/invite";
 import { CLASS_LEVELS, gradeComment, isPromotion, nextLevel, weightedTotal } from "../src/lib/school";
@@ -25,6 +25,10 @@ import {
   AREA_STATUS_LABEL, activityScore, activitySummary, areaStatus, compactNumber,
   percentOf, rankRegions,
 } from "../src/lib/control";
+import {
+  buildApprovalPlan, canDecide, canViewTransfer, isScheduledTransfer, isTermBoundary,
+  makeAdmissionNumber, transferStatusLabel, type TransferActor, type TransferSchool,
+} from "../src/lib/transfers";
 
 const districtAdmin = {
   role: "DISTRICT_ADMIN",
@@ -121,6 +125,16 @@ const cases: [string, AccessInput, true | 401 | 403][] = [
   ["Anonymous visitor cannot open the Control Room", { pathname: "/manage/control", token: null }, 401],
   ["A suspended user can reach the explanation page", { pathname: "/suspended", token: student }, true],
   ["Anonymous visitor is sent to login from the suspended page", { pathname: "/suspended", token: null }, 401],
+
+  // Transfers: every supervising admin can read, learners and parents cannot.
+  ["School Admin opens transfers", { pathname: "/transfers", token: schoolAdmin }, true],
+  ["Circuit Admin opens a transfer", { pathname: "/transfers/tr_123", token: { role: "CIRCUIT_ADMIN", circuitId: "C-VOL-CENTRAL" } }, true],
+  ["District Admin opens the new transfer form", { pathname: "/transfers/new", token: districtAdmin }, true],
+  ["Developer opens a sealed archive", { pathname: "/transfers/archive/arc_123", token: superAdmin }, true],
+  ["Teacher cannot open transfers", { pathname: "/transfers", token: teacher }, 403],
+  ["Student cannot open transfers", { pathname: "/transfers", token: student }, 403],
+  ["Parent cannot open transfers", { pathname: "/transfers", token: parent }, 403],
+  ["Anonymous visitor is sent to login from transfers", { pathname: "/transfers", token: null }, 401],
 ];
 
 let passed = 0;
@@ -157,6 +171,130 @@ assert.equal(weightedTotal(60, 80), 74);
 assert.equal(gradeComment(85), "Excellent");
 assert.equal(gradeComment(45), "Keep going");
 console.log("✅ School rules: 17/17 checks passed (KG1 → SHS3 ladder, 30/70 totals, comments).");
+
+// Transfer matrix: every crossed boundary adds both sides, then the lowest
+// common authority gives the final signature.
+const schoolA: TransferSchool = {
+  id: "S-JMS", name: "Jokpe Model School", code: "JMS-001",
+  circuitId: "C-VOL-CENTRAL", districtId: "D-VOL", regionId: "R-VOL",
+  circuitName: "Jokpe Central Circuit", districtName: "Jokpe Municipal District", regionName: "Volta Region",
+};
+const sameCircuitSchool: TransferSchool = {
+  ...schoolA, id: "S-JCBS", name: "Jokpe Central Basic", code: "JCBS-002",
+};
+const sameDistrictSchool: TransferSchool = {
+  ...schoolA, id: "S-HOC", name: "Hohoe Community", code: "HCS-003",
+  circuitId: "C-HOC", circuitName: "Hohoe Circuit",
+};
+const sameRegionSchool: TransferSchool = {
+  ...sameDistrictSchool, id: "S-KTC", name: "Keta Basic", code: "KBS-004",
+  circuitId: "C-KTC", circuitName: "Keta Circuit", districtId: "D-KTM", districtName: "Keta Municipal District",
+};
+const otherRegionSchool: TransferSchool = {
+  ...sameRegionSchool, id: "S-ANBS", name: "Accra North Basic", code: "ANBS-005",
+  circuitId: "C-ANC", circuitName: "Accra North Circuit",
+  districtId: "D-AMD", districtName: "Accra Metropolitan District",
+  regionId: "R-GAR", regionName: "Greater Accra Region",
+};
+
+const sameCircuitPlan = buildApprovalPlan(schoolA, sameCircuitSchool);
+assert.deepEqual(
+  sameCircuitPlan.map((stage) => stage.role),
+  [Role.SCHOOL_ADMIN, Role.SCHOOL_ADMIN, Role.CIRCUIT_ADMIN]
+);
+const sameDistrictPlan = buildApprovalPlan(schoolA, sameDistrictSchool);
+assert.deepEqual(
+  sameDistrictPlan.map((stage) => stage.role),
+  [Role.SCHOOL_ADMIN, Role.SCHOOL_ADMIN, Role.CIRCUIT_ADMIN, Role.CIRCUIT_ADMIN, Role.DISTRICT_ADMIN]
+);
+const sameRegionPlan = buildApprovalPlan(schoolA, sameRegionSchool);
+assert.deepEqual(
+  sameRegionPlan.map((stage) => stage.role),
+  [
+    Role.SCHOOL_ADMIN, Role.SCHOOL_ADMIN,
+    Role.CIRCUIT_ADMIN, Role.CIRCUIT_ADMIN,
+    Role.DISTRICT_ADMIN, Role.DISTRICT_ADMIN,
+    Role.REGION_ADMIN,
+  ]
+);
+const crossRegionPlan = buildApprovalPlan(schoolA, otherRegionSchool);
+assert.deepEqual(
+  crossRegionPlan.map((stage) => stage.role),
+  [
+    Role.SCHOOL_ADMIN, Role.SCHOOL_ADMIN,
+    Role.CIRCUIT_ADMIN, Role.CIRCUIT_ADMIN,
+    Role.DISTRICT_ADMIN, Role.DISTRICT_ADMIN,
+    Role.REGION_ADMIN, Role.REGION_ADMIN,
+    Role.SUPER_ADMIN,
+  ]
+);
+assert.equal(crossRegionPlan.at(-1)?.level, "NATIONAL");
+
+const destinationHead: TransferActor = {
+  id: "U-DEST", name: "Dest Head", role: Role.SCHOOL_ADMIN,
+  regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JCBS",
+};
+const sourceHead: TransferActor = { ...destinationHead, id: "U-SRC", name: "Source Head", schoolId: "S-JMS" };
+const circuitHead: TransferActor = {
+  id: "U-CIRC", name: "Circuit Head", role: Role.CIRCUIT_ADMIN,
+  regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: null,
+};
+
+assert.equal(canDecide(sameCircuitPlan, 0, [], destinationHead), true, "Destination head signs first.");
+assert.equal(canDecide(sameCircuitPlan, 0, [], sourceHead), false, "Source head cannot jump the destination.");
+assert.equal(canDecide(sameCircuitPlan, 1, ["U-DEST"], sourceHead), true, "Source head signs stage two.");
+assert.equal(canDecide(sameCircuitPlan, 1, ["U-SRC"], sourceHead), false, "No officer signs twice.");
+assert.equal(canDecide(sameCircuitPlan, 2, ["U-DEST", "U-SRC"], circuitHead), true, "Circuit head finishes.");
+assert.equal(canDecide(crossRegionPlan, 8, [], { ...sourceHead, role: Role.SUPER_ADMIN }), true, "Super Admin finishes a cross-region move.");
+
+assert.equal(canViewTransfer(
+  { role: Role.SCHOOL_ADMIN, regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-JMS" },
+  {
+    fromSchoolId: schoolA.id, toSchoolId: sameCircuitSchool.id,
+    fromCircuitId: schoolA.circuitId, toCircuitId: sameCircuitSchool.circuitId,
+    fromDistrictId: schoolA.districtId, toDistrictId: sameCircuitSchool.districtId,
+    fromRegionId: schoolA.regionId, toRegionId: sameCircuitSchool.regionId,
+  }
+), true);
+assert.equal(
+  canViewTransfer(
+    { role: Role.SCHOOL_ADMIN, regionId: "R-VOL", districtId: "D-VOL", circuitId: "C-VOL-CENTRAL", schoolId: "S-OTHER" },
+    { fromSchoolId: "S-JMS", toSchoolId: "S-JCBS", fromCircuitId: "C-VOL-CENTRAL", toCircuitId: "C-VOL-CENTRAL", fromDistrictId: "D-VOL", toDistrictId: "D-VOL", fromRegionId: "R-VOL", toRegionId: "R-VOL" }
+  ),
+  false,
+  "A school admin never sees another pair of schools, even in the same region."
+);
+
+assert.equal(isTermBoundary(new Date("2027-01-01T00:00:00.000Z")), true);
+assert.equal(isTermBoundary(new Date("2027-04-01T00:00:00.000Z")), true);
+assert.equal(isTermBoundary(new Date("2027-09-01T00:00:00.000Z")), true);
+assert.equal(isTermBoundary(new Date("2027-01-02T00:00:00.000Z")), false);
+assert.equal(isTermBoundary(new Date("2027-02-01T00:00:00.000Z")), false);
+assert.equal(makeAdmissionNumber("JMS001", 2027, 1), "JMS001-2027-0001");
+assert.equal(makeAdmissionNumber("JMS001", 2027, 42), "JMS001-2027-0042");
+
+const scheduled = { status: TransferStatus.PENDING, currentStage: 3, totalStages: 3 };
+assert.equal(isScheduledTransfer(scheduled), true, "All signatures in = scheduled, not moved.");
+assert.equal(
+  transferStatusLabel(scheduled),
+  "Approved · awaiting term start",
+  "A fully-approved request is labelled as awaiting the term boundary."
+);
+assert.equal(
+  isScheduledTransfer({ status: TransferStatus.PENDING, currentStage: 2, totalStages: 3 }),
+  false,
+  "A request still waiting on a signature is not scheduled."
+);
+assert.equal(
+  isScheduledTransfer({ status: TransferStatus.COMPLETED, currentStage: 3, totalStages: 3 }),
+  false,
+  "A completed move is not still scheduled."
+);
+assert.equal(
+  transferStatusLabel({ status: TransferStatus.PENDING, currentStage: 2, totalStages: 3 }),
+  "Waiting for approval"
+);
+console.log("✅ Transfer rules: 29/29 checks passed (matrix, no double-signing, boundaries, scheduling, fresh IDs).");
 
 // Invite-chain rules (the pure helpers used by the invite actions).
 assert.equal(invitePath("REGION_ADMIN", "ABC123"), "/join/region/ABC123");

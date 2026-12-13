@@ -3,9 +3,19 @@ import { getAreaLabel } from "@/lib/area";
 import { navForRole } from "@/lib/navigation";
 import { ROLE_LABEL } from "@/lib/roles";
 import { requireScope } from "@/lib/scope";
+import { applyDueTransfers } from "@/lib/transfer-runner";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const scope = await requireScope();
+  // A fully-approved transfer whose term/year boundary has arrived is applied
+  // before any page renders, so the learner moves exactly at the boundary. A
+  // failure here must never take the signed-in app down; /api/transfers/due
+  // retries from a scheduler.
+  try {
+    await applyDueTransfers();
+  } catch (error) {
+    console.error("[transfers] boundary check failed", error);
+  }
   const area = await getAreaLabel(scope);
 
   return (

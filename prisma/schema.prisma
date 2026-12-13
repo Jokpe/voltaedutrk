@@ -64,6 +64,30 @@ enum ClassBand {
   SHS
 }
 
+/// Lifecycle of one learner's stay at one school. A transfer closes the source
+/// registration (TRANSFERRED) and opens a fresh one at the destination, so the
+/// source keeps its own admission number forever.
+enum RegistrationStatus {
+  ACTIVE
+  TRANSFERRED
+  GRADUATED
+  WITHDRAWN
+}
+
+enum TransferStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+  CANCELLED
+  EXPIRED
+}
+
+enum ApprovalDecision {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model Region {
   id              String         @id @default(cuid())
   name            String         @unique
@@ -279,6 +303,7 @@ model User {
   gamePlays       GamePlay[]
   passwordResetTokens PasswordResetToken[] @relation("PasswordResetUser")
   passwordResetsCreated PasswordResetToken[] @relation("PasswordResetCreatedBy")
+  schoolRegistrations SchoolRegistration[] @relation("StudentRegistrations")
 
   @@index([role])
   @@index([schoolId])
@@ -691,4 +716,142 @@ model GamePlay {
   @@index([game, dayKey])
   @@index([userId, createdAt])
   @@map("game_plays")
+}
+
+/* ------------------------------------------------------------------ */
+/* Student transfer workflow                                           */
+/* ------------------------------------------------------------------ */
+
+/// The school-issued admission number for one learner at one school. The
+/// learner's `User.id` never changes; this row is what changes on a transfer.
+model SchoolRegistration {
+  id              String             @id @default(cuid())
+  studentUserId   String
+  student         User               @relation("StudentRegistrations", fields: [studentUserId], references: [id], onDelete: Restrict)
+  schoolId        String
+  /// Snapshot of the school name, kept after a move so the footprint is readable.
+  schoolName      String
+  /// The fresh student ID issued by this school, e.g. `JMS001-2027-0001`.
+  admissionNumber String
+  admittedAt      DateTime           @default(now())
+  leftAt          DateTime?
+  status          RegistrationStatus @default(ACTIVE)
+  /// The transfer that most recently changed this registration.
+  transferId      String?
+
+  @@unique([schoolId, admissionNumber])
+  @@index([studentUserId, status])
+  @@index([schoolId])
+  @@index([transferId])
+  @@map("school_registrations")
+}
+
+/// A per-school, per-year counter so two learners can never receive the same
+/// admission number. The prefix is the school code, snapshotted at reset time.
+model SchoolSequence {
+  id       String @id @default(cuid())
+  schoolId String
+  year     Int
+  prefix   String
+  value    Int    @default(0)
+
+  @@unique([schoolId, year])
+  @@map("school_sequences")
+}
+
+/// A first-class transfer request. Every field needed to reconstruct the move
+/// is snapshotted here, so the source keeps a readable record even if a school
+/// or class is later renamed.
+model TransferRequest {
+  id                String         @id @default(cuid())
+  studentUserId     String
+  studentName       String
+  fromSchoolId      String
+  fromSchoolName    String
+  fromRegionId      String
+  fromDistrictId    String
+  fromCircuitId     String
+  fromClassId       String
+  fromClassName     String
+  fromClassLevel    String
+  fromAdmissionNumber String
+  toSchoolId        String
+  toSchoolName      String
+  toRegionId        String
+  toDistrictId      String
+  toCircuitId       String
+  toClassId         String
+  toClassName       String
+  toClassLevel      String
+  /// The fresh number is reserved when the final approval completes.
+  toAdmissionNumber String?
+  reason            String
+  effectiveDate     DateTime       @db.Date
+  status            TransferStatus @default(PENDING)
+  /// Zero-based index of the approval stage that is waiting right now.
+  currentStage      Int            @default(0)
+  totalStages       Int
+  /// Set to the learner id while the request is open, and null when it closes,
+  /// so a learner can never have two open transfers at once.
+  openKey           String?        @unique
+  requestedById     String
+  requestedByName   String
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  completedAt       DateTime?
+  approvals         TransferApproval[]
+  archive           TransferArchive?
+
+  @@index([fromSchoolId, status])
+  @@index([toSchoolId, status])
+  @@index([studentUserId])
+  @@index([status])
+  @@map("transfer_requests")
+}
+
+/// One decision in the approval matrix. Stages are created up front so the
+/// expected chain is visible and auditable from the first day.
+model TransferApproval {
+  id           String           @id @default(cuid())
+  transferId   String
+  transfer     TransferRequest @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  stage        Int
+  role         Role
+  /// SCHOOL / CIRCUIT / DISTRICT / REGION / NATIONAL
+  level        String
+  title        String
+  /// Which side of the move this officer represents.
+  side         String
+  scopeId      String?
+  approverId   String?
+  approverName String?
+  decision     ApprovalDecision @default(PENDING)
+  comment      String?
+  decidedAt    DateTime?
+  createdAt    DateTime         @default(now())
+
+  @@unique([transferId, stage])
+  @@index([transferId])
+  @@index([decision])
+  @@map("transfer_approvals")
+}
+
+/// Append-only snapshot of the completed move. A database trigger refuses
+/// UPDATE and DELETE on this table, so the source footprint cannot be erased.
+model TransferArchive {
+  id            String          @id @default(cuid())
+  transferId    String          @unique
+  transfer      TransferRequest @relation(fields: [transferId], references: [id], onDelete: Restrict)
+  studentUserId String
+  fromSchoolId  String
+  toSchoolId    String
+  snapshot      Json
+  /// SHA-256 of the intended snapshot. The HASH is not the security control;
+  /// the append-only trigger is.
+  snapshotHash  String
+  createdAt     DateTime        @default(now())
+
+  @@index([fromSchoolId])
+  @@index([studentUserId])
+  @@map("transfer_archives")
 }
