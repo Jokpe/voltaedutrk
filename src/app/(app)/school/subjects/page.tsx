@@ -115,7 +115,7 @@ export default async function AssignSubjectsPage({
                       <td className={tdClass}>
                         <form action={removeClassSubject}>
                           <input type="hidden" name="id" value={link.id} />
-                          <Button type="submit" tone="white" title="Remove subject">🗑️</Button>
+                          <Button type="submit" tone="white" title="Remove subject" ariaLabel={`Remove ${link.subject?.name ?? "subject"}`}>🗑️</Button>
                         </form>
                       </td>
                     </tr>

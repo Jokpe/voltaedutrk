@@ -4,6 +4,7 @@ import { AreaBadge } from "@/components/AreaBadge";
 import {
   Alert, Card, LinkButton, PageHeader, StatCard, Table, tdClass, thClass,
 } from "@/components/ui";
+import { verifySnapshot } from "@/lib/archive";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { requireScope } from "@/lib/scope";
@@ -89,6 +90,7 @@ export default async function TransferArchivePage({
   if (!canViewTransfer(scope, archive.transfer)) notFound();
 
   const snapshot = archive.snapshot as unknown as ArchiveSnapshot;
+  const integrityOk = verifySnapshot(archive.snapshot, archive.snapshotHash);
 
   return (
     <>
@@ -104,6 +106,14 @@ export default async function TransferArchivePage({
           🔒 This footprint is append-only. The database refuses every edit and every delete on this archive, so the
           releasing school always has proof of the learner and the transfer.
         </Alert>
+
+        {integrityOk ? (
+          <Alert kind="success">✅ Fingerprint verified: the sealed snapshot matches its recorded SHA-256 hash.</Alert>
+        ) : (
+          <Alert kind="error">
+            ⚠️ Fingerprint mismatch: this archive may have been changed outside the app. Contact the Super Admin.
+          </Alert>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-3">
           <StatCard emoji="🧒" label="Learner" value={snapshot.learner.name} index={0} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
   createResetLink,
   type AdminResetResult,
@@ -13,13 +13,53 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
   const [pending, startTransition] = useTransition();
   const [result, setResult] = useState<AdminResetResult | null>(null);
   const [copied, setCopied] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const pendingRef = useRef(pending);
+  pendingRef.current = pending;
 
   function close() {
-    if (pending) return;
+    if (pendingRef.current) return;
     setOpen(false);
     setResult(null);
     setCopied(false);
   }
+
+  // Move focus into the dialog, keep Tab inside it, and return focus to the
+  // trigger afterwards. Escape closes unless a reset link is being created.
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const trigger = triggerRef.current;
+    closeRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      (trigger ?? previouslyFocused)?.focus();
+    };
+  }, [open]);
 
   function generate() {
     const formData = new FormData();
@@ -47,32 +87,38 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
 
   return (
     <>
-      <Button
+      <button
+        ref={triggerRef}
         type="button"
-        tone="white"
         title={`Create a reset link for ${name}`}
+        aria-label={`Create a reset link for ${name}`}
         onClick={() => setOpen(true)}
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-3 text-base font-extrabold text-ink shadow-pop transition hover:-translate-y-0.5 hover:bg-cream"
       >
         🔑
-      </Button>
+      </button>
 
       {open && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
           role="dialog"
           aria-modal="true"
-          aria-label={`Reset password for ${name}`}
+          aria-labelledby={`reset-dialog-title-${userId}`}
           onClick={(event) => {
             if (event.target === event.currentTarget) close();
           }}
         >
-          <section className="w-full max-w-lg rounded-blob border-4 border-ink/10 bg-cream p-5 shadow-soft sm:p-7">
+          <section
+            ref={dialogRef}
+            className="w-full max-w-lg rounded-blob border-4 border-ink/10 bg-cream p-5 shadow-soft sm:p-7"
+          >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-wide text-ink/45">One-time reset</p>
-                <h2 className="mt-1 text-2xl font-black text-ink">🔑 Reset {name}&apos;s password</h2>
+                <h2 id={`reset-dialog-title-${userId}`} className="mt-1 text-2xl font-black text-ink">🔑 Reset {name}&apos;s password</h2>
               </div>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={close}
                 aria-label="Close"

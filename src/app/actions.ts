@@ -7,7 +7,7 @@ import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomInt, randomUUID } from "node:crypto";
 import {
-  AttendanceStatus, ClassBand, GameType, InviteStatus, Prisma, ResourceKind, Role, SiteLevel, Term,
+  AttendanceStatus, ClassBand, GameType, InviteStatus, ResourceKind, Role, SiteLevel, Term,
 } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -32,7 +32,8 @@ import {
   AVATARS, GAME_LIMITS, badgeIdsFor, calculateGameResult, dayKey, isAvatar, isGameType,
   levelFor, nextStreak, type GameReward, type GameStats,
 } from "@/lib/games";
-import { admissionPrefix, makeAdmissionNumber } from "@/lib/transfers";
+import { passwordSchema } from "@/lib/password";
+import { assertManagedSchool, createUserAccount } from "@/lib/user-service";
 
 async function begin(): Promise<Scope> {
   const scope = await getOptionalScope();
@@ -92,108 +93,6 @@ function dateOnly(value: string): Date {
   return new Date(`${raw}T00:00:00.000Z`);
 }
 
-/** Upper admins own no single school; school-bound roles must match exactly. */
-const SCHOOL_BOUND: Role[] = [Role.SCHOOL_ADMIN, Role.TEACHER, Role.STUDENT, Role.PARENT];
-function assertManagedSchool(scope: Scope, schoolId: string | null | undefined): void {
-  if (SCHOOL_BOUND.includes(scope.role)) assertSchoolScope(scope, schoolId);
-}
-
-/**
- * Validates a chosen area against the live geography tree and fills in the
- * parent ids. An admin may pick only a school; its region / district / circuit
- * are derived from the database, so a forged cross-tenant id cannot slip in
- * and every account gets the complete chain it needs to log in and see data.
- */
-async function resolveGeoPlacement(input: GeoTarget): Promise<GeoTarget> {
-  let regionId = input.regionId ?? null;
-  let districtId = input.districtId ?? null;
-  let circuitId = input.circuitId ?? null;
-  const schoolId = input.schoolId ?? null;
-
-  if (schoolId) {
-    const school = await prisma.school.findUnique({
-      where: { id: schoolId },
-      select: {
-        circuitId: true,
-        circuit: {
-          select: { districtId: true, district: { select: { regionId: true } } },
-        },
-      },
-    });
-    if (!school) throw new Error("That school does not exist.");
-    if (circuitId && school.circuitId !== circuitId)
-      throw new Error("That school is not in the selected circuit.");
-    if (districtId && school.circuit.districtId !== districtId)
-      throw new Error("That school is not in the selected district.");
-    if (regionId && school.circuit.district.regionId !== regionId)
-      throw new Error("That school is not in the selected region.");
-    circuitId = school.circuitId;
-    districtId = school.circuit.districtId;
-    regionId = school.circuit.district.regionId;
-  } else if (circuitId) {
-    const circuit = await prisma.circuit.findUnique({
-      where: { id: circuitId },
-      select: { districtId: true, district: { select: { regionId: true } } },
-    });
-    if (!circuit) throw new Error("That circuit does not exist.");
-    if (districtId && circuit.districtId !== districtId)
-      throw new Error("That circuit is not in the selected district.");
-    if (regionId && circuit.district.regionId !== regionId)
-      throw new Error("That circuit is not in the selected region.");
-    districtId = circuit.districtId;
-    regionId = circuit.district.regionId;
-  } else if (districtId) {
-    const district = await prisma.district.findUnique({
-      where: { id: districtId },
-      select: { regionId: true },
-    });
-    if (!district) throw new Error("That district does not exist.");
-    if (regionId && district.regionId !== regionId)
-      throw new Error("That district is not in the selected region.");
-    regionId = district.regionId;
-  }
-
-  return { regionId, districtId, circuitId, schoolId };
-}
-
-/** A person only carries the levels their role actually belongs to. */
-function trimGeoForRole(role: Role, geo: GeoTarget): GeoTarget {
-  switch (role) {
-    case Role.SUPER_ADMIN:
-      return { regionId: null, districtId: null, circuitId: null, schoolId: null };
-    case Role.REGION_ADMIN:
-      return { regionId: geo.regionId ?? null, districtId: null, circuitId: null, schoolId: null };
-    case Role.DISTRICT_ADMIN:
-      return { regionId: geo.regionId ?? null, districtId: geo.districtId ?? null, circuitId: null, schoolId: null };
-    case Role.CIRCUIT_ADMIN:
-      return {
-        regionId: geo.regionId ?? null,
-        districtId: geo.districtId ?? null,
-        circuitId: geo.circuitId ?? null,
-        schoolId: null,
-      };
-    default:
-      return {
-        regionId: geo.regionId ?? null,
-        districtId: geo.districtId ?? null,
-        circuitId: geo.circuitId ?? null,
-        schoolId: geo.schoolId ?? null,
-      };
-  }
-}
-
-/** The area every role must select before the account can be used. */
-function assertRolePlacement(role: Role, geo: GeoTarget): void {
-  if (role === Role.REGION_ADMIN && !geo.regionId)
-    throw new Error("Choose the region this person will manage.");
-  if (role === Role.DISTRICT_ADMIN && !geo.districtId)
-    throw new Error("Choose the district this person will manage.");
-  if (role === Role.CIRCUIT_ADMIN && !geo.circuitId)
-    throw new Error("Choose the circuit this person will manage.");
-  if (SCHOOL_BOUND.includes(role) && !geo.schoolId)
-    throw new Error("Choose the school this person belongs to.");
-}
-
 /** Optional free text with a hard length limit, blank => null. */
 function bounded(value: string, max: number): string | null {
   return value ? z.string().max(max).parse(value) : null;
@@ -215,16 +114,49 @@ const IMAGE_EXT: Record<string, string> = {
   "image/gif": "gif",
 };
 
+/** Check file signatures instead of trusting the client-controlled MIME header. */
+function hasFileSignature(mime: string, bytes: Buffer): boolean {
+  const starts = (...values: number[]) => values.every((value, index) => bytes[index] === value);
+  switch (mime) {
+    case "image/png": return starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a);
+    case "image/jpeg": return starts(0xff, 0xd8, 0xff);
+    case "image/gif": return bytes.subarray(0, 4).toString("ascii") === "GIF8";
+    case "image/webp": return bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+    case "application/pdf": return bytes.subarray(0, 5).toString("ascii") === "%PDF-";
+    case "audio/mpeg":
+    case "audio/mp3": return bytes.subarray(0, 3).toString("ascii") === "ID3" || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0);
+    case "audio/wav":
+    case "audio/x-wav": return bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WAVE";
+    case "audio/ogg": return bytes.subarray(0, 4).toString("ascii") === "OggS";
+    case "audio/mp4":
+    case "audio/x-m4a":
+    case "video/mp4":
+    case "video/quicktime": return bytes.subarray(4, 8).toString("ascii") === "ftyp";
+    case "audio/aac": return bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0;
+    case "video/webm": return starts(0x1a, 0x45, 0xdf, 0xa3);
+    default: return false;
+  }
+}
+
+async function verifiedFileBytes(file: File, label: string): Promise<Buffer> {
+  const bytes = Buffer.from(await file.arrayBuffer());
+  if (!hasFileSignature(file.type, bytes)) {
+    throw new Error(`${label} file content does not match its declared file type.`);
+  }
+  return bytes;
+}
+
 /** Writes an uploaded image under public/uploads and returns its public URL. */
 async function saveSiteImage(file: FormDataEntryValue | null, label: string): Promise<string | null> {
   if (!(file instanceof File) || file.size === 0) return null;
   if (file.size > 5 * 1024 * 1024) throw new Error(`${label} must be 5 MB or smaller.`);
   const extension = IMAGE_EXT[file.type];
   if (!extension) throw new Error(`${label} must be a PNG, JPG, WEBP or GIF image.`);
+  const bytes = await verifiedFileBytes(file, label);
   const directory = path.join(process.cwd(), "public", "uploads");
   await mkdir(directory, { recursive: true });
   const filename = `${randomUUID()}.${extension}`;
-  await writeFile(path.join(directory, filename), Buffer.from(await file.arrayBuffer()));
+  await writeFile(path.join(directory, filename), bytes);
   return `/uploads/${filename}`;
 }
 
@@ -272,10 +204,11 @@ async function saveDeveloperFile(
   const extension = RESOURCE_EXT[file.type];
   if (!extension) throw new Error(`That ${meta.label} format is not supported.`);
 
+  const bytes = await verifiedFileBytes(file, meta.label);
   const directory = path.join(process.cwd(), "public", "uploads", "resources");
   await mkdir(directory, { recursive: true });
   const filename = `${randomUUID()}.${extension}`;
-  await writeFile(path.join(directory, filename), Buffer.from(await file.arrayBuffer()));
+  await writeFile(path.join(directory, filename), bytes);
   return {
     url: `/uploads/resources/${filename}`,
     fileName: path.basename(file.name).slice(0, 160) || `resource.${extension}`,
@@ -582,36 +515,12 @@ export async function deleteSchool(formData: FormData) {
 /* People, classes and subjects                                        */
 /* ------------------------------------------------------------------ */
 
-/** Atomic per-school/year counter used for a fresh, school-scoped student ID. */
-async function issueAdmissionNumber(schoolId: string, year: number) {
-  const school = await prisma.school.findUnique({
-    where: { id: schoolId },
-    select: { name: true, code: true },
-  });
-  if (!school) throw new Error("School not found.");
-  const sequence = await prisma.schoolSequence.upsert({
-    where: { schoolId_year: { schoolId, year } },
-    update: { value: { increment: 1 } },
-    create: { schoolId, year, prefix: admissionPrefix(school.code), value: 1 },
-  });
-  return {
-    admissionNumber: makeAdmissionNumber(sequence.prefix, year, sequence.value),
-    schoolName: school.name,
-  };
-}
-
 export async function createUser(formData: FormData) {
   const scope = await begin();
   assertRoles(scope, [...ADMIN_ROLES, Role.TEACHER]);
 
   const role = parseRole(text(formData, "role"));
   if (!canManage(scope.role, role)) throw new Error("You cannot create that role.");
-
-  const name = z.string().min(2).parse(text(formData, "name"));
-  const email = z.email().parse(text(formData, "email").toLowerCase());
-  const password = z.string().min(8).parse(text(formData, "password"));
-  const emoji = text(formData, "emoji") || "🙂";
-  const phone = text(formData, "phone") || null;
 
   const geo: GeoTarget = inheritedScope(scope);
   if (scope.role === Role.SUPER_ADMIN) {
@@ -629,76 +538,19 @@ export async function createUser(formData: FormData) {
   } else if (scope.role === Role.CIRCUIT_ADMIN) {
     geo.schoolId = text(formData, "schoolId") || null;
   }
-  const resolved = await resolveGeoPlacement(geo);
-  Object.assign(geo, resolved);
 
-  assertInScope(scope, geo);
-  // Region / district / circuit admins own no single school, so only
-  // school-bound creators are pinned to their own school here.
-  assertManagedSchool(scope, geo.schoolId);
-  assertRolePlacement(role, geo);
-  const placement = trimGeoForRole(role, geo);
-
-  let classId: string | null = text(formData, "classId") || null;
-  const classIds = role === Role.TEACHER
-    ? [...new Set([classId, ...textList(formData, "classIds")])].filter(Boolean) as string[]
-    : [];
-  for (const id of [...classIds, classId].filter(Boolean) as string[]) {
-    const schoolClass = await prisma.schoolClass.findUnique({ where: { id } });
-    if (!schoolClass || (placement.schoolId && schoolClass.schoolId !== placement.schoolId))
-      throw new Error("A chosen class is outside this school.");
-  }
-  if (role === Role.STUDENT && !classId) throw new Error("Please choose a class for the learner.");
-
-  const passwordHash = await bcrypt.hash(password, 10);
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      passwordHash,
-      role,
-      emoji,
-      phone,
-      regionId: placement.regionId,
-      districtId: placement.districtId,
-      circuitId: placement.circuitId,
-      schoolId: placement.schoolId,
-      classId: role === Role.STUDENT ? classId : null,
-    },
+  await createUserAccount(scope, {
+    role,
+    name: text(formData, "name"),
+    email: text(formData, "email"),
+    password: text(formData, "password"),
+    emoji: text(formData, "emoji") || null,
+    phone: text(formData, "phone") || null,
+    ...geo,
+    classId: text(formData, "classId") || null,
+    classIds: textList(formData, "classIds"),
+    childIds: textList(formData, "childIds"),
   });
-
-  if (role === Role.STUDENT && classId) {
-    const profile = await prisma.student.create({ data: { userId: user.id } });
-    const year = new Date().getUTCFullYear();
-    await prisma.enrollment.create({
-      data: { studentId: profile.id, classId, year, active: true },
-    });
-    const admission = await issueAdmissionNumber(placement.schoolId!, year);
-    await prisma.schoolRegistration.create({
-      data: {
-        studentUserId: user.id,
-        schoolId: placement.schoolId!,
-        schoolName: admission.schoolName,
-        admissionNumber: admission.admissionNumber,
-        status: "ACTIVE",
-      },
-    });
-  }
-  if (role === Role.TEACHER) {
-    await prisma.teacher.create({ data: { userId: user.id } });
-    for (const id of classIds) await prisma.teacherClass.create({ data: { teacherId: user.id, classId: id } });
-  }
-  if (role === Role.PARENT) {
-    for (const childId of textList(formData, "childIds")) {
-      const child = await prisma.user.findUnique({ where: { id: childId } });
-      if (!child || child.role !== Role.STUDENT) throw new Error("Invalid child selected.");
-      assertInScope(scope, { schoolId: child.schoolId });
-      assertManagedSchool(scope, child.schoolId);
-      await prisma.parentStudent.create({ data: { parentId: user.id, studentId: childId } });
-    }
-  }
-
-  await audit(scope, "CREATE_USER", `Created ${role.toLowerCase()} ${name}`);
   refresh();
 }
 
@@ -1719,7 +1571,7 @@ export async function acceptInvite(formData: FormData): Promise<JoinResult> {
     const slug = text(formData, "slug");
     const name = z.string().min(2).parse(text(formData, "name"));
     const email = z.email().parse(text(formData, "email").toLowerCase());
-    const password = z.string().min(8).parse(text(formData, "password"));
+    const password = passwordSchema.parse(text(formData, "password"));
 
     const invite = await prisma.invite.findUnique({ where: { token } });
     if (!invite) return { ok: false, error: "That invite link does not exist." };
@@ -1735,39 +1587,50 @@ export async function acceptInvite(formData: FormData): Promise<JoinResult> {
     if (await prisma.user.findUnique({ where: { email } }))
       return { ok: false, error: "An account with that email already exists. Please log in instead." };
 
-    const passwordHash = await bcrypt.hash(password, 10);
-    const user = await prisma.user.create({
-      data: {
-        name,
-        email,
-        passwordHash,
-        role: invite.role,
-        emoji: invite.role === Role.TEACHER ? "👩‍🏫" : "🧑‍💼",
-        regionId: invite.regionId,
-        districtId: invite.districtId,
-        circuitId: invite.circuitId,
-        schoolId: invite.schoolId,
-      },
-    });
+    const passwordHash = await bcrypt.hash(password, 12);
+    await prisma.$transaction(async (tx) => {
+      // Conditional acceptance stops two people from using the same invite.
+      const accepted = await tx.invite.updateMany({
+        where: { id: invite.id, status: InviteStatus.PENDING },
+        data: { status: InviteStatus.ACCEPTED, acceptedAt: new Date() },
+      });
+      if (accepted.count !== 1)
+        throw new Error("This invite has already been accepted. Ask for a new link.");
 
-    if (invite.role === Role.TEACHER) {
-      await prisma.teacher.create({ data: { userId: user.id } });
-      for (const classId of invite.classIds) {
-        await prisma.teacherClass.create({ data: { teacherId: user.id, classId } });
+      const user = await tx.user.create({
+        data: {
+          name,
+          email,
+          passwordHash,
+          role: invite.role,
+          emoji: invite.role === Role.TEACHER ? "👩‍🏫" : "🧑‍💼",
+          regionId: invite.regionId,
+          districtId: invite.districtId,
+          circuitId: invite.circuitId,
+          schoolId: invite.schoolId,
+        },
+      });
+
+      await tx.invite.update({
+        where: { id: invite.id },
+        data: { inviteeId: user.id },
+      });
+
+      if (invite.role === Role.TEACHER) {
+        await tx.teacher.create({ data: { userId: user.id } });
+        for (const classId of invite.classIds) {
+          await tx.teacherClass.create({ data: { teacherId: user.id, classId } });
+        }
       }
-    }
 
-    await prisma.invite.update({
-      where: { id: invite.id },
-      data: { status: InviteStatus.ACCEPTED, inviteeId: user.id, acceptedAt: new Date() },
-    });
-    await prisma.auditLog.create({
-      data: {
-        actorId: user.id,
-        actorName: user.name,
-        action: "ACCEPT_INVITE",
-        summary: `${user.name} joined as ${invite.role} via invite ${token}`,
-      },
+      await tx.auditLog.create({
+        data: {
+          actorId: user.id,
+          actorName: user.name,
+          action: "ACCEPT_INVITE",
+          summary: `${user.name} joined as ${invite.role} via invite ${token}`,
+        },
+      });
     });
 
     refresh();

@@ -8,6 +8,7 @@ import { getSessionState, sessionIsCurrent } from "@/lib/session-state";
 export type Scope = {
   id: string;
   name: string;
+  email: string;
   emoji: string;
   role: Role;
   regionId?: string | null;
@@ -29,6 +30,25 @@ export type GeoTarget = {
 
 const NONE = "__none__";
 
+/** Prefer live account state; the JWT is only proof of identity. */
+function liveScope(id: string, state: NonNullable<Awaited<ReturnType<typeof getSessionState>>>): Scope {
+  return {
+    id,
+    name: state.name,
+    email: state.email,
+    emoji: state.emoji,
+    role: state.role,
+    regionId: state.regionId,
+    districtId: state.districtId,
+    circuitId: state.circuitId,
+    schoolId: state.schoolId,
+    classId: state.classId,
+    classIds: state.classIds,
+    childIds: state.childIds,
+    sessionVersion: state.sessionVersion,
+  };
+}
+
 /** Server-only. Redirects to login when there is no session. */
 export async function requireScope(): Promise<Scope> {
   const session = await getServerSession(authOptions);
@@ -38,22 +58,9 @@ export async function requireScope(): Promise<Scope> {
   // Password resets bump sessionVersion, so a cookie issued before the reset
   // stops working immediately instead of lasting another 12 hours.
   const state = await getSessionState(user.id);
-  if (!sessionIsCurrent(state, user.sessionVersion)) redirect("/login?expired=1");
+  if (!state || !sessionIsCurrent(state, user.sessionVersion)) redirect("/login?expired=1");
 
-  const scope: Scope = {
-    id: user.id,
-    name: user.name ?? "Friend",
-    emoji: user.emoji ?? "🙂",
-    role: user.role,
-    regionId: user.regionId,
-    districtId: user.districtId,
-    circuitId: user.circuitId,
-    schoolId: user.schoolId,
-    classId: user.classId,
-    classIds: user.classIds ?? [],
-    childIds: user.childIds ?? [],
-    sessionVersion: user.sessionVersion ?? 0,
-  };
+  const scope = liveScope(user.id, state);
 
   // A Control Room suspension takes effect immediately for every page, even
   // when the person already has a valid 12-hour session cookie.
@@ -68,22 +75,9 @@ export async function getOptionalScope(): Promise<Scope | null> {
   const user = session.user;
 
   const state = await getSessionState(user.id);
-  if (!sessionIsCurrent(state, user.sessionVersion)) return null;
+  if (!state || !sessionIsCurrent(state, user.sessionVersion)) return null;
 
-  return {
-    id: user.id,
-    name: user.name ?? "Friend",
-    emoji: user.emoji ?? "🙂",
-    role: user.role,
-    regionId: user.regionId,
-    districtId: user.districtId,
-    circuitId: user.circuitId,
-    schoolId: user.schoolId,
-    classId: user.classId,
-    classIds: user.classIds ?? [],
-    childIds: user.childIds ?? [],
-    sessionVersion: user.sessionVersion ?? 0,
-  };
+  return liveScope(user.id, state);
 }
 
 /* ------------------------------------------------------------------ */

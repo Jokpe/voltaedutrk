@@ -75,7 +75,7 @@ export default async function DistrictsPage() {
                   <td className={tdClass}>{district._count.circuits}</td>
                   <td className={tdClass}>
                     <form action={deleteDistrict}>
-                      <Button type="submit" name="id" value={district.id} tone="white" disabled={district._count.circuits > 0}>🗑️</Button>
+                      <Button type="submit" name="id" value={district.id} tone="white" disabled={district._count.circuits > 0} ariaLabel={`Delete district ${district.name}`}>🗑️</Button>
                     </form>
                   </td>
                 </tr>

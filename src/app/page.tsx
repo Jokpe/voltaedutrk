@@ -59,9 +59,11 @@ export default async function HomePage() {
               👀 See how it works
             </a>
           </div>
-          <p className="mt-5 text-sm font-bold text-ink/50">
-            Demo password: <code className="rounded-lg bg-sunshine/30 px-2 py-1">Volta123!</code> · Volta Region accounts are ready to explore.
-          </p>
+          {(process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS === "true") && (
+            <p className="mt-5 text-sm font-bold text-ink/50">
+              Demo password: <code className="rounded-lg bg-sunshine/30 px-2 py-1">Volta123!</code> · Volta Region accounts are ready to explore.
+            </p>
+          )}
         </div>
 
         <div className="relative">

@@ -1,8 +1,7 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 import { evaluateAccess } from "@/lib/access";
-
-const SECRET = process.env.NEXTAUTH_SECRET ?? "jokpe-edutrk-development-secret-change-me";
+import { assertAuthSecret } from "@/lib/env";
 
 function escapeHtml(value: string): string {
   return value
@@ -67,7 +66,10 @@ function forbidden(reason: string): NextResponse {
 }
 
 export async function middleware(req: NextRequest) {
-  const token = await getToken({ req, secret: SECRET });
+  // In production a missing/weak secret throws here, so no route is served
+  // with an unverifiable session. Development keeps the documented demo secret.
+  const secret = assertAuthSecret();
+  const token = await getToken({ req, secret });
   const decision = evaluateAccess({
     pathname: req.nextUrl.pathname,
     searchParams: Object.fromEntries(req.nextUrl.searchParams.entries()),
@@ -113,6 +115,7 @@ export const config = {
     "/learning/:path*",
     "/announcements/:path*",
     "/profile/:path*",
+    "/mfa/:path*",
     "/audit/:path*",
     "/transfers/:path*",
   ],

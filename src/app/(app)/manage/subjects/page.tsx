@@ -80,7 +80,7 @@ export default async function SubjectsPage() {
                   <td className={tdClass}>{subject._count.scores}</td>
                   <td className={tdClass}>
                     <form action={deleteSubject}>
-                      <Button type="submit" name="id" value={subject.id} tone="white">🗑️</Button>
+                      <Button type="submit" name="id" value={subject.id} tone="white" ariaLabel={`Delete subject ${subject.name}`}>🗑️</Button>
                     </form>
                   </td>
                 </tr>

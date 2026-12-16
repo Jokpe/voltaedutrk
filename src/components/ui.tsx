@@ -48,6 +48,7 @@ export function Button({
   value,
   disabled,
   title,
+  ariaLabel,
   form,
   onClick,
 }: {
@@ -59,6 +60,7 @@ export function Button({
   value?: string;
   disabled?: boolean;
   title?: string;
+  ariaLabel?: string;
   form?: string;
   onClick?: () => void;
 }) {
@@ -69,6 +71,7 @@ export function Button({
       value={value}
       disabled={disabled}
       title={title}
+      aria-label={ariaLabel}
       form={form}
       onClick={onClick}
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 px-5 py-3 text-base font-extrabold shadow-pop transition hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 ${buttonTones[tone]} ${className}`}

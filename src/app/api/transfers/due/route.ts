@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { applyDueTransfers } from "@/lib/transfer-runner";
+import { applyDueTransfers, processOutbox } from "@/lib/transfer-runner";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +31,10 @@ async function run(request: Request) {
     );
   }
 
-  const completed = await applyDueTransfers();
+  const result = await applyDueTransfers();
+  const outbox = await processOutbox();
   return NextResponse.json(
-    { ok: true, completed, at: new Date().toISOString() },
+    { ok: true, ...result, outbox, at: new Date().toISOString() },
     { headers: { "cache-control": "no-store" } }
   );
 }

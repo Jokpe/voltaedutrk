@@ -1,27 +1,45 @@
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { AreaBadge } from "@/components/AreaBadge";
+import { Pagination, SearchForm } from "@/components/Pagination";
 import { Card, EmptyState, PageHeader, Table, tdClass, thClass } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
+import { pageNumber, pageRange, searchTerm, type PageParams } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_ROLES } from "@/lib/roles";
 import { requireScope, userWhere } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
-export default async function AuditPage() {
+export default async function AuditPage({ searchParams }: { searchParams: Promise<PageParams> }) {
   const scope = await requireScope();
   requireRoles(scope, ADMIN_ROLES);
+  const params = await searchParams;
+  const q = searchTerm(params.q);
+  const baseWhere: Prisma.AuditLogWhereInput = scope.role === Role.SUPER_ADMIN ? {} : { actor: { is: userWhere(scope) } };
+  const where: Prisma.AuditLogWhereInput = {
+    AND: [
+      baseWhere,
+      ...(q ? [{ OR: [
+        { actorName: { contains: q, mode: "insensitive" as const } },
+        { action: { contains: q, mode: "insensitive" as const } },
+        { summary: { contains: q, mode: "insensitive" as const } },
+      ] }] : []),
+    ],
+  };
+  const page = pageRange(pageNumber(params.page), await prisma.auditLog.count({ where }));
 
   const logs = await prisma.auditLog.findMany({
-    where: scope.role === Role.SUPER_ADMIN ? {} : { actor: { is: userWhere(scope) } },
+    where,
     include: { actor: { select: { name: true, emoji: true } } },
     orderBy: { createdAt: "desc" },
-    take: 80,
+    skip: page.skip,
+    take: page.take,
   });
 
   return (
     <>
       <PageHeader emoji="🛡️" title="Audit log" subtitle="Every privileged change leaves a trace." action={<AreaBadge compact />} />
+      <SearchForm basePath="/audit" placeholder="Search action, person or summary" />
       <Card tint="white" className="p-0 sm:p-0">
         {logs.length === 0 ? (
           <div className="p-6"><EmptyState emoji="🛡️" message="No changes recorded yet." /></div>
@@ -50,6 +68,7 @@ export default async function AuditPage() {
           </Table>
         )}
       </Card>
+      <Pagination page={page.page} totalPages={page.totalPages} basePath="/audit" query={q ? { q } : {}} />
     </>
   );
 }

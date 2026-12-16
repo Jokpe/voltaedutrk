@@ -1,10 +1,12 @@
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { createDeveloperResource, deleteDeveloperResource } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
+import { Pagination, SearchForm } from "@/components/Pagination";
 import {
   Alert, Button, Card, EmptyState, Field, LinkButton, PageHeader, inputClass,
 } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
+import { pageNumber, pageRange, searchTerm, type PageParams } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import {
   CLASS_BANDS, CLASS_BAND_META, RESOURCE_KINDS, RESOURCE_KIND_META, classBandMeta,
@@ -18,20 +20,34 @@ export const dynamic = "force-dynamic";
  * Developer Resource Hub. Everything published here is global: no schoolId and
  * no classId, so every school in Ghana receives it immediately.
  */
-export default async function DeveloperResourcesPage() {
+export default async function DeveloperResourcesPage({ searchParams }: { searchParams: Promise<PageParams> }) {
   const scope = await requireScope();
   requireRoles(scope, [Role.SUPER_ADMIN]);
+  const params = await searchParams;
+  const q = searchTerm(params.q);
+  const where: Prisma.ResourceWhereInput = {
+    schoolId: null,
+    classId: null,
+    ...(q ? { OR: [
+      { title: { contains: q, mode: "insensitive" as const } },
+      { description: { contains: q, mode: "insensitive" as const } },
+      { subject: { name: { contains: q, mode: "insensitive" as const } } },
+    ] } : {}),
+  };
+  const page = pageRange(pageNumber(params.page), await prisma.resource.count({ where }));
 
   const [subjects, resources] = await Promise.all([
     prisma.subject.findMany({ where: { schoolId: null }, orderBy: { name: "asc" } }),
     prisma.resource.findMany({
-      where: { schoolId: null, classId: null },
+      where,
       include: {
         subject: { select: { name: true, emoji: true } },
         uploadedBy: { select: { name: true, emoji: true } },
         _count: { select: { likes: true, comments: true, quizQuestions: true } },
       },
       orderBy: { createdAt: "desc" },
+      skip: page.skip,
+      take: page.take,
     }),
   ]);
 
@@ -166,11 +182,12 @@ export default async function DeveloperResourcesPage() {
 
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-ink">📚 Published resources ({resources.length})</h2>
+          <h2 className="text-xl font-black text-ink">📚 Published resources</h2>
           <span className="rounded-full bg-mint/20 px-3 py-1 text-xs font-black text-ink">
             Live for every school
           </span>
         </div>
+        <SearchForm basePath="/manage/resources" placeholder="Search resources" />
 
         {resources.length === 0 ? (
           <EmptyState emoji="🚀" message="Nothing published yet. Upload your first resource above!" />
@@ -229,7 +246,7 @@ export default async function DeveloperResourcesPage() {
                     )}
                     <form action={deleteDeveloperResource}>
                       <input type="hidden" name="id" value={resource.id} />
-                      <Button type="submit" tone="white" className="min-h-10 px-3 py-2 text-sm">
+                      <Button type="submit" tone="white" ariaLabel={`Remove resource ${resource.title}`} className="min-h-10 px-3 py-2 text-sm">
                         🗑️ Remove
                       </Button>
                     </form>
@@ -239,6 +256,7 @@ export default async function DeveloperResourcesPage() {
             })}
           </div>
         )}
+        <Pagination page={page.page} totalPages={page.totalPages} basePath="/manage/resources" query={q ? { q } : {}} />
       </section>
 
       <div className="mt-6">

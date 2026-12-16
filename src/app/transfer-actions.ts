@@ -11,6 +11,7 @@ import {
 } from "@prisma/client";
 import { z } from "zod";
 import { assertRoles } from "@/lib/guards";
+import { queueOutbox } from "@/lib/outbox";
 import { prisma } from "@/lib/prisma";
 import { getOptionalScope, type Scope } from "@/lib/scope";
 import { getAreaSuspension } from "@/lib/suspension";
@@ -38,6 +39,54 @@ async function audit(scope: Scope, action: string, summary: string) {
   await prisma.auditLog.create({
     data: { actorId: scope.id, actorName: scope.name, action, summary },
   });
+}
+
+/**
+ * Transfer notices are enqueued with the state change, in the same database
+ * transaction. The outbox worker delivers them later, so a mail outage can
+ * never block an approval or leave a silent gap in the audit trail.
+ */
+async function notifyTransfer(
+  tx: Prisma.TransactionClient,
+  transfer: { id: string; studentName: string; fromSchoolName: string; toSchoolName: string; requestedById: string; fromSchoolId: string; toSchoolId: string },
+  suffix: string,
+  subject: string,
+  textBody: string,
+  extraRecipients: { id?: string; email: string }[] = []
+) {
+  const heads = await tx.user.findMany({
+    where: {
+      role: Role.SCHOOL_ADMIN,
+      active: true,
+      schoolId: { in: [transfer.fromSchoolId, transfer.toSchoolId] },
+    },
+    select: { id: true, email: true },
+  });
+  const recipients = new Map<string, { id?: string; email: string }>();
+  const add = (recipient?: { id?: string; email: string }) => {
+    if (recipient?.email?.includes("@")) recipients.set(recipient.email, recipient);
+  };
+  for (const head of heads) add(head);
+  for (const recipient of extraRecipients) add(recipient);
+
+  // The requester's email is not stored on the request, so resolve it too.
+  const requester = await tx.user.findUnique({
+    where: { id: transfer.requestedById },
+    select: { id: true, email: true },
+  });
+  add(requester ?? undefined);
+
+  await queueOutbox(
+    tx,
+    [...recipients.values()].map((recipient) => ({
+      eventKey: `transfer:${transfer.id}:${suffix}:${recipient.email}`,
+      kind: suffix,
+      recipientId: recipient.id ?? null,
+      recipientEmail: recipient.email,
+      subject,
+      text: textBody,
+    }))
+  );
 }
 
 function text(formData: FormData, key: string): string {
@@ -242,6 +291,13 @@ export async function requestTransfer(formData: FormData) {
         scopeId: stage.scopeId,
       })),
     });
+    await notifyTransfer(
+      tx,
+      created,
+      "requested",
+      "Jokpe EduTrk transfer requested",
+      `${scope.name} requested a transfer for ${student.name} from ${fromSchool.name} to ${toSchool.name}, effective ${effectiveDate.toISOString().slice(0, 10)}.`
+    );
     return created;
   });
 
@@ -296,8 +352,12 @@ export async function decideTransfer(formData: FormData) {
 
   if (decision === "reject") {
     await prisma.$transaction(async (tx) => {
-      await tx.transferApproval.update({
-        where: { transferId_stage: { transferId: transfer.id, stage: transfer.currentStage } },
+      const signed = await tx.transferApproval.updateMany({
+        where: {
+          transferId: transfer.id,
+          stage: transfer.currentStage,
+          decision: ApprovalDecision.PENDING,
+        },
         data: {
           decision: ApprovalDecision.REJECTED,
           approverId: scope.id,
@@ -306,10 +366,13 @@ export async function decideTransfer(formData: FormData) {
           decidedAt: now,
         },
       });
-      await tx.transferRequest.update({
-        where: { id: transfer.id },
+      const closed = await tx.transferRequest.updateMany({
+        where: { id: transfer.id, status: TransferStatus.PENDING, currentStage: transfer.currentStage },
         data: { status: TransferStatus.REJECTED, openKey: null },
       });
+      if (signed.count !== 1 || closed.count !== 1) {
+        throw new Error("This stage was already handled by another officer. Refresh the page.");
+      }
       await tx.auditLog.create({
         data: {
           actorId: scope.id,
@@ -318,6 +381,13 @@ export async function decideTransfer(formData: FormData) {
           summary: `Transfer rejected at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}${comment ? ` — ${comment}` : ""}`,
         },
       });
+      await notifyTransfer(
+        tx,
+        transfer,
+        `rejected:${transfer.currentStage}`,
+        "Jokpe EduTrk transfer update",
+        `A transfer for ${transfer.studentName} from ${transfer.fromSchoolName} to ${transfer.toSchoolName} was rejected at ${stage.title}${comment ? `: ${comment}` : "."}`
+      );
     });
     refreshTransfers();
     redirect(`/transfers/${transfer.id}`);
@@ -327,8 +397,26 @@ export async function decideTransfer(formData: FormData) {
 
   if (!isFinal) {
     await prisma.$transaction(async (tx) => {
-      await tx.transferApproval.update({
-        where: { transferId_stage: { transferId: transfer.id, stage: transfer.currentStage } },
+      // Atomic claim: two concurrent submissions cannot both sign the same
+      // stage or advance currentStage twice. The first updateMany wins; the
+      // other rolls the whole transaction back.
+      const claimed = await tx.transferRequest.updateMany({
+        where: {
+          id: transfer.id,
+          status: TransferStatus.PENDING,
+          currentStage: transfer.currentStage,
+        },
+        data: { currentStage: { increment: 1 } },
+      });
+      if (claimed.count !== 1) {
+        throw new Error("This stage was already handled by another officer. Refresh the page.");
+      }
+      const signed = await tx.transferApproval.updateMany({
+        where: {
+          transferId: transfer.id,
+          stage: transfer.currentStage,
+          decision: ApprovalDecision.PENDING,
+        },
         data: {
           decision: ApprovalDecision.APPROVED,
           approverId: scope.id,
@@ -337,10 +425,9 @@ export async function decideTransfer(formData: FormData) {
           decidedAt: now,
         },
       });
-      await tx.transferRequest.update({
-        where: { id: transfer.id },
-        data: { currentStage: { increment: 1 } },
-      });
+      if (signed.count !== 1) {
+        throw new Error("This stage was already handled by another officer. Refresh the page.");
+      }
       await tx.auditLog.create({
         data: {
           actorId: scope.id,
@@ -349,6 +436,13 @@ export async function decideTransfer(formData: FormData) {
           summary: `Transfer approved at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}`,
         },
       });
+      await notifyTransfer(
+        tx,
+        transfer,
+        `approved:${transfer.currentStage}`,
+        "Jokpe EduTrk transfer update",
+        `A transfer for ${transfer.studentName} from ${transfer.fromSchoolName} to ${transfer.toSchoolName} was approved at ${stage.title}.`
+      );
     });
   } else {
     await prisma.$transaction(async (tx) => {
@@ -359,8 +453,12 @@ export async function decideTransfer(formData: FormData) {
       if (!fresh || fresh.status !== TransferStatus.PENDING)
         throw new Error("This request was closed by another officer. Refresh the page.");
 
-      await tx.transferApproval.update({
-        where: { transferId_stage: { transferId: fresh.id, stage: fresh.currentStage } },
+      const signed = await tx.transferApproval.updateMany({
+        where: {
+          transferId: fresh.id,
+          stage: fresh.currentStage,
+          decision: ApprovalDecision.PENDING,
+        },
         data: {
           decision: ApprovalDecision.APPROVED,
           approverId: scope.id,
@@ -369,6 +467,9 @@ export async function decideTransfer(formData: FormData) {
           decidedAt: now,
         },
       });
+      if (signed.count !== 1) {
+        throw new Error("This stage was already handled by another officer. Refresh the page.");
+      }
 
       if (fresh.effectiveDate.getTime() <= startOfTodayUtc().getTime()) {
         // The boundary has arrived: move the learner now.
@@ -388,6 +489,13 @@ export async function decideTransfer(formData: FormData) {
             summary: `Transfer fully approved: ${fresh.studentName}, ${fresh.fromSchoolName} → ${fresh.toSchoolName}. Scheduled for ${fresh.effectiveDate.toISOString().slice(0, 10)}.`,
           },
         });
+        await notifyTransfer(
+          tx,
+          fresh,
+          "scheduled",
+          "Jokpe EduTrk transfer approved",
+          `All approvals are in for ${fresh.studentName} to move from ${fresh.fromSchoolName} to ${fresh.toSchoolName}. The learner stays at the releasing school until ${fresh.effectiveDate.toISOString().slice(0, 10)}.`
+        );
       }
     });
   }
@@ -433,8 +541,17 @@ export async function cancelTransfer(formData: FormData) {
         summary: `Transfer cancelled: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}${reason ? ` — ${reason}` : ""}`,
       },
     });
+    await notifyTransfer(
+      tx,
+      transfer,
+      "cancelled",
+      "Jokpe EduTrk transfer update",
+      `A transfer for ${transfer.studentName} from ${transfer.fromSchoolName} to ${transfer.toSchoolName} was cancelled${reason ? `: ${reason}` : "."}`
+    );
   });
 
   refreshTransfers();
   redirect(`/transfers/${transfer.id}`);
 }
+
+

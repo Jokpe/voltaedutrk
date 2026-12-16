@@ -122,6 +122,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
             {questions.length > 1 && (
               <button
                 type="button"
+                aria-label={`Remove question ${index + 1}`}
                 onClick={() => setQuestions((current) => current.filter((_, i) => i !== index))}
                 className="rounded-2xl border-2 border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink/60 transition hover:bg-bubblegum/15"
               >

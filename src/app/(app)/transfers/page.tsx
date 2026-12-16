@@ -3,10 +3,13 @@ import { AreaBadge } from "@/components/AreaBadge";
 import {
   Alert, Card, EmptyState, LinkButton, PageHeader, Table, tdClass, thClass,
 } from "@/components/ui";
+import { Pagination, SearchForm } from "@/components/Pagination";
 import { requireRoles } from "@/lib/guards";
+import { pageNumber, pageRange, searchTerm, type PageParams } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import { requireScope } from "@/lib/scope";
 import { applyDueTransfers } from "@/lib/transfer-runner";
+import { transferVisibleWhere } from "@/lib/transfer-visibility";
 import {
   canDecide, decidedApproverIds, isScheduledTransfer, planFromApprovals, stageForActor,
   transferStatusLabel, type TransferActor,
@@ -22,34 +25,35 @@ const STATUS_STYLE: Record<TransferStatus, string> = {
   EXPIRED: "bg-ink/10 text-ink/60",
 };
 
-/** The narrowest tenant boundary for this role — never the whole region for a school admin. */
-function visibleWhere(scope: Awaited<ReturnType<typeof requireScope>>): Prisma.TransferRequestWhereInput {
-  switch (scope.role) {
-    case Role.SUPER_ADMIN:
-      return {};
-    case Role.REGION_ADMIN:
-      return { OR: [{ fromRegionId: scope.regionId ?? "__none__" }, { toRegionId: scope.regionId ?? "__none__" }] };
-    case Role.DISTRICT_ADMIN:
-      return { OR: [{ fromDistrictId: scope.districtId ?? "__none__" }, { toDistrictId: scope.districtId ?? "__none__" }] };
-    case Role.CIRCUIT_ADMIN:
-      return { OR: [{ fromCircuitId: scope.circuitId ?? "__none__" }, { toCircuitId: scope.circuitId ?? "__none__" }] };
-    default:
-      return { OR: [{ fromSchoolId: scope.schoolId ?? "__none__" }, { toSchoolId: scope.schoolId ?? "__none__" }] };
-  }
-}
-
-export default async function TransfersPage() {
+export default async function TransfersPage({ searchParams }: { searchParams: Promise<PageParams> }) {
   const scope = await requireScope();
   requireRoles(scope, [
     Role.SUPER_ADMIN, Role.REGION_ADMIN, Role.DISTRICT_ADMIN, Role.CIRCUIT_ADMIN, Role.SCHOOL_ADMIN,
   ]);
   await applyDueTransfers();
 
+  const params = await searchParams;
+  const q = searchTerm(params.q);
+  const baseWhere = transferVisibleWhere(scope);
+  const where: Prisma.TransferRequestWhereInput = {
+    AND: [
+      baseWhere,
+      ...(q ? [{ OR: [
+        { studentName: { contains: q, mode: "insensitive" as const } },
+        { fromSchoolName: { contains: q, mode: "insensitive" as const } },
+        { toSchoolName: { contains: q, mode: "insensitive" as const } },
+        { fromAdmissionNumber: { contains: q, mode: "insensitive" as const } },
+      ] }] : []),
+    ],
+  };
+  const page = pageRange(pageNumber(params.page), await prisma.transferRequest.count({ where }));
+
   const transfers = await prisma.transferRequest.findMany({
-    where: visibleWhere(scope),
+    where,
     include: { approvals: { orderBy: { stage: "asc" } } },
     orderBy: [{ status: "asc" }, { createdAt: "desc" }],
-    take: 150,
+    skip: page.skip,
+    take: page.take,
   });
 
   const actor: TransferActor = {
@@ -145,8 +149,12 @@ export default async function TransfersPage() {
       {scope.role === Role.SCHOOL_ADMIN && (
         <div className="mb-6 flex flex-wrap gap-3">
           <LinkButton href="/transfers/new" tone="grape">➕ New transfer request</LinkButton>
+          <a href="/api/export/transfers" className="inline-flex min-h-11 items-center rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-2 text-sm font-black text-ink">
+            ⬇️ Export CSV
+          </a>
         </div>
       )}
+      <SearchForm basePath="/transfers" placeholder="Search learner, school or student ID" />
 
       {rows.length === 0 ? (
         <Card>
@@ -202,6 +210,7 @@ export default async function TransfersPage() {
           </Alert>
         </div>
       )}
+      <Pagination page={page.page} totalPages={page.totalPages} basePath="/transfers" query={q ? { q } : {}} />
     </>
   );
 }

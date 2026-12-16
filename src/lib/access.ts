@@ -68,6 +68,7 @@ export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
   { prefix: "/learning", roles: EVERYONE },
   { prefix: "/announcements", roles: EVERYONE },
   { prefix: "/profile", roles: EVERYONE },
+  { prefix: "/mfa", roles: EVERYONE },
   { prefix: "/audit", roles: ADMINS },
   // A transfer touches two schools, so every supervising level may read it.
   { prefix: "/transfers", roles: ADMINS },
@@ -166,8 +167,9 @@ export function evaluateAccess(input: AccessInput): AccessDecision {
     return { allowed: true };
   }
   if (!input.token) return { allowed: false, status: 401, reason: "Not signed in" };
+  const token = input.token;
 
-  const role = input.token.role as RoleKey | undefined;
+  const role = token.role as RoleKey | undefined;
   if (!role || !ALL_ROLES.includes(role)) {
     return { allowed: false, status: 403, reason: "Unknown or missing role" };
   }
@@ -182,16 +184,37 @@ export function evaluateAccess(input: AccessInput): AccessDecision {
   }
 
   const requested = requestedScope(input);
+
+  // Deepest geographic level the token actually owns. A user who owns a
+  // district may ask for a school only when the request also carries that
+  // district: a bare `schoolId` cannot prove it belongs to their chain.
+  const ownedIndex = GEO_FIELDS.reduce(
+    (deepest, field, index) => (token[field] ? index : deepest),
+    -1
+  );
+
   for (const field of GEO_FIELDS) {
     const askedFor = requested[field];
     if (!askedFor) continue;
-    const own = input.token[field];
-    if (!own) continue; // e.g. SUPER_ADMIN owns all regions; no boundary to compare.
-    if (askedFor !== own) {
+    if (role === "SUPER_ADMIN") continue;
+
+    const own = token[field];
+    if (own && askedFor !== own) {
       return {
         allowed: false,
         status: 403,
         reason: `You may only access your own ${field.replace("Id", "")} (cross-tenant request blocked)`,
+      };
+    }
+    if (own) continue;
+
+    const askedIndex = GEO_FIELDS.indexOf(field);
+    const ancestor = GEO_FIELDS[ownedIndex];
+    if (askedIndex <= ownedIndex || !ancestor || token[ancestor] !== requested[ancestor]) {
+      return {
+        allowed: false,
+        status: 403,
+        reason: `That ${field.replace("Id", "")} is outside your area (incomplete geographic chain)`,
       };
     }
   }

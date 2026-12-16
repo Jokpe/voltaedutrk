@@ -87,7 +87,7 @@ export default async function SchoolsPage() {
                   <td className={tdClass}>{school._count.classes}</td>
                   <td className={tdClass}>
                     <form action={deleteSchool}>
-                      <Button type="submit" name="id" value={school.id} tone="white" disabled={school._count.users > 0}>🗑️</Button>
+                      <Button type="submit" name="id" value={school.id} tone="white" disabled={school._count.users > 0} ariaLabel={`Delete school ${school.name}`}>🗑️</Button>
                     </form>
                   </td>
                 </tr>

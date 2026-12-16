@@ -153,8 +153,13 @@ type UserSeed = {
 };
 
 async function main() {
+  if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_SEED !== "true") {
+    throw new Error(
+      "Demo seeding is disabled in production. Set ALLOW_DEMO_SEED=true only in an isolated test environment."
+    );
+  }
   console.log("🌱 Seeding Jokpe EduTrk demo data...");
-  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
+  const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12);
   const year = new Date().getUTCFullYear();
 
   const regionIds: Record<string, string> = {};

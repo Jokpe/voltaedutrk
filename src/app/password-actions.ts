@@ -1,13 +1,13 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { createHash } from "node:crypto";
-import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { clientIpFingerprint, hashThrottleKey } from "@/lib/throttle";
 import { canManage } from "@/lib/roles";
 import { getOptionalScope, userWhere } from "@/lib/scope";
 import { getAreaSuspension } from "@/lib/suspension";
 import { emailConfigured, sendEmail } from "@/lib/email";
+import { passwordError } from "@/lib/password";
 import {
   RESET_ATTEMPTS_PER_TOKEN,
   RESET_REQUESTS_PER_IP,
@@ -37,22 +37,6 @@ function validEmail(value: string): boolean {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value);
 }
 
-/** Never store a raw IP address; the throttle key only needs a stable fingerprint. */
-async function clientIpHash(): Promise<string | null> {
-  const requestHeaders = await headers();
-  const raw =
-    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    requestHeaders.get("x-real-ip")?.trim() ||
-    "";
-  if (!raw) return null;
-  return createHash("sha256").update(raw, "utf8").digest("hex").slice(0, 40);
-}
-
-async function originFromHeaders(): Promise<string | null> {
-  const requestHeaders = await headers();
-  const origin = requestHeaders.get("origin");
-  return origin && /^https?:\/\//i.test(origin) ? origin : null;
-}
 
 async function logAudit(
   action: string,
@@ -103,9 +87,9 @@ export async function requestPasswordReset(formData: FormData): Promise<RequestR
     };
   }
 
-  const ipHash = await clientIpHash();
-  if (ipHash) {
-    const ipAllowed = await consumeThrottle(`reset:ip:${ipHash}`, RESET_REQUESTS_PER_IP);
+  const ipKey = await clientIpFingerprint();
+  if (ipKey) {
+    const ipAllowed = await consumeThrottle(`reset:ip:${ipKey}`, RESET_REQUESTS_PER_IP);
     if (!ipAllowed) {
       return { ok: true, message: GENERIC_MESSAGE, delivered: false, emailConfigured: true };
     }
@@ -133,7 +117,7 @@ export async function requestPasswordReset(formData: FormData): Promise<RequestR
   }
 
   const { token, tokenHash, expiresAt } = createResetToken();
-  const link = resetUrl(token, await originFromHeaders());
+  const link = resetUrl(token);
 
   await prisma.$transaction([
     prisma.passwordResetToken.deleteMany({ where: { userId: user.id, usedAt: null } }),
@@ -172,12 +156,8 @@ export async function resetPassword(formData: FormData): Promise<ResetPasswordRe
   if (!looksLikeResetToken(token)) {
     return { ok: false, error: "That reset link is not valid. Ask for a new one." };
   }
-  if (password.length < 8) {
-    return { ok: false, error: "Choose a password with at least 8 characters." };
-  }
-  if (password.length > 128) {
-    return { ok: false, error: "That password is too long. Use 128 characters or fewer." };
-  }
+  const policyError = passwordError(password);
+  if (policyError) return { ok: false, error: policyError };
   if (password !== confirm) {
     return { ok: false, error: "The two passwords do not match." };
   }
@@ -287,7 +267,7 @@ export async function createResetLink(formData: FormData): Promise<AdminResetRes
   }
 
   const { token, tokenHash, expiresAt } = createResetToken();
-  const link = resetUrl(token, await originFromHeaders());
+  const link = resetUrl(token);
 
   await prisma.$transaction([
     prisma.passwordResetToken.deleteMany({ where: { userId: target.id, usedAt: null } }),

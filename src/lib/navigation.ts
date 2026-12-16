@@ -169,6 +169,13 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Community",
   },
   {
+    label: "Two-factor Auth",
+    href: "/mfa",
+    emoji: "🔐",
+    roles: Object.values(Role),
+    group: "Community",
+  },
+  {
     label: "Audit Log",
     href: "/audit",
     emoji: "🛡️",

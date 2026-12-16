@@ -75,7 +75,7 @@ export default async function RegionsPage() {
                   <td className={tdClass}>{region._count.users}</td>
                   <td className={tdClass}>
                     <form action={deleteRegion}>
-                      <Button type="submit" name="id" value={region.id} tone="white" disabled={region._count.districts > 0} title="Remove its districts first">
+                      <Button type="submit" name="id" value={region.id} tone="white" disabled={region._count.districts > 0} title="Remove its districts first" ariaLabel={`Delete region ${region.name}`}>
                         🗑️
                       </Button>
                     </form>

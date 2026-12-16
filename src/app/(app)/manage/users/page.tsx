@@ -1,12 +1,16 @@
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { createUser, deleteUser, toggleUserActive } from "@/app/actions";
+import { resetUserMfaForm } from "@/app/mfa-actions";
 import { AreaBadge } from "@/components/AreaBadge";
+import { Pagination, SearchForm } from "@/components/Pagination";
 import { ResetPasswordButton } from "@/components/ResetPasswordButton";
+import { UserImportPanel } from "@/components/UserImportPanel";
 import {
   Alert, Button, Card, EmptyState, Field, PageHeader, RoleBadge, Table,
   inputClass, tdClass, thClass,
 } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
+import { pageNumber, pageRange, searchTerm, type PageParams } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_ROLES, ROLE_LABEL, assignableRoles, canManage } from "@/lib/roles";
 import {
@@ -15,17 +19,38 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default async function PeoplePage() {
+export default async function PeoplePage({ searchParams }: { searchParams: Promise<PageParams> }) {
   const scope = await requireScope();
   requireRoles(scope, [...ADMIN_ROLES, Role.TEACHER]);
+
+  const params = await searchParams;
+  const q = searchTerm(params.q);
+  // AND keeps the tenant boundary intact even when the search adds its own OR.
+  const userFilter: Prisma.UserWhereInput = {
+    AND: [
+      userWhere(scope),
+      ...(q ? [{ OR: [
+        { name: { contains: q, mode: "insensitive" as const } },
+        { email: { contains: q, mode: "insensitive" as const } },
+      ] }] : []),
+    ],
+  };
+  const page = pageRange(pageNumber(params.page), await prisma.user.count({ where: userFilter }));
 
   const canCreate = assignableRoles(scope.role);
   const isAdmin = ADMIN_ROLES.includes(scope.role);
 
   const [users, regions, districts, circuits, schools, classes, students] = await Promise.all([
     prisma.user.findMany({
-      where: userWhere(scope),
-      include: {
+      where: userFilter,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        emoji: true,
+        role: true,
+        active: true,
+        mfaEnabled: true,
         region: { select: { name: true } },
         district: { select: { name: true } },
         circuit: { select: { name: true } },
@@ -33,7 +58,8 @@ export default async function PeoplePage() {
         class: { select: { name: true } },
       },
       orderBy: [{ role: "asc" }, { name: "asc" }],
-      take: 200,
+      skip: page.skip,
+      take: page.take,
     }),
     scope.role === Role.SUPER_ADMIN
       ? prisma.region.findMany({ where: regionWhere(scope), orderBy: { name: "asc" } })
@@ -175,7 +201,13 @@ export default async function PeoplePage() {
       )}
 
       <section className="mt-8">
-        <h2 className="mb-4 text-xl font-black text-ink">People you can see ({users.length})</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-black text-ink">People you can see</h2>
+          <a href="/api/export/users" className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink">
+            ⬇️ Export CSV
+          </a>
+        </div>
+        <SearchForm basePath="/manage/users" placeholder="Search name or email" hidden={{}} />
         {users.length === 0 ? (
           <EmptyState emoji="👥" message="No people in your area yet." />
         ) : (
@@ -220,10 +252,18 @@ export default async function PeoplePage() {
                       {user.active && canManage(scope.role, user.role) && (
                         <ResetPasswordButton userId={user.id} name={user.name} />
                       )}
+                      {user.mfaEnabled && canManage(scope.role, user.role) && (
+                        <form action={resetUserMfaForm}>
+                          <input type="hidden" name="userId" value={user.id} />
+                          <Button type="submit" tone="white" title="Reset lost MFA device">
+                            🔐 Reset MFA
+                          </Button>
+                        </form>
+                      )}
                       {user.id !== scope.id && (
                         <form action={toggleUserActive}>
                           <input type="hidden" name="id" value={user.id} />
-                          <Button type="submit" tone="white" title={user.active ? "Suspend" : "Reinstate"}>
+                          <Button type="submit" tone="white" title={user.active ? "Suspend" : "Reinstate"} ariaLabel={`${user.active ? "Suspend" : "Reinstate"} ${user.name}`}>
                             {user.active ? "⏸️" : "▶️"}
                           </Button>
                         </form>
@@ -231,7 +271,7 @@ export default async function PeoplePage() {
                       {user.id !== scope.id && (
                         <form action={deleteUser}>
                           <input type="hidden" name="id" value={user.id} />
-                          <Button type="submit" tone="white" title="Delete">🗑️</Button>
+                          <Button type="submit" tone="white" title="Delete" ariaLabel={`Delete ${user.name}`}>🗑️</Button>
                         </form>
                       )}
                     </div>
@@ -241,6 +281,7 @@ export default async function PeoplePage() {
             </tbody>
           </Table>
         )}
+        <Pagination page={page.page} totalPages={page.totalPages} basePath="/manage/users" query={q ? { q } : {}} />
         <div className="mt-3">
           <Alert kind="info">
             🔒 You cannot create, edit or delete accounts at your own level or above.
@@ -249,6 +290,9 @@ export default async function PeoplePage() {
           </Alert>
         </div>
       </section>
+      {canCreate.length > 0 && <UserImportPanel />}
     </>
   );
 }
+
+

@@ -9,6 +9,11 @@ import { Button, Card, inputClass, labelClass } from "@/components/ui";
 
 type DemoAccount = { label: string; email: string; note?: string };
 
+// Production installs hide demo credentials unless explicitly enabled for a
+// training deployment. Development keeps the documented demos.
+const SHOW_DEMO_ACCOUNTS =
+  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS === "true";
+
 const LEARNER_DEMOS: DemoAccount[] = [
   { label: "🧒 Student", email: "student1@jokpe-edu.gov.gh", note: "Learner account" },
   { label: "👨‍👩‍👧 Parent", email: "parent1@jokpe-edu.gov.gh", note: "Parent / guardian" },
@@ -29,6 +34,8 @@ function LoginContent() {
   const sessionExpired = searchParams.get("expired") === "1";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaRequired, setMfaRequired] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [showDemo, setShowDemo] = useState(false);
@@ -44,8 +51,32 @@ function LoginContent() {
     event.preventDefault();
     setBusy(true);
     setError("");
-    const result = await signIn("credentials", { email, password, redirect: false });
+    const result = await signIn("credentials", {
+      email,
+      password,
+      mfaCode,
+      redirect: false,
+    });
+    if (result?.error === "MFA_REQUIRED") {
+      setMfaRequired(true);
+      setError("Enter the 6-digit code from your authenticator app.");
+      setBusy(false);
+      return;
+    }
+    if (result?.error === "MFA_INVALID") {
+      setMfaRequired(true);
+      setError("That code did not work. Wait for the next code and try again.");
+      setBusy(false);
+      return;
+    }
+    if (result?.error === "MFA_TOO_MANY_ATTEMPTS") {
+      setMfaRequired(true);
+      setError("Too many incorrect codes. Try again later or ask an administrator to reset MFA.");
+      setBusy(false);
+      return;
+    }
     if (result?.error) {
+      setMfaRequired(false);
       setError("That email or password did not work. Check your details and try again.");
       setBusy(false);
       return;
@@ -136,8 +167,27 @@ function LoginContent() {
                 placeholder="Enter your password"
               />
             </div>
+            {mfaRequired && (
+              <div>
+                <label className={labelClass} htmlFor="mfa-code">
+                  Authenticator code
+                </label>
+                <input
+                  id="mfa-code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  value={mfaCode}
+                  onChange={(event) => setMfaCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                  className={inputClass}
+                  placeholder="123456"
+                />
+              </div>
+            )}
             {error && (
-              <p className="rounded-2xl border-2 border-bubblegum bg-bubblegum/15 px-4 py-3 text-sm font-bold text-ink">
+              <p role="alert" className="rounded-2xl border-2 border-bubblegum bg-bubblegum/15 px-4 py-3 text-sm font-bold text-ink">
                 {error}
               </p>
             )}
@@ -146,6 +196,7 @@ function LoginContent() {
             </Button>
           </form>
 
+          {SHOW_DEMO_ACCOUNTS && (
           <div className="mt-6 border-t-2 border-ink/10 pt-4">
             <button
               type="button"
@@ -233,6 +284,7 @@ function LoginContent() {
               </div>
             )}
           </div>
+          )}
         </Card>
       </div>
     </main>

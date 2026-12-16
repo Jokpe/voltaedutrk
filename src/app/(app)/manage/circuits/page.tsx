@@ -72,7 +72,7 @@ export default async function CircuitsPage() {
                   <td className={tdClass}>{circuit._count.schools}</td>
                   <td className={tdClass}>
                     <form action={deleteCircuit}>
-                      <Button type="submit" name="id" value={circuit.id} tone="white" disabled={circuit._count.schools > 0}>🗑️</Button>
+                      <Button type="submit" name="id" value={circuit.id} tone="white" disabled={circuit._count.schools > 0} ariaLabel={`Delete circuit ${circuit.name}`}>🗑️</Button>
                     </form>
                   </td>
                 </tr>

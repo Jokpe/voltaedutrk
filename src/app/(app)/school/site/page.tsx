@@ -278,7 +278,7 @@ export default async function SchoolSiteEditorPage() {
                   <img src={photo.url} alt={photo.caption ?? "Gallery photo"} className="h-28 w-full object-cover" />
                   <form action={deleteGalleryPhoto} className="p-2">
                     <input type="hidden" name="id" value={photo.id} />
-                    <Button type="submit" tone="white" className="w-full text-sm">
+                    <Button type="submit" tone="white" ariaLabel="Remove gallery photo" className="w-full text-sm">
                       🗑️ Remove
                     </Button>
                   </form>
@@ -346,7 +346,7 @@ export default async function SchoolSiteEditorPage() {
                   <p className="mt-1 line-clamp-3 text-sm font-semibold text-ink/65">{item.body}</p>
                   <form action={deleteSiteNews} className="mt-3">
                     <input type="hidden" name="id" value={item.id} />
-                    <Button type="submit" tone="white" className="text-sm">
+                    <Button type="submit" tone="white" ariaLabel={`Delete post ${item.title ?? ""}`} className="text-sm">
                       🗑️ Delete post
                     </Button>
                   </form>

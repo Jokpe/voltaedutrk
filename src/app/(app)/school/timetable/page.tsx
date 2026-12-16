@@ -123,7 +123,7 @@ export default async function SchoolTimetablePage({
                                 <p className="mt-1 text-[10px] font-bold opacity-80">{entry.teacher ? `${entry.teacher.emoji} ${entry.teacher.name}` : "—"}</p>
                                 <form action={deleteTimetableEntry} className="mt-1">
                                   <input type="hidden" name="id" value={entry.id} />
-                                  <Button type="submit" tone="white" className="min-h-7 px-2 py-1 text-[10px]">🗑️</Button>
+                                  <Button type="submit" tone="white" ariaLabel="Delete timetable entry" className="min-h-7 px-2 py-1 text-[10px]">🗑️</Button>
                                 </form>
                               </div>
                             ) : <span className="text-xs font-bold text-ink/25">—</span>}

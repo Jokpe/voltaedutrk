@@ -278,6 +278,10 @@ model User {
   lastLoginAt     DateTime?
   /// Incremented after a password reset so every older session stops working.
   sessionVersion  Int              @default(0)
+  /// Optional app-based second factor. The secret is encrypted at rest.
+  mfaEnabled      Boolean          @default(false)
+  mfaSecret       String?
+  mfaEnrolledAt   DateTime?
 
   teacherClasses  TeacherClass[]
   classSubjects   ClassSubject[]   @relation("ClassSubjectTeacher")
@@ -855,3 +859,44 @@ model TransferArchive {
   @@index([studentUserId])
   @@map("transfer_archives")
 }
+
+enum OutboxStatus {
+  PENDING
+  SENT
+  SKIPPED
+  FAILED
+}
+
+/// Reliable transfer notifications. Rows are written in the same transaction
+/// as the state change, then a separate worker delivers them.
+model NotificationOutbox {
+  id             String       @id @default(cuid())
+  eventKey       String       @unique
+  kind           String
+  recipientId    String?
+  recipientEmail String
+  subject        String
+  text           String
+  html           String
+  status         OutboxStatus @default(PENDING)
+  attempts       Int          @default(0)
+  nextAttemptAt  DateTime     @default(now())
+  sentAt         DateTime?
+  lastError      String?
+  createdAt      DateTime     @default(now())
+
+  @@index([status, nextAttemptAt])
+  @@map("notification_outbox")
+}
+
+/// Short-lived leases for scheduled jobs. A row lock makes the transfer runner
+/// safe across multiple app instances, not just within one Node process.
+model JobLock {
+  key         String    @id
+  lockedUntil DateTime?
+  lastRunAt   DateTime?
+  updatedAt   DateTime  @default(now()) @updatedAt
+
+  @@map("job_locks")
+}
+

@@ -61,8 +61,15 @@ check(
   "Login brand is the Jokpe EduTrk logo",
   loginPage.text.includes("jokpe-logo") && loginPage.text.includes("Jokpe EduTrk")
 );
-check("Login shows the Jokpe demo email", loginPage.text.includes("region@jokpe-edu.gov.gh"));
-check("Login keeps the demo password", loginPage.text.includes(password));
+const demoHidden = process.env.SMOKE_DEMO_HIDDEN === "true";
+if (demoHidden) {
+  const homePage = await get("/");
+  check("Home page hides the demo password in production", !homePage.text.includes(password));
+  check("Login hides demo credentials in production", !loginPage.text.includes("region@jokpe-edu.gov.gh"));
+} else {
+  check("Login shows the Jokpe demo email", loginPage.text.includes("region@jokpe-edu.gov.gh"));
+  check("Login keeps the demo password", loginPage.text.includes(password));
+}
 
 for (const path of ["/r/volta", "/d/jokpe-municipal", "/c/jokpe-central", "/s/jokpe-model-school"]) {
   const page = await get(path);

@@ -1,5 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
+import { appBaseUrl } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
+import { consumeThrottle as consumeDbThrottle, THROTTLE_WINDOW_MS } from "@/lib/throttle";
 
 /** How long a reset link stays valid. Short enough to limit damage, long enough to be useful. */
 export const RESET_TOKEN_TTL_MINUTES = 45;
@@ -11,7 +13,7 @@ export const RESET_REQUESTS_PER_IP = 10;
 /** Repeated attempts on a single link before it is treated as a brute-force attempt. */
 export const RESET_ATTEMPTS_PER_TOKEN = 8;
 
-export const RESET_WINDOW_MS = 60 * 60 * 1000;
+export const RESET_WINDOW_MS = THROTTLE_WINDOW_MS;
 
 export function hashResetToken(token: string): string {
   return createHash("sha256").update(token, "utf8").digest("hex");
@@ -31,47 +33,21 @@ export function looksLikeResetToken(value: string): boolean {
   return /^[A-Za-z0-9_-]{40,100}$/.test(value);
 }
 
-/**
- * Durable fixed-window counter. Returns true while the caller is within `limit`.
- * One row per key, so it works across restarts and multiple app instances.
- */
+/** Backwards-compatible alias for callers that import the throttle from here. */
 export async function consumeThrottle(
   key: string,
   limit: number,
   windowMs: number = RESET_WINDOW_MS
 ): Promise<boolean> {
-  const now = new Date();
-  const windowEnd = new Date(now.getTime() + windowMs);
-  const bucket = await prisma.authThrottle.findUnique({ where: { key } });
-
-  if (!bucket || bucket.windowEnd <= now) {
-    await prisma.authThrottle.upsert({
-      where: { key },
-      create: { key, count: 1, windowEnd },
-      update: { count: 1, windowEnd },
-    });
-    return true;
-  }
-
-  const updated = await prisma.authThrottle.update({
-    where: { key },
-    data: { count: { increment: 1 } },
-  });
-  return updated.count <= limit;
+  return consumeDbThrottle(key, limit, windowMs);
 }
 
-/** Normalises the configured public URL (no trailing slash). */
-export function appBaseUrl(fallbackOrigin?: string | null): string {
-  const raw =
-    process.env.NEXT_PUBLIC_APP_URL?.trim() ||
-    process.env.NEXTAUTH_URL?.trim() ||
-    fallbackOrigin?.trim() ||
-    "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
-}
-
-export function resetUrl(token: string, fallbackOrigin?: string | null): string {
-  return `${appBaseUrl(fallbackOrigin)}/reset-password/${token}`;
+/**
+ * Reset links use only the configured public URL. A request's Host / Origin
+ * header is attacker-controlled and must never choose where a token is sent.
+ */
+export function resetUrl(token: string): string {
+  return `${appBaseUrl()}/reset-password/${token}`;
 }
 
 /** Loads a token and its user, returning null for unknown, used or expired links. */

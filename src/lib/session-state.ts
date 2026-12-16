@@ -1,21 +1,63 @@
 import { cache } from "react";
+import { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
+/**
+ * Live account state for a signed-in user. Reading it on every server render
+ * means a password reset, suspension, role change, class assignment or student
+ * transfer takes effect immediately instead of waiting for the JWT to expire.
+ */
 export type SessionState = {
   active: boolean;
   sessionVersion: number;
+  name: string;
+  email: string;
+  emoji: string;
+  role: Role;
+  regionId: string | null;
+  districtId: string | null;
+  circuitId: string | null;
+  schoolId: string | null;
+  classId: string | null;
+  classIds: string[];
+  childIds: string[];
 };
 
-/**
- * Live account state for a signed-in user. A password reset increments
- * `sessionVersion`, which makes every JWT issued before the reset stale even
- * though the cookie itself has not expired.
- */
 export const getSessionState = cache(async (userId: string): Promise<SessionState | null> => {
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { active: true, sessionVersion: true },
+    select: {
+      active: true,
+      sessionVersion: true,
+      name: true,
+      email: true,
+      emoji: true,
+      role: true,
+      regionId: true,
+      districtId: true,
+      circuitId: true,
+      schoolId: true,
+      classId: true,
+      teacherClasses: { select: { classId: true } },
+      children: { select: { studentId: true } },
+    },
   });
+  if (!user) return null;
+  return {
+    active: user.active,
+    sessionVersion: user.sessionVersion,
+    name: user.name,
+    email: user.email,
+    emoji: user.emoji,
+    role: user.role,
+    regionId: user.regionId,
+    districtId: user.districtId,
+    circuitId: user.circuitId,
+    schoolId: user.schoolId,
+    classId: user.classId,
+    classIds: user.teacherClasses.map((link) => link.classId),
+    childIds: user.children.map((link) => link.studentId),
+  };
 });
 
 export function sessionIsCurrent(

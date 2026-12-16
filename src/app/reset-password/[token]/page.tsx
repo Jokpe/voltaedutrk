@@ -101,7 +101,8 @@ export default async function ResetPasswordPage({
           <div className="mt-6 rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
             <p className="text-sm font-extrabold text-ink">💡 Make it memorable and private</p>
             <p className="mt-1 text-xs font-bold text-ink/60">
-              Use at least 8 characters. Do not reuse a password from another website.
+              Use 8+ characters with at least three of: lowercase, uppercase, number, symbol. Do not reuse a password
+              from another website.
             </p>
           </div>
         </Card>

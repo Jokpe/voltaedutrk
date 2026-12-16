@@ -306,3 +306,13 @@ public/site/              # default hero, logo and gallery illustrations
 public/uploads/           # School Admin images and Developer resources (created at runtime)
 ```
 
+## Hardening, migration and operations
+
+- **Migrations:** `prisma/migrations/0001_initial` through `0004_hardening` are the reviewed path. Use `prisma migrate deploy`, never `db push`, on staging/production. `0003_transfers` is preserved.
+- **Auth:** production fails closed without a strong `NEXTAUTH_SECRET`. Login throttling hashes the user/IP key; session scope is rebuilt from live DB state on every request. Optional TOTP MFA is encrypted at rest and can be reset by an admin.
+- **Demo accounts:** the credential panel and home-page demo password are hidden in production unless `NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS=true`. Never enable it on a public deployment.
+- **Transfers:** approvals are atomic, archives are hash-verified, and boundary application uses a DB lease. Fully approved transfers remain `PENDING` until 1 September / 1 January / 1 April; source history is never rewritten.
+- **Jobs:** call `POST /api/transfers/due` daily with `Authorization: Bearer $TRANSFER_CRON_SECRET`. The same endpoint drains the notification outbox; no email credentials are required for the app to function.
+- **Bulk people:** `/manage/users` supports dry-run and all-or-nothing CSV import plus scoped CSV export at `/api/export/users`; transfers export at `/api/export/transfers`.
+- **Checks:** `npm run lint`, `npm run typecheck`, `npm run test:rbac`, `npm run build`. See `PRODUCTION_READINESS.md` and `docs/OPERATIONS.md` for the deployment runbook.
+

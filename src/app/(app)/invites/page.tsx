@@ -53,13 +53,13 @@ function StatusPill({ status }: { status: string }) {
 
 function TreeNode({
   invite,
-  children,
+  childrenByParent,
 }: {
   invite: VisibleInvite;
-  children: Map<string, VisibleInvite[]>;
+  childrenByParent: Map<string, VisibleInvite[]>;
 }) {
   const status = effectiveStatus(invite.status, invite.expiresAt);
-  const kids = children.get(invite.id) ?? [];
+  const kids = childrenByParent.get(invite.id) ?? [];
 
   return (
     <li className="relative pl-7">
@@ -81,7 +81,7 @@ function TreeNode({
       {kids.length > 0 && (
         <ul className="mt-3 space-y-3">
           {kids.map((child) => (
-            <TreeNode key={child.id} invite={child} children={children} />
+            <TreeNode key={child.id} invite={child} childrenByParent={childrenByParent} />
           ))}
         </ul>
       )}
@@ -197,7 +197,7 @@ export default async function InvitesPage() {
           <Card tint="mint">
             <ul className="space-y-4">
               {roots.map((invite) => (
-                <TreeNode key={invite.id} invite={invite} children={children} />
+                <TreeNode key={invite.id} invite={invite} childrenByParent={children} />
               ))}
             </ul>
           </Card>

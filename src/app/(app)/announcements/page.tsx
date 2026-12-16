@@ -1,9 +1,11 @@
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { createAnnouncement, deleteAnnouncement } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
+import { Pagination, SearchForm } from "@/components/Pagination";
 import {
   Alert, Button, Card, EmptyState, Field, PageHeader, inputClass, labelClass,
 } from "@/components/ui";
+import { pageNumber, pageRange, searchTerm, type PageParams } from "@/lib/pagination";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_ROLES, TEACHING_ROLES } from "@/lib/roles";
 import {
@@ -12,13 +14,26 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default async function AnnouncementsPage() {
+export default async function AnnouncementsPage({ searchParams }: { searchParams: Promise<PageParams> }) {
   const scope = await requireScope();
   const staffView = TEACHING_ROLES.includes(scope.role);
+  const params = await searchParams;
+  const q = searchTerm(params.q);
+  const where: Prisma.AnnouncementWhereInput = {
+    AND: [
+      announcementWhere(scope),
+      ...(q ? [{ OR: [
+        { title: { contains: q, mode: "insensitive" as const } },
+        { body: { contains: q, mode: "insensitive" as const } },
+        { author: { name: { contains: q, mode: "insensitive" as const } } },
+      ] }] : []),
+    ],
+  };
+  const page = pageRange(pageNumber(params.page), await prisma.announcement.count({ where }));
 
   const [announcements, regions, districts, circuits, schools] = await Promise.all([
     prisma.announcement.findMany({
-      where: announcementWhere(scope),
+      where,
       include: {
         author: { select: { name: true, emoji: true } },
         region: { select: { name: true } },
@@ -27,6 +42,8 @@ export default async function AnnouncementsPage() {
         school: { select: { name: true } },
       },
       orderBy: { createdAt: "desc" },
+      skip: page.skip,
+      take: page.take,
     }),
     scope.role === Role.SUPER_ADMIN ? prisma.region.findMany({ where: regionWhere(scope) }) : Promise.resolve([]),
     scope.role === Role.SUPER_ADMIN || scope.role === Role.REGION_ADMIN
@@ -94,7 +111,8 @@ export default async function AnnouncementsPage() {
       )}
 
       <section className="mt-8">
-        <h2 className="mb-4 text-xl font-black text-ink">Latest news ({announcements.length})</h2>
+        <h2 className="mb-4 text-xl font-black text-ink">Latest news</h2>
+        <SearchForm basePath="/announcements" placeholder="Search announcements" />
         {announcements.length === 0 ? (
           <EmptyState emoji="📭" message="No announcements for your area yet." />
         ) : (
@@ -112,7 +130,7 @@ export default async function AnnouncementsPage() {
                   {staffView && (item.authorId === scope.id || ADMIN_ROLES.includes(scope.role)) && (
                     <form action={deleteAnnouncement}>
                       <input type="hidden" name="id" value={item.id} />
-                      <Button type="submit" tone="white" title="Remove announcement">🗑️</Button>
+                      <Button type="submit" tone="white" title="Remove announcement" ariaLabel={`Remove announcement ${item.title}`}>🗑️</Button>
                     </form>
                   )}
                 </div>
@@ -124,6 +142,7 @@ export default async function AnnouncementsPage() {
             ))}
           </div>
         )}
+        <Pagination page={page.page} totalPages={page.totalPages} basePath="/announcements" query={q ? { q } : {}} />
         <p className="mt-4"><Alert kind="info">🔒 Announcements are shown only to the chain they target — no neighbour&apos;s news.</Alert></p>
       </section>
     </>
