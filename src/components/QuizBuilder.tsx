@@ -149,7 +149,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {(["A", "B", "C", "D"] as const).map((letter, optionIndex) => {
+            {(["A", "B", "C", "D"] as const).map((letter) => {
               const key = `option${letter}` as keyof DraftQuestion;
               return (
                 <div key={letter}>

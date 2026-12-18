@@ -35,12 +35,14 @@ const ADMINS: RoleKey[] = [
   "SCHOOL_ADMIN",
 ];
 const STAFF: RoleKey[] = [...ADMINS, "TEACHER"];
+const ADMIN_ROLES: RoleKey[] = [...ADMINS];
 const EVERYONE: RoleKey[] = [...ALL_ROLES];
 
 /** Which roles may open which URL prefix. */
 export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
   { prefix: "/dashboard", roles: EVERYONE },
   { prefix: "/suspended", roles: EVERYONE },
+  { prefix: "/pending-approval", roles: EVERYONE },
   { prefix: "/invites", roles: STAFF },
   // The Nuclear Control Room: the Developer / Super Admin only.
   { prefix: "/manage/control", roles: ["SUPER_ADMIN"] },
@@ -49,6 +51,7 @@ export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
   { prefix: "/manage/circuits", roles: ["SUPER_ADMIN", "REGION_ADMIN", "DISTRICT_ADMIN"] },
   { prefix: "/manage/schools", roles: ["SUPER_ADMIN", "REGION_ADMIN", "DISTRICT_ADMIN", "CIRCUIT_ADMIN"] },
   { prefix: "/manage/users", roles: STAFF },
+  { prefix: "/manage/approvals", roles: ADMIN_ROLES },
   { prefix: "/manage/classes", roles: ["SCHOOL_ADMIN", "TEACHER"] },
   { prefix: "/manage/subjects", roles: ADMINS },
   // The Developer Resource Hub publishes to every school at once.
@@ -79,7 +82,7 @@ export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
  * for visitors who are not signed in. The slug is public by design; nothing
  * private (full child names, scores of a specific learner) is exposed there.
  */
-export const PUBLIC_PATH_PREFIXES = ["/join", "/r", "/d", "/c", "/s"];
+export const PUBLIC_PATH_PREFIXES = ["/join", "/register", "/r", "/d", "/c", "/s"];
 
 export function rolesForPath(pathname: string): RoleKey[] | null {
   const rule = PATH_RULES.find(

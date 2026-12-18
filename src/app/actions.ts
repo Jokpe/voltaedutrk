@@ -757,7 +757,7 @@ export async function removeClassSubject(formData: FormData) {
 export async function promoteStudents(formData: FormData) {
   const scope = await begin();
   assertRoles(scope, [Role.SCHOOL_ADMIN]);
-  const schoolId = schoolIdFor(scope);
+  schoolIdFor(scope);
   const fromId = text(formData, "classId");
   const toId = text(formData, "targetClassId");
   if (!fromId || !toId || fromId === toId) throw new Error("Choose two different classes.");

@@ -2,7 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { clientIpFingerprint, hashThrottleKey } from "@/lib/throttle";
+import { clientIpFingerprint } from "@/lib/throttle";
 import { canManage } from "@/lib/roles";
 import { getOptionalScope, userWhere } from "@/lib/scope";
 import { getAreaSuspension } from "@/lib/suspension";

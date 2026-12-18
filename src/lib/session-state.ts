@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { Role } from "@prisma/client";
+import { ApprovalStatus, RegistrationSource, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -21,6 +21,8 @@ export type SessionState = {
   classId: string | null;
   classIds: string[];
   childIds: string[];
+  registrationSource: RegistrationSource;
+  approvalStatus: ApprovalStatus;
 };
 
 export const getSessionState = cache(async (userId: string): Promise<SessionState | null> => {
@@ -40,6 +42,8 @@ export const getSessionState = cache(async (userId: string): Promise<SessionStat
       classId: true,
       teacherClasses: { select: { classId: true } },
       children: { select: { studentId: true } },
+      registrationSource: true,
+      approvalStatus: true,
     },
   });
   if (!user) return null;
@@ -57,6 +61,8 @@ export const getSessionState = cache(async (userId: string): Promise<SessionStat
     classId: user.classId,
     classIds: user.teacherClasses.map((link) => link.classId),
     childIds: user.children.map((link) => link.studentId),
+    registrationSource: user.registrationSource,
+    approvalStatus: user.approvalStatus,
   };
 });
 

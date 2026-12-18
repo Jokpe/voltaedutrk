@@ -66,6 +66,11 @@ export async function requireScope(): Promise<Scope> {
   // when the person already has a valid 12-hour session cookie.
   if (await getAreaSuspension(scope.id)) redirect("/suspended");
 
+  // Self-registered students stay blocked until an admin approves them.
+  if (state.registrationSource === "SELF" && state.approvalStatus !== "APPROVED") {
+    redirect("/pending-approval");
+  }
+
   return scope;
 }
 

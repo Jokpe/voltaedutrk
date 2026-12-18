@@ -39,7 +39,6 @@ export async function completeTransfer(
   transfer: TransferWithApprovals,
   actorId: string,
   actorName: string,
-  comment: string | null
 ) {
   const student = await tx.user.findUnique({
     where: { id: transfer.studentUserId },
@@ -346,7 +345,7 @@ async function runDueTransfers(): Promise<{ completed: number; skipped: boolean 
             include: { approvals: { orderBy: { stage: "asc" } } },
           });
           if (!fresh) throw new Error(`Transfer ${candidate.id} disappeared before completion.`);
-          await completeTransfer(tx, fresh, actorId, actorName, null);
+          await completeTransfer(tx, fresh, actorId, actorName);
           return true;
         });
         if (applied) {

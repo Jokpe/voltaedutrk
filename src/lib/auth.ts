@@ -1,7 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { Role } from "@prisma/client";
+import { ApprovalStatus, RegistrationSource, Role } from "@prisma/client";
 import { assertAuthSecret, nextAuthSecret } from "@/lib/env";
 import { logWarn } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
@@ -64,13 +64,24 @@ export const authOptions: NextAuthOptions = {
             school: { select: { suspendedAt: true } },
           },
         });
-        if (!user || !user.active) return fail();
+        if (!user) return fail();
         if (!(await bcrypt.compare(credentials.password, user.passwordHash))) return fail();
 
         // Suspension and pending-region approval are checked live, so a
         // Control Room switch takes effect at the next login attempt.
         if (user.region && (!user.region.approved || user.region.suspendedAt)) return fail();
         if (user.district?.suspendedAt || user.school?.suspendedAt) return fail();
+
+        if (!user.active) {
+          logWarn("login_inactive", { userId: user.id, source: user.registrationSource, approval: user.approvalStatus });
+          if (user.registrationSource === RegistrationSource.SELF && user.approvalStatus === ApprovalStatus.PENDING) {
+            throw new Error("PENDING_APPROVAL");
+          }
+          if (user.registrationSource === RegistrationSource.SELF && user.approvalStatus === ApprovalStatus.REJECTED) {
+            throw new Error("REGISTRATION_REJECTED");
+          }
+          return null;
+        }
 
         // Optional app-based second factor. Throwing a named error lets the
         // login form ask for a code without issuing a partial session.
@@ -133,7 +144,7 @@ export const authOptions: NextAuthOptions = {
         Object.assign(token, {
           id: user.id,
           role: user.role,
-          emoji: user.emoji ?? "🙂",
+          emoji: user.emoji ?? "??",
           regionId: user.regionId,
           districtId: user.districtId,
           circuitId: user.circuitId,
@@ -150,7 +161,7 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         session.user.id = token.id!;
         session.user.role = token.role ?? Role.STUDENT;
-        session.user.emoji = token.emoji ?? "🙂";
+        session.user.emoji = token.emoji ?? "??";
         session.user.regionId = token.regionId;
         session.user.districtId = token.districtId;
         session.user.circuitId = token.circuitId;

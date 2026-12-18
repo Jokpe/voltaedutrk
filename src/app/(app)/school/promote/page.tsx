@@ -1,7 +1,7 @@
 import { Role } from "@prisma/client";
 import { promoteStudents } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
-import { Alert, Button, Card, EmptyState, Field, PageHeader, Table, inputClass, tdClass, thClass } from "@/components/ui";
+import { Alert, Button, Card, EmptyState, Field, PageHeader, inputClass, tdClass, thClass } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { isPromotion, nextLevel } from "@/lib/school";

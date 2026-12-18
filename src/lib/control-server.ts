@@ -2,7 +2,6 @@ import { Prisma, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   rankRegions,
-  type RankedRegion,
   type RegionActivity,
   type SchoolPerformance,
 } from "@/lib/control";

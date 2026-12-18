@@ -57,6 +57,16 @@ function LoginContent() {
       mfaCode,
       redirect: false,
     });
+    if (result?.error === "PENDING_APPROVAL") {
+      setError("Your account is waiting for admin approval. Please try again after it is approved.");
+      setBusy(false);
+      return;
+    }
+    if (result?.error === "REGISTRATION_REJECTED") {
+      setError("Your registration was not approved. Please contact your school administrator.");
+      setBusy(false);
+      return;
+    }
     if (result?.error === "MFA_REQUIRED") {
       setMfaRequired(true);
       setError("Enter the 6-digit code from your authenticator app.");
@@ -154,6 +164,12 @@ function LoginContent() {
                   className="mb-1.5 text-xs font-extrabold text-grape underline decoration-2 underline-offset-2 hover:text-grape/80"
                 >
                   Forgot password?
+                </Link>
+                <Link
+                  href="/register/student"
+                  className="mb-1.5 ml-3 text-xs font-extrabold text-mint underline decoration-2 underline-offset-2 hover:text-mint/80"
+                >
+                  New student? Create account
                 </Link>
               </div>
               <input

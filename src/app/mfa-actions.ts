@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { Role } from "@prisma/client";
 import { assertRoles } from "@/lib/guards";
 import { logWarn } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";

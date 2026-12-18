@@ -12,6 +12,7 @@ const config = [
       "public/uploads/**",
       "next-env.d.ts",
       "tsconfig.tsbuildinfo",
+      ".github/**",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),

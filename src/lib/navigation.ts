@@ -62,6 +62,12 @@ export const NAV_ITEMS: NavItem[] = [
     emoji: "👥",
     roles: STAFF,
     group: "Manage",
+  },  {
+    label: "Approvals",
+    href: "/manage/approvals",
+    emoji: "?",
+    roles: ADMIN_ROLES,
+    group: "Manage",
   },
   {
     label: "Classes",

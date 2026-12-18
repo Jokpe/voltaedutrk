@@ -473,7 +473,7 @@ export async function decideTransfer(formData: FormData) {
 
       if (fresh.effectiveDate.getTime() <= startOfTodayUtc().getTime()) {
         // The boundary has arrived: move the learner now.
-        await completeTransfer(tx, fresh, scope.id, scope.name, comment);
+        await completeTransfer(tx, fresh, scope.id, scope.name);
       } else {
         // All signatures are in, but the learner must stay at the releasing
         // school until the term/year boundary. applyDueTransfers() completes it.

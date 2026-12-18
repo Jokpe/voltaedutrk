@@ -102,6 +102,8 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/suspended/:path*",
+    "/pending-approval/:path*",
+    "/register/:path*",
     "/invites/:path*",
     "/join/:path*",
     "/manage/:path*",

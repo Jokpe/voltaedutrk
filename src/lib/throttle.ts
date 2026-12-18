@@ -31,7 +31,6 @@ export async function clientIpFingerprint(): Promise<string | null> {
 export async function throttleAllows(
   key: string,
   limit: number,
-  windowMs: number = THROTTLE_WINDOW_MS
 ): Promise<boolean> {
   const bucket = await prisma.authThrottle.findUnique({ where: { key } });
   if (!bucket || bucket.windowEnd <= new Date()) return true;

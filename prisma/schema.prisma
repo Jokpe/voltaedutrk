@@ -264,6 +264,12 @@ model User {
   phone           String?
   emoji           String           @default("🙂")
   active          Boolean          @default(true)
+  registrationSource RegistrationSource @default(ADMIN)
+  approvalStatus     ApprovalStatus     @default(APPROVED)
+  approvedAt         DateTime?
+  approvedById       String?
+  approvedBy         User?              @relation("UserApprovals", fields: [approvedById], references: [id], onDelete: SetNull)
+  approvedUsers      User[]             @relation("UserApprovals")
   regionId        String?
   region          Region?          @relation("UserRegion", fields: [regionId], references: [id], onDelete: SetNull)
   districtId      String?
@@ -858,6 +864,18 @@ model TransferArchive {
   @@index([fromSchoolId])
   @@index([studentUserId])
   @@map("transfer_archives")
+}
+
+enum RegistrationSource {
+  ADMIN
+  INVITE
+  SELF
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 enum OutboxStatus {

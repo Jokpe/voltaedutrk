@@ -2,7 +2,7 @@ import { Role } from "@prisma/client";
 import { createAssignment, gradeSubmission, submitAssignment } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
 import {
-  Alert, Button, Card, EmptyState, Field, PageHeader, Table, inputClass, labelClass, tdClass, thClass,
+  Alert, Button, Card, EmptyState, Field, PageHeader, inputClass, labelClass,
 } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
