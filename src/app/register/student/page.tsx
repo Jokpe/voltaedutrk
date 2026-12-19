@@ -7,13 +7,11 @@ import { StudentSelfRegisterForm } from "@/components/StudentSelfRegisterForm";
 export const dynamic = "force-dynamic";
 
 export default async function StudentRegisterPage() {
-  const [regions, districts, circuits, schools, classes] = await Promise.all([
-    prisma.region.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
-    prisma.district.findMany({ select: { id: true, name: true, regionId: true }, orderBy: { name: "asc" } }),
-    prisma.circuit.findMany({ select: { id: true, name: true, districtId: true }, orderBy: { name: "asc" } }),
-    prisma.school.findMany({ select: { id: true, name: true, circuitId: true }, orderBy: { name: "asc" } }),
-    prisma.schoolClass.findMany({ select: { id: true, name: true, schoolId: true, level: true }, orderBy: [{ level: "asc" }, { name: "asc" }] }),
-  ]);
+  const regions = await prisma.region.findMany({
+    where: { approved: true },
+    select: { id: true, name: true },
+    orderBy: { name: "asc" },
+  });
 
   return (
     <main className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-7">
@@ -34,13 +32,7 @@ export default async function StudentRegisterPage() {
           administrators for approval before you can sign in.
         </p>
         <div className="mt-6">
-          <StudentSelfRegisterForm
-            regions={regions}
-            districts={districts}
-            circuits={circuits}
-            schools={schools}
-            classes={classes}
-          />
+          <StudentSelfRegisterForm regions={regions} />
         </div>
       </Card>
     </main>
