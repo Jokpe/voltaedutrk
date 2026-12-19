@@ -34,7 +34,7 @@ export default async function ApprovalsPage() {
   return (
     <>
       <PageHeader
-        emoji="?"
+        emoji="✅"
         title="Student account approvals"
         subtitle="Review self-registered student accounts. Approve to activate, or reject to block access."
         action={<AreaBadge compact />}
@@ -49,7 +49,7 @@ export default async function ApprovalsPage() {
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-black text-ink">Pending approvals ({pending.length})</h2>
         {pending.length === 0 ? (
-          <EmptyState emoji="?" message="No pending student registrations in your area." />
+          <EmptyState emoji="✅" message="No pending student registrations in your area." />
         ) : (
           <Table>
             <thead>
@@ -73,11 +73,11 @@ export default async function ApprovalsPage() {
                   </td>
                   <td className={tdClass}>
                     <p className="font-bold">{user.school?.name ?? "?"}</p>
-                    <p className="text-xs font-bold text-ink/50">{user.class ? `${user.class.name} ? ${user.class.level}` : "No class"}</p>
+                    <p className="text-xs font-bold text-ink/50">{user.class ? `${user.class.name} · ${user.class.level}` : "No class"}</p>
                   </td>
                   <td className={tdClass}>
                     <span className="text-xs font-bold text-ink/60">
-                      {[user.region?.name, user.district?.name, user.circuit?.name].filter(Boolean).join(" ? ") || "?"}
+                      {[user.region?.name, user.district?.name, user.circuit?.name].filter(Boolean).join(" › ") || "—"}
                     </span>
                   </td>
                   <td className={tdClass}>
