@@ -3,10 +3,12 @@ import { MemoryGame } from "@/components/games/MemoryGame";
 import { PageHeader } from "@/components/ui";
 import { buildMemoryDeck, memoryPairs } from "@/lib/game-data";
 import { GAME_LIMITS } from "@/lib/games";
+import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
-export default function MemoryGamePage() {
+export default async function MemoryGamePage() {
+  await requireActiveSubscription(await requireScope());
   const cards = buildMemoryDeck(memoryPairs());
 
   return (

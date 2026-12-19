@@ -207,8 +207,11 @@ export default async function DashboardPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black">⭐ {gameProfile?.xp ?? 0} XP</span>
               <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black">🔥 {gameProfile?.streak ?? 0} day streak</span>
-              <LinkButton href="/learning/games" tone="sunshine">
-                🎮 Enter the arcade
+              <LinkButton
+                href={scope.subscriptionActive ? "/learning/games" : "/subscribe?reason=feature"}
+                tone="sunshine"
+              >
+                {scope.subscriptionActive ? "🎮 Enter the arcade" : "📱 Unlock with Student Pass"}
               </LinkButton>
             </div>
           </div>

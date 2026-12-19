@@ -19,6 +19,8 @@ export type Scope = {
   classIds: string[];
   childIds: string[];
   sessionVersion: number;
+  subscriptionActive: boolean;
+  subscriptionEndsAt: string | null;
 };
 
 export type GeoTarget = {
@@ -46,6 +48,8 @@ function liveScope(id: string, state: NonNullable<Awaited<ReturnType<typeof getS
     classIds: state.classIds,
     childIds: state.childIds,
     sessionVersion: state.sessionVersion,
+    subscriptionActive: state.subscriptionActive,
+    subscriptionEndsAt: state.subscriptionEndsAt,
   };
 }
 
@@ -71,7 +75,26 @@ export async function requireScope(): Promise<Scope> {
     redirect("/pending-approval");
   }
 
+  // Optional platform-wide paywall. Off by default so core learning, results
+  // and attendance stay free; turn on only with institutional authorisation.
+  if (
+    scope.role === Role.STUDENT &&
+    process.env.SUBSCRIPTION_GATE_ALL_STUDENTS === "true" &&
+    !state.subscriptionActive
+  ) {
+    redirect("/subscribe");
+  }
+
   return scope;
+}
+
+/**
+ * Per-feature entitlement gate. Use on optional/enrichment pages and their
+ * server actions (e.g. the Arcade) without blocking core school records.
+ */
+export async function requireActiveSubscription(scope: Scope): Promise<void> {
+  if (scope.role !== Role.STUDENT || scope.subscriptionActive) return;
+  redirect("/subscribe?reason=feature");
 }
 
 export async function getOptionalScope(): Promise<Scope | null> {

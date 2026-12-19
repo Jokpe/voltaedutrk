@@ -161,6 +161,13 @@ export const NAV_ITEMS: NavItem[] = [
     group: "Learning",
   },
   {
+    label: "Student Pass",
+    href: "/subscribe",
+    emoji: "📱",
+    roles: [Role.STUDENT],
+    group: "Learning",
+  },
+  {
     label: "Announcements",
     href: "/announcements",
     emoji: "📣",

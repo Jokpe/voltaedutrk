@@ -3,10 +3,12 @@ import { ChoiceGame } from "@/components/games/ChoiceGame";
 import { PageHeader } from "@/components/ui";
 import { scienceQuestions } from "@/lib/game-data";
 import { GAME_LIMITS } from "@/lib/games";
+import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
-export default function ScienceGamePage() {
+export default async function ScienceGamePage() {
+  await requireActiveSubscription(await requireScope());
   return (
     <>
       <Link href="/learning/games" className="mb-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-black text-ink/60 shadow-pop">

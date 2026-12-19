@@ -3,10 +3,12 @@ import { SpellingGame, type SpellingRound } from "@/components/games/SpellingGam
 import { PageHeader } from "@/components/ui";
 import { scrambleWord, spellingWords } from "@/lib/game-data";
 import { GAME_LIMITS } from "@/lib/games";
+import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
-export default function SpellingGamePage() {
+export default async function SpellingGamePage() {
+  await requireActiveSubscription(await requireScope());
   const rounds: SpellingRound[] = spellingWords().map((word) => ({
     ...word,
     letters: scrambleWord(word.word),

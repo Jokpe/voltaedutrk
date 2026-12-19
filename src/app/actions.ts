@@ -15,7 +15,7 @@ import {
   RESOURCE_KIND_META, isClassBand, isResourceKind,
 } from "@/lib/resources";
 import {
-  assertInScope, assertSchoolScope, getOptionalScope, inheritedScope, schoolIdFor,
+  assertInScope, assertSchoolScope, getOptionalScope, inheritedScope, requireActiveSubscription, schoolIdFor,
   type GeoTarget, type Scope,
 } from "@/lib/scope";
 import { assertRoles } from "@/lib/guards";
@@ -39,6 +39,15 @@ async function begin(): Promise<Scope> {
   const scope = await getOptionalScope();
   if (!scope) redirect("/login");
   if (await getAreaSuspension(scope.id)) redirect("/suspended");
+  // Actions do not pass through requireScope(), so mirror the optional
+  // platform-wide entitlement check here.
+  if (
+    scope.role === Role.STUDENT &&
+    process.env.SUBSCRIPTION_GATE_ALL_STUDENTS === "true" &&
+    !scope.subscriptionActive
+  ) {
+    redirect("/subscribe");
+  }
   return scope;
 }
 
@@ -1673,6 +1682,7 @@ async function ensureGameProfile(userId: string) {
  */
 export async function submitGamePlay(formData: FormData): Promise<GameReward> {
   const scope = await begin();
+  await requireActiveSubscription(scope);
 
   const gameValue = text(formData, "game");
   if (!isGameType(gameValue)) throw new Error("Choose a valid game.");
@@ -1771,6 +1781,7 @@ export async function submitGamePlay(formData: FormData): Promise<GameReward> {
 /** Learners choose any avatar they have already unlocked with XP. */
 export async function setGameAvatar(formData: FormData) {
   const scope = await begin();
+  await requireActiveSubscription(scope);
   const avatar = text(formData, "avatar");
   if (!isAvatar(avatar)) throw new Error("Choose a valid avatar.");
 

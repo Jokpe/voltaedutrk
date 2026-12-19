@@ -118,6 +118,7 @@ export const config = {
     "/announcements/:path*",
     "/profile/:path*",
     "/mfa/:path*",
+    "/subscribe/:path*",
     "/audit/:path*",
     "/transfers/:path*",
   ],

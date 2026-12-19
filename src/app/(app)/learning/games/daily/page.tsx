@@ -5,12 +5,13 @@ import { PageHeader } from "@/components/ui";
 import { dailyQuestions } from "@/lib/game-data";
 import { GAME_LIMITS, dayKey } from "@/lib/games";
 import { prisma } from "@/lib/prisma";
-import { requireScope } from "@/lib/scope";
+import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
 export default async function DailyQuizPage() {
   const scope = await requireScope();
+  await requireActiveSubscription(scope);
   const today = dayKey();
   const played = await prisma.gamePlay.findFirst({
     where: { userId: scope.id, game: GameType.DAILY_QUIZ, dayKey: today },

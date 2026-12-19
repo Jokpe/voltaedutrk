@@ -6,7 +6,7 @@ import { Card, EmptyState, PageHeader } from "@/components/ui";
 import { BADGES, GAME_TYPES, dayKey, type GameTypeKey } from "@/lib/games";
 import { getGameLeaderboards, getGameProfile } from "@/lib/games-server";
 import { prisma } from "@/lib/prisma";
-import { requireScope } from "@/lib/scope";
+import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +14,7 @@ const RANK_MEDALS = ["🥇", "🥈", "🥉"];
 
 export default async function GamesPage() {
   const scope = await requireScope();
+  await requireActiveSubscription(scope);
   const today = dayKey();
 
   const [profile, boards, todayPlay] = await Promise.all([

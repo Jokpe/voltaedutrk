@@ -25,6 +25,9 @@ import {
   AREA_STATUS_LABEL, activityScore, activitySummary, areaStatus, compactNumber,
   percentOf, rankRegions,
 } from "../src/lib/control";
+import { displayPhone, maskPhone, normalizeGhanaPhone } from "../src/lib/billing/phone";
+import { paymentExpiresAt, subscriptionEndsAt } from "../src/lib/billing/reference";
+import { mapProviderStatus } from "../src/lib/billing/generic";
 import {
   buildApprovalPlan, canDecide, canViewTransfer, isScheduledTransfer, isTermBoundary,
   makeAdmissionNumber, transferStatusLabel, type TransferActor, type TransferSchool,
@@ -474,4 +477,24 @@ assert.equal(activitySummary(quietRegion), "1 active person");
 assert.equal(activitySummary(busyRegion), "2 active people · 3 arcade rounds · 1 mark updated · 4 attendance entries");
 assert.equal(activitySummary({ ...quietRegion, activeUsers: 0 }), "No activity in the last 30 days yet.");
 console.log("✅ Control Room helpers: 23/23 checks passed (rankings, status, tiles, summaries).");
+
+// Direct mobile-money helpers: numbers, masking, 30-day window, status mapping.
+assert.equal(normalizeGhanaPhone("024 123 4567"), "233241234567");
+assert.equal(normalizeGhanaPhone("+233241234567"), "233241234567");
+assert.equal(normalizeGhanaPhone("233241234567"), "233241234567");
+assert.equal(normalizeGhanaPhone("0241-234-567"), "233241234567");
+assert.equal(normalizeGhanaPhone("12345"), null);
+assert.equal(normalizeGhanaPhone("02412345"), null);
+assert.equal(maskPhone("233241234567"), "23324*****567");
+assert.equal(displayPhone("233241234567"), "024 123 4567");
+
+const paidAt = new Date("2026-12-19T10:00:00.000Z");
+assert.equal(subscriptionEndsAt(paidAt).toISOString(), "2027-01-18T10:00:00.000Z");
+assert.equal(paymentExpiresAt(paidAt, 15).toISOString(), "2026-12-19T10:15:00.000Z");
+
+assert.equal(mapProviderStatus("SUCCESSFUL"), "SUCCESSFUL");
+assert.equal(mapProviderStatus("completed"), "SUCCESSFUL");
+assert.equal(mapProviderStatus("FAILED"), "FAILED");
+assert.equal(mapProviderStatus("pending"), "PENDING");
+console.log("✅ Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
 

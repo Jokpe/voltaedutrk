@@ -27,7 +27,7 @@ DATABASE_URL="<production-url>" prisma migrate deploy
 ```
 
 Migration order: `0001_initial` → `0002_password_reset` → `0003_transfers` →
-`0004_hardening`. Never edit an applied migration.
+`0004_hardening` → `0005_self_registration` → `0006_billing`. Never edit an applied migration.
 
 ## Cron / recurring jobs
 
@@ -40,6 +40,49 @@ Migration order: `0001_initial` → `0002_password_reset` → `0003_transfers` �
 
 Manual retry is safe. `processOutbox()` marks mail `SKIPPED` when no provider is configured,
 `FAILED` after 8 attempts, and otherwise leaves rows `PENDING` with exponential backoff.
+
+## Student mobile-money subscriptions
+
+Students alone can open `/subscribe`. The pass is a one-time 30-day entitlement;
+core learning, results and attendance remain free. By default only the Arcade is
+gated. Set `SUBSCRIPTION_GATE_ALL_STUDENTS=true` only after institutional approval
+to gate every student page and server action.
+
+Networks are MTN MoMo, Telecel Cash and AirtelTigo Money. MTN uses the official
+Collections API (`/collection/token/` → `/collection/v1_0/requesttopay` → status
+check). Telecel and AirtelTigo are merchant-onboarded APIs: their base URL, API
+key and exact paths come from the provider and are read from env vars — see
+`.env.example`. No wallet numbers are stored in full; only a masked form is kept.
+
+Required env:
+
+```bash
+SUBSCRIPTION_PRICE_PESEWAS=1000        # GHS 10.00
+MOMO_CALLBACK_SECRET=<16+ chars>
+MTN_MOMO_API_USER=...
+MTN_MOMO_API_KEY=...
+MTN_MOMO_SUBSCRIPTION_KEY=...
+MTN_MOMO_TARGET_ENVIRONMENT=mtnghana
+SUBSCRIPTION_CRON_SECRET=<16+ chars>
+```
+
+Flow:
+
+1. `startPayment` creates a `MoMoPayment` with our own reference, then asks the
+   network to prompt the payer. A failed network call marks the row `FAILED`.
+2. The network posts to `/api/payments/callback/{mtn|telecel|airteltigo}` with
+   `?key=$MOMO_CALLBACK_SECRET`. The callback is **only a hint**: the handler
+   re-queries the network before activating anything.
+3. `markPaid()` is idempotent (`PaymentEvent.eventKey` + unique
+   `StudentSubscription.paymentId`) and writes an audit row plus an outbox email.
+4. `/api/payments/status` is a scoped polling endpoint for the waiting page.
+5. `POST /api/subscriptions/expire` (Bearer `SUBSCRIPTION_CRON_SECRET`) marks
+   expired passes and stale payment requests. Run it daily; it also flushes the
+   notification outbox. It uses the shared `JobLock` table.
+
+Before enabling live collection, confirm the price, what the pass unlocks, and
+that charging student accounts (many are minors) is authorised. Parent/guardian
+consent should be obtained separately.
 
 ## People import/export
 
