@@ -18,10 +18,11 @@ export default async function AssignSubjectsPage({
   const schoolId = schoolIdFor(scope);
   const params = await searchParams;
 
+  // National subject catalog (managed by Super Admin).
   const [classes, subjects, teachers] = await Promise.all([
     prisma.schoolClass.findMany({ where: { schoolId }, orderBy: { name: "asc" } }),
     prisma.subject.findMany({
-      where: { OR: [{ schoolId: null }, { schoolId }] },
+      where: { schoolId: null },
       orderBy: { name: "asc" },
     }),
     prisma.user.findMany({

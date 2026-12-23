@@ -63,14 +63,12 @@ const schools = [
 ];
 
 const subjects = [
-  { name: "English Language", code: "ENG", emoji: "🔤" },
-  { name: "Mathematics", code: "MTH", emoji: "➗" },
-  { name: "Science", code: "SCI", emoji: "🔬" },
-  { name: "Social Studies", code: "SST", emoji: "🌍" },
-  { name: "Religious & Moral Education", code: "RME", emoji: "🙏" },
-  { name: "Ghanaian Language", code: "GHL", emoji: "🗣️" },
-  { name: "ICT", code: "ICT", emoji: "💻" },
-  { name: "Physical Education", code: "PED", emoji: "🏃" },
+  { name: "English", code: "ENG", emoji: "??" },
+  { name: "Mathematics", code: "MTH", emoji: "??" },
+  { name: "Science", code: "SCI", emoji: "??" },
+  { name: "History", code: "HIS", emoji: "??" },
+  { name: "Social Studies", code: "SST", emoji: "??" },
+  { name: "Computing", code: "COM", emoji: "??" },
 ];
 
 // The full Ghana level ladder used for class creation and promotion.
@@ -482,7 +480,7 @@ async function main() {
   }
 
   // School Admin's subject assignments (these drive the teacher's score sheet).
-  const taughtSubjects = ["ENG", "MTH", "SCI", "SST", "RME", "GHL"];
+  const taughtSubjects = ["ENG", "MTH", "SCI", "HIS", "SST", "COM"];
   for (const cls of classes) {
     for (const code of taughtSubjects) {
       await prisma.classSubject.upsert({
@@ -502,8 +500,8 @@ async function main() {
     { className: "Basic 1 A", day: 1, period: 1, subject: "ENG", teacher: 0 },
     { className: "Basic 1 A", day: 1, period: 2, subject: "MTH", teacher: 1 },
     { className: "Basic 1 A", day: 2, period: 1, subject: "SCI", teacher: 2 },
-    { className: "Basic 1 A", day: 3, period: 3, subject: "GHL", teacher: 0 },
-    { className: "Basic 1 A", day: 5, period: 2, subject: "RME", teacher: 1 },
+    { className: "Basic 1 A", day: 3, period: 3, subject: "COM", teacher: 0 },
+    { className: "Basic 1 A", day: 5, period: 2, subject: "HIS", teacher: 1 },
     { className: "JHS 1 A", day: 1, period: 1, subject: "MTH", teacher: 1 },
     { className: "JHS 1 A", day: 2, period: 2, subject: "ENG", teacher: 0 },
     { className: "JHS 1 A", day: 4, period: 4, subject: "SST", teacher: 2 },
@@ -689,7 +687,7 @@ async function main() {
       emoji: "🖼️",
       kind: ResourceKind.PHOTO,
       band: ClassBand.KG,
-      subject: "GHL",
+      subject: "COM",
       url: "/site/hero-jokpe.svg",
     },
     {

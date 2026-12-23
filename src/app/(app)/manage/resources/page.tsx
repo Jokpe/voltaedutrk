@@ -36,6 +36,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
   };
   const page = pageRange(pageNumber(params.page), await prisma.resource.count({ where }));
 
+  // National subject catalog (managed by Super Admin).
   const [subjects, resources] = await Promise.all([
     prisma.subject.findMany({ where: { schoolId: null }, orderBy: { name: "asc" } }),
     prisma.resource.findMany({

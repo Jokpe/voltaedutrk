@@ -13,6 +13,7 @@ export default async function DeveloperQuizPage() {
   const scope = await requireScope();
   requireRoles(scope, [Role.SUPER_ADMIN]);
 
+  // National subject catalog (managed by Super Admin).
   const subjects = await prisma.subject.findMany({
     where: { schoolId: null },
     orderBy: { name: "asc" },

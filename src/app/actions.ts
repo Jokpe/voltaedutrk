@@ -34,6 +34,12 @@ import {
 } from "@/lib/games";
 import { passwordSchema } from "@/lib/password";
 import { assertManagedSchool, createUserAccount } from "@/lib/user-service";
+import {
+  DEFAULT_SUBJECTS,
+  normalizeSubjectCode,
+  normalizeSubjectEmoji,
+  normalizeSubjectName,
+} from "@/lib/subjects";
 
 async function begin(): Promise<Scope> {
   const scope = await getOptionalScope();
@@ -249,7 +255,7 @@ function parseClassBand(value: string): ClassBand | null {
 
 async function validSubjectId(value: string): Promise<string | null> {
   if (!value) return null;
-  // National resources use national subjects, never one school's private subject.
+  // National resources use national (global) subjects only.
   const subject = await prisma.subject.findFirst({
     where: { id: value, schoolId: null },
     select: { id: true },
@@ -677,29 +683,60 @@ export async function deleteClass(formData: FormData) {
 export async function createSubject(formData: FormData) {
   const scope = await begin();
   assertRoles(scope, ADMIN_ROLES);
-  const name = z.string().min(2).parse(text(formData, "name"));
-  const code = z.string().min(2).max(10).parse(text(formData, "code").toUpperCase());
-  const emoji = text(formData, "emoji") || "📘";
-  const schoolId = scope.role === Role.SUPER_ADMIN ? text(formData, "schoolId") || null : scope.schoolId ?? null;
-  if (schoolId) {
-    const school = await prisma.school.findUnique({ where: { id: schoolId } });
-    if (!school) throw new Error("School not found.");
-    assertInScope(scope, school);
+
+  // Only the Super Admin manages the national subject catalog. Other admins can
+  // assign existing national subjects to their classes.
+  if (scope.role !== Role.SUPER_ADMIN) {
+    throw new Error("Only the Developer / Super Admin can add subjects to the system.");
   }
-  await prisma.subject.create({ data: { name, code, emoji, schoolId } });
-  await audit(scope, "CREATE_SUBJECT", `Created subject ${name}`);
+
+  const rawName = text(formData, "name");
+  const rawCode = text(formData, "code");
+  const defaultMatch =
+    DEFAULT_SUBJECTS.find((subject) => subject.code === normalizeSubjectCode(rawCode)) ??
+    DEFAULT_SUBJECTS.find((subject) => subject.name.toLowerCase() === normalizeSubjectName(rawName).toLowerCase());
+
+  const name = normalizeSubjectName(rawName) || defaultMatch?.name || "";
+  const code = normalizeSubjectCode(rawCode || name) || defaultMatch?.code || "";
+  const emoji = normalizeSubjectEmoji(text(formData, "emoji") || defaultMatch?.emoji || "");
+  if (name.length < 2) throw new Error("Enter a subject name (at least 2 characters).");
+  if (code.length < 2) throw new Error("Enter a short subject code (2-10 letters/numbers).");
+
+  const existing = await prisma.subject.findFirst({
+    where: { schoolId: null, OR: [{ code }, { name: { equals: name, mode: "insensitive" } }] },
+    select: { id: true, name: true, code: true },
+  });
+  if (existing) {
+    throw new Error(`"${existing.name}" (${existing.code}) already exists.`);
+  }
+
+  await prisma.subject.create({ data: { name, code, emoji, schoolId: null } });
+  await audit(scope, "CREATE_SUBJECT", "Created subject " + name + " (" + code + ")");
   refresh();
 }
 
 export async function deleteSubject(formData: FormData) {
   const scope = await begin();
   assertRoles(scope, ADMIN_ROLES);
-  const subject = await prisma.subject.findUnique({ where: { id: text(formData, "id") } });
+  const subject = await prisma.subject.findUnique({
+    where: { id: text(formData, "id") },
+    include: { _count: { select: { assignments: true, classLinks: true, scores: true, timetable: true, resources: true } } },
+  });
   if (!subject) throw new Error("Subject not found.");
   if (subject.schoolId) assertInScope(scope, { schoolId: subject.schoolId });
   else if (scope.role !== Role.SUPER_ADMIN) throw new Error("This subject belongs to national admin.");
-  if ((await prisma.assignment.count({ where: { subjectId: subject.id } })) > 0)
-    throw new Error("Remove assignments using this subject first.");
+
+  const blocked = [
+    ["class assignment", subject._count.classLinks],
+    ["score record", subject._count.scores],
+    ["assignment", subject._count.assignments],
+    ["timetable entry", subject._count.timetable],
+    ["resource", subject._count.resources],
+  ].filter(([, count]) => Number(count) > 0);
+  if (blocked.length > 0) {
+    const detail = blocked.map(([label, count]) => count + " " + label + (Number(count) === 1 ? "" : "s")).join(", ");
+    throw new Error("Cannot remove this subject because it is already used (" + detail + "). Remove those links first.");
+  }
   await prisma.subject.delete({ where: { id: subject.id } });
   await audit(scope, "DELETE_SUBJECT", `Deleted subject ${subject.name}`);
   refresh();
@@ -724,8 +761,10 @@ export async function assignSubjectsToClass(formData: FormData) {
   for (const subjectId of subjectIds) {
     const subject = await prisma.subject.findUnique({ where: { id: subjectId } });
     if (!subject) throw new Error("Subject not found.");
-    if (subject.schoolId && subject.schoolId !== schoolClass.schoolId)
-      throw new Error("That subject belongs to another school.");
+    // Subjects are national (global). School-owned subjects are legacy and not assignable.
+    if (subject.schoolId) {
+      throw new Error("That subject is not part of the national subject catalog.");
+    }
 
     const teacherId = text(formData, `teacher_${subjectId}`) || null;
     if (teacherId) {
