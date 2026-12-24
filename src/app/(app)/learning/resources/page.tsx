@@ -1,10 +1,21 @@
+import Link from "next/link";
 import { ClassBand, Prisma, ResourceKind, Role } from "@prisma/client";
 import { createResource } from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
 import { ResourceCard } from "@/components/ResourceCard";
+import { CurriculumLevelPicker } from "@/components/resources/CurriculumLevelPicker";
+import { CurriculumResourceCard } from "@/components/resources/CurriculumResourceCard";
 import {
   Alert, Button, Card, EmptyState, Field, LinkButton, PageHeader, inputClass,
 } from "@/components/ui";
+import {
+  CURRICULUM_RESOURCE_COUNT, isResourceSubject, resourcesForLevel,
+} from "@/lib/curriculum-resource-data";
+import {
+  BASIC_BAND_META, BASIC_LEVEL_BAND, RESOURCE_SUBJECTS, RESOURCE_SUBJECT_META,
+  RESOURCES_PER_LEVEL, curriculumLevelForClassLevel, isBasicLevel,
+  type BasicLevel, type ResourceSubject,
+} from "@/lib/curriculum-resources";
 import { prisma } from "@/lib/prisma";
 import {
   CLASS_BANDS, CLASS_BAND_META, RESOURCE_KINDS, RESOURCE_KIND_META,
@@ -20,6 +31,8 @@ type SearchParams = {
   kind?: string | string[];
   band?: string | string[];
   subject?: string | string[];
+  level?: string | string[];
+  gesSubject?: string | string[];
 };
 
 function one(value: string | string[] | undefined): string {
@@ -81,6 +94,23 @@ export default async function ResourcesPage({
   const activeKind = isResourceKind(one(params.kind)) ? (one(params.kind) as ResourceKind) : null;
   const subjectId = one(params.subject).trim();
   const query = one(params.q).trim();
+
+  // GES curriculum library: matched to the learner's own class by default.
+  const requestedLevel = one(params.level).trim();
+  const gesLevel: BasicLevel = isBasicLevel(requestedLevel)
+    ? requestedLevel
+    : ownClasses.length > 0
+      ? curriculumLevelForClassLevel(ownClasses[0].level)
+      : "Basic 1";
+  const gesSubjectParam = one(params.gesSubject).trim().toUpperCase();
+  const activeGesSubject: ResourceSubject | null = isResourceSubject(gesSubjectParam)
+    ? gesSubjectParam
+    : null;
+  const gesResources = resourcesForLevel(gesLevel).filter(
+    (resource) => !activeGesSubject || resource.subject === activeGesSubject,
+  );
+  const gesBandMeta = BASIC_BAND_META[BASIC_LEVEL_BAND[gesLevel]];
+  const gesBaseHref = `/learning/resources?level=${encodeURIComponent(gesLevel)}`;
 
   const visibility: Prisma.ResourceWhereInput = {
     OR: [
@@ -147,6 +177,94 @@ export default async function ResourcesPage({
         }
         action={<AreaBadge compact />}
       />
+
+      <section id="ges-curriculum" className="mt-6">
+        <Card tint="sky">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wide text-ink/55">
+                🇬🇭 GES Standard-Based Curriculum · Basic School
+              </p>
+              <h2 className="mt-1 text-xl font-black text-ink sm:text-2xl">
+                {gesBandMeta.emoji} {gesLevel} · {gesBandMeta.label} learning resources
+              </h2>
+              <p className="mt-1 text-sm font-semibold text-ink/60">
+                {gesBandMeta.description} {RESOURCES_PER_LEVEL} lessons with activities,
+                5-question quizzes and printable offline handouts for {gesLevel}.
+              </p>
+            </div>
+            <CurriculumLevelPicker level={gesLevel} />
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              href={gesBaseHref}
+              className={`rounded-full px-3 py-1.5 text-xs font-black transition ${
+                activeGesSubject === null
+                  ? "bg-grape text-white"
+                  : "border-2 border-ink/10 bg-white text-ink/70 hover:bg-cream"
+              }`}
+            >
+              🌍 All subjects ({RESOURCES_PER_LEVEL})
+            </Link>
+            {RESOURCE_SUBJECTS.map((subject) => {
+              const meta = RESOURCE_SUBJECT_META[subject];
+              const active = activeGesSubject === subject;
+              return (
+                <Link
+                  key={subject}
+                  href={`${gesBaseHref}&gesSubject=${subject}`}
+                  className={`rounded-full px-3 py-1.5 text-xs font-black transition ${
+                    active
+                      ? meta.badgeClass
+                      : "border-2 border-ink/10 bg-white text-ink/70 hover:bg-cream"
+                  }`}
+                >
+                  {meta.emoji} {meta.label}
+                </Link>
+              );
+            })}
+          </div>
+        </Card>
+
+        <div className="mb-3 mt-7 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-black text-ink">
+            {learnerView ? "📖 Your GES lessons" : "📖 GES curriculum lessons"} ({gesResources.length})
+          </h2>
+          <span className="rounded-full bg-mint/25 px-3 py-1 text-xs font-black text-ink">
+            ✅ Free core learning · no Student Pass needed
+          </span>
+        </div>
+
+        {gesResources.length === 0 ? (
+          <EmptyState emoji="📖" message="Choose another subject or class level to see GES lessons." />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {gesResources.map((resource) => (
+              <CurriculumResourceCard key={`${gesLevel}-${resource.slug}`} resource={resource} />
+            ))}
+          </div>
+        )}
+
+        <p className="mt-4">
+          <Alert kind="info">
+            🇬🇭 {CURRICULUM_RESOURCE_COUNT} GES-aligned resources cover KG 1 → JHS 3 across English,
+            Mathematics, Science (including Agric and Technical Drawing), History, Social Studies and
+            Computing. Every lesson works offline and includes a practice quiz and a downloadable handout.
+            Religious studies is not offered.
+          </Alert>
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <div className="mb-4">
+          <h2 className="text-xl font-black text-ink sm:text-2xl">
+            {learnerView ? "📥 Shared resources from your school" : "📚 School & teacher resources"}
+          </h2>
+          <p className="text-sm font-bold text-ink/55">
+            Audio, video, PDFs, photos, links and quizzes shared by your teachers and school.
+          </p>
+        </div>
 
       {staffView && (
         <Card tint="mint">
@@ -215,9 +333,10 @@ export default async function ResourcesPage({
         </Card>
       )}
 
-      <Card className={staffView ? "mt-6" : ""} tint="white">
-        <h2 className="text-xl font-black text-ink">🔎 Search &amp; filter</h2>
+      <Card tint="white">
+        <h2 className="text-xl font-black text-ink">🔎 Search shared resources</h2>
         <form method="get" className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <input type="hidden" name="level" value={gesLevel} />
           <Field label="Search" htmlFor="resource-search">
             <input
               id="resource-search"
@@ -304,10 +423,11 @@ export default async function ResourcesPage({
 
         <p className="mt-4">
           <Alert kind="info">
-            🔒 Resources are filtered to your school, class (or your children&apos;s classes) and
+            🔒 Shared resources are filtered to your school, class (or your children&apos;s classes) and
             national developer resources. Tap ❤️ to like and 💬 to encourage the teacher.
           </Alert>
         </p>
+      </section>
       </section>
     </>
   );

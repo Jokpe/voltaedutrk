@@ -22,6 +22,15 @@ import { GAME_BANDS, GAME_BAND_LEVELS, gameBandForLevel } from "../src/lib/game-
 import { CURRICULUM_GAMES, GAME_SUBJECTS, findCurriculumGame } from "../src/lib/curriculum-games";
 import { buildCurriculumRound } from "../src/lib/curriculum-banks";
 import {
+  CURRICULUM_RESOURCE_COUNT, CURRICULUM_TOPICS, LESSON_BANKS,
+  findCurriculumResource, formatCurriculumHandout, resourcesForLevel,
+} from "../src/lib/curriculum-resource-data";
+import {
+  BASIC_BANDS, BASIC_BAND_META, BASIC_LEVELS, BASIC_LEVEL_BAND,
+  RESOURCES_PER_LEVEL, RESOURCE_SUBJECTS, RESOURCE_SUBJECT_META,
+  curriculumHref, curriculumLevelForClassLevel, handoutHref,
+} from "../src/lib/curriculum-resources";
+import {
   baseSlug, defaultAbout, isHexColor, shortName, siteHref, sitePath, slugify,
 } from "../src/lib/site";
 import {
@@ -505,6 +514,78 @@ for (const band of GAME_BANDS) {
 }
 console.log("✅ Arcade helpers: checks passed (XP caps, levels, avatars, badges, daily sets).");
 console.log(`✅ Curriculum games: ${generatedRounds} band × game rounds validated (Maths, Science, English).`);
+
+// GES Standard-Based Curriculum learning resources (KG 1 -> JHS 3, 19 lessons per class).
+assert.equal(BASIC_LEVELS.length, 11);
+assert.equal(BASIC_BANDS.length, 4);
+assert.equal(CURRICULUM_TOPICS.length, RESOURCES_PER_LEVEL);
+assert.equal(CURRICULUM_RESOURCE_COUNT, BASIC_LEVELS.length * RESOURCES_PER_LEVEL);
+assert.equal(new Set(CURRICULUM_TOPICS.map((topic) => topic.slug)).size, RESOURCES_PER_LEVEL);
+for (const subject of RESOURCE_SUBJECTS) {
+  const count = CURRICULUM_TOPICS.filter((topic) => topic.subject === subject).length;
+  assert.ok(count >= 3, `${subject} must have at least 3 topics per class`);
+  assert.ok(RESOURCE_SUBJECT_META[subject].label.length > 0);
+}
+assert.equal(
+  CURRICULUM_TOPICS.filter((topic) => topic.subject === "SCIENCE").length,
+  4,
+  "Science includes Agric, Technical Drawing & applied branches",
+);
+assert.ok(!CURRICULUM_TOPICS.some((topic) => /religio|moral/i.test(topic.slug)));
+
+for (const band of BASIC_BANDS) {
+  const bank = LESSON_BANKS[band];
+  assert.equal(bank.length, RESOURCES_PER_LEVEL);
+  assert.deepEqual(
+    [...bank.map((seed) => seed.slug)].sort(),
+    [...CURRICULUM_TOPICS.map((topic) => topic.slug)].sort(),
+    `Lesson bank ${band} must match the shared topic catalog`,
+  );
+  for (const seed of bank) {
+    assert.equal(seed.quiz.length, 5, `${band}/${seed.slug} needs 5 quiz seeds`);
+    for (const tuple of seed.quiz) {
+      assert.equal(tuple.length, 6, `${band}/${seed.slug} quiz tuple must have prompt, answer, 3 distractors and explanation`);
+      assert.equal(new Set(tuple.slice(0, 5)).size, 5, `${band}/${seed.slug} quiz options must be unique`);
+      assert.ok(tuple[5].length > 0);
+    }
+    assert.ok(seed.notes.length >= 2);
+    assert.ok(seed.keyTerms.length >= 3);
+    assert.ok(seed.activity.steps.length >= 3);
+  }
+}
+
+let reviewedResources = 0;
+for (const level of BASIC_LEVELS) {
+  const resources = resourcesForLevel(level);
+  assert.equal(resources.length, RESOURCES_PER_LEVEL);
+  assert.ok(BASIC_BAND_META[BASIC_LEVEL_BAND[level]].levels.includes(level));
+  for (const resource of resources) {
+    assert.equal(resource.level, level);
+    assert.equal(resource.band, BASIC_LEVEL_BAND[level]);
+    assert.equal(resource.questions.length, 5);
+    for (const question of resource.questions) {
+      assert.equal(question.options.length, 4);
+      assert.equal(new Set(question.options).size, 4, `${level}/${resource.slug} options must be unique`);
+      assert.ok(question.answerIndex >= 0 && question.answerIndex < 4);
+      assert.ok(question.prompt.length > 0 && question.explanation.length > 0);
+    }
+    assert.equal(findCurriculumResource(resource.slug, level)?.questions.length, 5);
+    assert.ok(curriculumHref(resource.slug, level).startsWith("/learning/resources/lesson/"));
+    assert.ok(handoutHref(resource.slug, level).startsWith("/api/curriculum/handout?"));
+    const handout = formatCurriculumHandout(resource);
+    assert.ok(handout.includes("GES STANDARD-BASED CURRICULUM"));
+    assert.ok(handout.includes(level));
+    assert.ok(handout.includes("ANSWERS & EXPLANATIONS"));
+    reviewedResources += 1;
+  }
+}
+assert.equal(findCurriculumResource("no-such-lesson", "Basic 1"), null);
+assert.equal(curriculumLevelForClassLevel("Basic 2 A"), "Basic 2");
+assert.equal(curriculumLevelForClassLevel("JHS 3 B"), "JHS 3");
+assert.equal(curriculumLevelForClassLevel("KG 2"), "KG 2");
+assert.equal(curriculumLevelForClassLevel("SHS 1"), "JHS 3");
+assert.equal(curriculumLevelForClassLevel(null), "Basic 1");
+console.log(`✅ GES curriculum resources: ${reviewedResources} class-level lessons validated (11 classes × 19 topics).`);
 console.log("✅ Resource helpers: 17/17 checks passed (class bands, upload types, sizes).");
 
 // PROMPT 7 pure Control Room helpers: activity ranking, area status, compact tiles.

@@ -7,6 +7,7 @@ export type QuizQuestionData = {
   prompt: string;
   options: string[];
   answerIndex: number;
+  explanation?: string;
 };
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -62,11 +63,16 @@ export function QuizPlayer({ questions }: { questions: QuizQuestionData[] }) {
               })}
             </div>
             {submitted && (
-              <p className="mt-2 text-xs font-black text-ink/60">
-                {answers[question.id] === question.answerIndex
-                  ? "✅ Correct!"
-                  : `❌ Correct answer: ${LETTERS[question.answerIndex]}`}
-              </p>
+              <div className="mt-2 text-xs font-black text-ink/60">
+                <p>
+                  {answers[question.id] === question.answerIndex
+                    ? "✅ Correct!"
+                    : `❌ Correct answer: ${LETTERS[question.answerIndex]}`}
+                </p>
+                {question.explanation && (
+                  <p className="mt-1 font-semibold text-ink/70">💡 {question.explanation}</p>
+                )}
+              </div>
             )}
           </div>
         ))}

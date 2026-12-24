@@ -1,0 +1,663 @@
+/** GES NaCCA Upper Primary (Basic 4–6) lesson seeds. */
+
+import type { LessonBank } from "@/lib/curriculum-lesson-types";
+
+export const UPPER_PRIMARY_LESSONS: LessonBank = [
+  /* ── English ──────────────────────────────────────────────────────────── */
+  {
+    slug: "english-oral-language",
+    subject: "ENGLISH",
+    title: "Speak & Present with Confidence",
+    emoji: "🎤",
+    strand: "Oral Language & Presentation Skills",
+    summary: "Summarise a story, ask thoughtful questions and give a short talk.",
+    objectives: ["Retell the main points of a short text in order.", "Speak clearly with volume and eye contact."],
+    notes: [
+      {
+        heading: "Organise your talk",
+        body: "A good short presentation has a beginning (topic), a middle (3 clear points) and an ending (summary or opinion).",
+        points: ["Use signposts: 'First…', 'Next…', 'Finally…'.", "Pronounce each word clearly and pause between points."],
+      },
+      {
+        heading: "Listening and questions",
+        body: "Listen without interrupting. Ask open questions beginning with 'Why', 'How' or 'What' to learn more.",
+        points: ["Nod and face the speaker.", "Answer politely even when you disagree."],
+      },
+    ],
+    keyTerms: [["Summary", "The main points of a text in a few sentences."], ["Signpost", "A word that guides the listener through a talk."], ["Open question", "A question that needs more than 'yes' or 'no'."]],
+    activity: {
+      title: "Two-minute news report",
+      materials: "A short class news item or picture.",
+      steps: ["Prepare three bullet points: what, where, who.", "Present to a partner using 'First, Next, Finally'.", "Ask your partner one open question."],
+    },
+    quiz: [
+      ["Which word signals the last point in a talk?", "Finally", "Suddenly", "Yesterday", "Maybe", "'Finally' introduces the closing point."],
+      ["Which is an open question?", "How can we keep our school clean?", "Is it raining?", "Are you ready?", "Is this a book?", "'How' questions invite a fuller answer."],
+      ["What belongs in the middle of a short talk?", "Your main points", "Only your greeting", "A long list of names", "Only the title", "The middle develops the topic."],
+      ["Good presentation voice is…", "Clear and loud enough to hear", "Very quiet", "Very fast", "Mumbling", "Clarity helps the audience follow."],
+      ["What is a summary?", "The main points in a few sentences", "Copying every word", "A new ending", "A list of spelling words", "A summary keeps only the key ideas."],
+    ],
+  },
+  {
+    slug: "english-vocabulary",
+    subject: "ENGLISH",
+    title: "Vocabulary & Reading Skills",
+    emoji: "📖",
+    strand: "Vocabulary, Grammar & Reading Comprehension",
+    summary: "Use context clues, synonyms and antonyms, and read for detail and inference.",
+    objectives: ["Work out word meanings from context.", "Answer literal and inferential questions from a passage."],
+    notes: [
+      {
+        heading: "Words with similar and opposite meanings",
+        body: "Synonyms mean nearly the same (happy/joyful); antonyms mean the opposite (scarce/abundant). Prefixes change meaning: 'un-' means not (unfair).",
+        points: ["Suffix '-ful' means full of: careful, hopeful.", "Use a dictionary to check meaning and pronunciation."],
+      },
+      {
+        heading: "Read between the lines",
+        body: "Some answers are stated directly; others must be worked out from clues in the passage.",
+        points: ["Underline evidence before writing your answer.", "Answer in complete sentences using words from the text."],
+      },
+    ],
+    keyTerms: [["Synonym", "A word with a similar meaning."], ["Antonym", "A word with an opposite meaning."], ["Inference", "A conclusion drawn from clues."]],
+    activity: {
+      title: "Context clue detective",
+      materials: "Three sentences with unfamiliar words.",
+      steps: ["Read each sentence and guess the word's meaning from the other words.", "Check with a dictionary.", "Use each new word in a sentence of your own."],
+    },
+    quiz: [
+      ["What does 'unfair' mean?", "Not fair", "Very fair", "Fair again", "Full of fairness", "The prefix 'un-' means 'not'."],
+      ["Which is a synonym for 'brave'?", "Courageous", "Timid", "Lazy", "Noisy", "Courageous and brave mean nearly the same."],
+      ["What is the antonym of 'scarce'?", "Abundant", "Rare", "Little", "Small", "Scarce means in short supply; abundant means plenty."],
+      ["A passage says 'Amina carried a heavy sack, her shoulders aching.' How likely does she feel?", "Tired", "Excited", "Hungry for sweets", "Angry at school", "Aching shoulders and a heavy load suggest tiredness."],
+      ["What does the suffix '-ful' mean in 'hopeful'?", "Full of hope", "Without hope", "Before hope", "Against hope", "'-ful' means 'full of'."],
+    ],
+  },
+  {
+    slug: "english-writing",
+    subject: "ENGLISH",
+    title: "Paragraphs & Letters",
+    emoji: "✏️",
+    strand: "Grammar, Punctuation & Composition",
+    summary: "Write organised paragraphs, use tenses consistently and draft a friendly letter.",
+    objectives: ["Write a paragraph with a topic sentence and supporting details.", "Use commas, apostrophes and tenses accurately."],
+    notes: [
+      {
+        heading: "Building a paragraph",
+        body: "A paragraph is about one main idea. Start with a topic sentence, add 3–4 supporting sentences, and finish with a closing sentence.",
+        points: ["Indent or leave a space before a new paragraph.", "Keep all sentences in the same tense unless time changes."],
+      },
+      {
+        heading: "Friendly letter format",
+        body: "Include your address and the date, a greeting (Dear…), the body, a closing (Yours sincerely / With love) and your name.",
+        points: ["Use a comma after a greeting: 'Dear Akos,'.", "Apostrophes show missing letters: do not → don't; ownership: Kofi's book."],
+      },
+    ],
+    keyTerms: [["Topic sentence", "The sentence that states the paragraph's main idea."], ["Apostrophe", "Mark (') for missing letters or ownership."], ["Comma", "Mark (,) separating items or phrases."]],
+    activity: {
+      title: "Write to a pen friend",
+      materials: "Paper and pens.",
+      steps: ["Write a short letter describing your school day.", "Include all five letter parts.", "Swap and check punctuation in pairs."],
+    },
+    quiz: [
+      ["Which sentence is a topic sentence for a paragraph about farming?", "Farming is important to our community.", "The cow is brown.", "I ate rice yesterday.", "My friend is tall.", "It states the main idea of the paragraph."],
+      ["Which is written correctly?", "Kofi's book", "Kofis' book", "Kofi book's", "Kofi's' book", "An apostrophe before s shows one owner."],
+      ["Which sentence uses commas correctly?", "I bought rice, beans, and oranges.", "I, bought rice beans and oranges.", "I bought, rice beans, and oranges.", "I bought rice beans and, oranges.", "Commas separate items in a list."],
+      ["Which closing fits a letter to a friend?", "With love, Ama", "Yours faithfully, The Headmaster", "To whom it may concern", "Dear Sir/Madam", "Friendly letters use warm closings."],
+      ["Which verb is past tense?", "Walked", "Walk", "Walking", "Walks", "'Walked' describes an action that already happened."],
+    ],
+  },
+
+  /* ── Mathematics ──────────────────────────────────────────────────────── */
+  {
+    slug: "maths-numbers",
+    subject: "MATHS",
+    title: "Factors, Multiples & Place Value",
+    emoji: "🔢",
+    strand: "Number & Numeration",
+    summary: "Work with large numbers, factors, multiples, HCF, LCM and estimation.",
+    objectives: ["Find factors, multiples, HCF and LCM.", "Round and estimate with large numbers."],
+    notes: [
+      {
+        heading: "Factors and multiples",
+        body: "A factor divides a number exactly. A multiple is the result of multiplying a number by a whole number. The HCF is the greatest shared factor; the LCM is the smallest shared multiple.",
+        points: ["Factors of 12: 1, 2, 3, 4, 6, 12.", "Multiples of 5: 5, 10, 15, 20…"],
+      },
+      {
+        heading: "Large numbers and estimates",
+        body: "Read numbers up to 1 000 000 in groups of three. Round to the nearest 1 000 before estimating sums.",
+        points: ["48 320 ≈ 48 000 to the nearest thousand.", "Estimating checks whether an exact answer is sensible."],
+      },
+    ],
+    keyTerms: [["Factor", "A number that divides another exactly."], ["HCF", "Highest Common Factor."], ["LCM", "Lowest Common Multiple."]],
+    activity: {
+      title: "Factor flowers",
+      materials: "Paper circles and pencils.",
+      steps: ["Write 24 in the centre of a circle.", "Draw petals with each factor of 24.", "Compare with a partner's factor flower for 36 and circle the common factors."],
+    },
+    quiz: [
+      ["Which list shows all factors of 18?", "1, 2, 3, 6, 9, 18", "2, 3, 6, 9", "18, 36, 54", "1, 3, 9", "Each listed number divides 18 exactly."],
+      ["What is the HCF of 12 and 18?", "6", "2", "3", "36", "6 is the greatest number dividing both."],
+      ["What is the LCM of 4 and 6?", "12", "24", "2", "10", "12 is the smallest number in both times tables."],
+      ["Round 47 650 to the nearest 1 000.", "48 000", "47 000", "50 000", "47 600", "The hundreds digit is 6, so round up."],
+      ["Estimate 398 + 203 by rounding to the nearest 100.", "600", "500", "700", "601", "400 + 200 = 600."],
+    ],
+  },
+  {
+    slug: "maths-operations",
+    subject: "MATHS",
+    title: "Fractions, Decimals & Percentages",
+    emoji: "🍰",
+    strand: "Operations, Fractions, Decimals & Percentages",
+    summary: "Compute with fractions, decimals, ratios, percentages and money.",
+    objectives: ["Add, subtract and simplify fractions.", "Solve percentage, ratio and discount problems."],
+    notes: [
+      {
+        heading: "Fractions and decimals",
+        body: "To add fractions with different denominators, find equivalent fractions with the same denominator. Decimals use tenths, hundredths and thousandths.",
+        points: ["1/2 = 2/4 = 0.5 = 50%.", "0.25 + 0.75 = 1."],
+      },
+      {
+        heading: "Percentages and ratios",
+        body: "Percent means 'out of 100'. Find 10% by dividing by 10, then build other percentages. A ratio compares two quantities in the same unit.",
+        points: ["15% of GH₵ 200 = 10% (20) + 5% (10) = GH₵ 30.", "Simplify 12 : 18 by dividing both by 6 → 2 : 3."],
+      },
+    ],
+    keyTerms: [["Equivalent fractions", "Different fractions with the same value."], ["Percentage", "A fraction expressed out of 100."], ["Ratio", "A comparison of two quantities."]],
+    activity: {
+      title: "Market discount challenge",
+      materials: "Price tags and play money.",
+      steps: ["Pick an item priced between GH₵ 40 and GH₵ 200.", "Calculate a 10% and 20% discount.", "Work out the final price and explain your method."],
+    },
+    quiz: [
+      ["Simplify 18/24 to its lowest terms.", "3/4", "2/3", "6/8", "9/12", "Divide top and bottom by 6."],
+      ["1/2 + 1/4 = ?", "3/4", "2/6", "1/6", "2/4", "1/2 = 2/4, so 2/4 + 1/4 = 3/4."],
+      ["Write 0.65 as a percentage.", "65%", "6.5%", "0.65%", "650%", "Multiply by 100: 0.65 = 65/100."],
+      ["Simplify the ratio 15 : 25.", "3 : 5", "5 : 3", "1 : 2", "15 : 5", "Divide both parts by 5."],
+      ["Find 20% of GH₵ 150.", "GH₵ 30", "GH₵ 20", "GH₵ 15", "GH₵ 75", "20% is one fifth: 150 ÷ 5 = 30."],
+    ],
+  },
+  {
+    slug: "maths-shapes-measure",
+    subject: "MATHS",
+    title: "Geometry, Area & Data",
+    emoji: "📐",
+    strand: "Geometry, Measurement & Data Handling",
+    summary: "Calculate perimeter, area and volume, and interpret charts and averages.",
+    objectives: ["Find perimeter and area of triangles, rectangles and circles.", "Read bar charts and calculate the mean."],
+    notes: [
+      {
+        heading: "Perimeter, area and volume",
+        body: "Perimeter is the distance around; area is the surface covered (square units); volume is space occupied (cubic units). Rectangle area = L × W; triangle area = ½ × b × h; cuboid volume = L × W × H.",
+        points: ["Angles in a triangle total 180°; in a quadrilateral, 360°.", "Use π = 22/7 for circle work when instructed."],
+      },
+      {
+        heading: "Data and averages",
+        body: "A bar chart compares categories; a line graph shows changes over time. Mean = total of values ÷ number of values.",
+        points: ["Always label axes and give a title."],
+      },
+    ],
+    keyTerms: [["Area", "Surface space inside a shape, in square units."], ["Volume", "Space inside a solid, in cubic units."], ["Mean", "Total divided by how many values there are."]],
+    activity: {
+      title: "Classroom floor plan",
+      materials: "Measuring tape, paper and grid.",
+      steps: ["Measure your classroom length and width.", "Calculate floor area and perimeter.", "Draw a scaled plan showing desks and doors."],
+    },
+    quiz: [
+      ["Area of a rectangle 12 m by 5 m?", "60 m²", "34 m²", "17 m²", "60 m", "Area = 12 × 5 = 60 square metres."],
+      ["Area of a triangle with base 10 cm and height 6 cm?", "30 cm²", "60 cm²", "16 cm²", "32 cm²", "½ × 10 × 6 = 30 cm²."],
+      ["Volume of a box 4 cm × 3 cm × 5 cm?", "60 cm³", "12 cm³", "47 cm³", "20 cm³", "4 × 3 × 5 = 60 cubic centimetres."],
+      ["Sum of angles in a triangle?", "180°", "90°", "270°", "360°", "Triangle angles always total 180°."],
+      ["Mean of 8, 10, 12 and 14?", "11", "10", "12", "44", "(8 + 10 + 12 + 14) ÷ 4 = 44 ÷ 4 = 11."],
+    ],
+  },
+
+  /* ── Science (incl. Agric & Technical) ────────────────────────────────── */
+  {
+    slug: "science-living-things",
+    subject: "SCIENCE",
+    title: "Living Systems & Nutrition",
+    emoji: "🌱",
+    strand: "Biology, Health & Nutrition",
+    summary: "Study plant reproduction, the human body systems and balanced nutrition.",
+    objectives: ["Describe pollination and seed dispersal.", "Explain the roles of major body systems."],
+    notes: [
+      {
+        heading: "Plants and food chains",
+        body: "Flowers are pollinated by insects, wind or birds, then form fruits and seeds. Seeds are dispersed by wind, water, animals or explosion. Producers (plants) start food chains; consumers eat plants or other animals.",
+        points: ["Example: grass → goat → human."],
+      },
+      {
+        heading: "Our body systems",
+        body: "The digestive system breaks down food; the circulatory system carries blood and oxygen; the respiratory system takes in air; the skeletal and muscular systems support and move us.",
+        points: ["Eat a balanced diet, exercise and rest to keep all systems healthy."],
+      },
+    ],
+    keyTerms: [["Pollination", "Transfer of pollen from anther to stigma."], ["Food chain", "The order in which organisms eat one another."], ["Digestive system", "Organs that break food into nutrients."]],
+    activity: {
+      title: "Build a food web",
+      materials: "Cards with Ghanaian plants and animals.",
+      steps: ["Link each consumer to what it eats with arrows showing energy flow.", "Find what would happen if one plant disappeared.", "Present your food web."],
+    },
+    quiz: [
+      ["Which agent can carry pollen from one flower to another?", "Bee", "Stone", "Chair", "Ruler", "Bees carry pollen while collecting nectar."],
+      ["In 'grass → goat → human', what is the grass?", "Producer", "Predator", "Decomposer", "Consumer", "Green plants produce their own food."],
+      ["Which system pumps blood around the body?", "Circulatory system", "Digestive system", "Skeletal system", "Respiratory system", "The heart and blood vessels form the circulatory system."],
+      ["Which organ takes oxygen into the body?", "Lungs", "Stomach", "Liver", "Kidneys", "The lungs exchange oxygen and carbon dioxide."],
+      ["How are coconut seeds often dispersed?", "By water", "By explosion only", "By magnets", "By birds' nests only", "Coconuts float and travel across water."],
+    ],
+  },
+  {
+    slug: "science-matter-energy",
+    subject: "SCIENCE",
+    title: "Matter, Forces & Electricity",
+    emoji: "⚡",
+    strand: "Chemistry, Physics & Energy",
+    summary: "Investigate states of matter, simple circuits, magnets and energy changes.",
+    objectives: ["Explain changes between solid, liquid and gas.", "Build a simple safe circuit and identify conductors."],
+    notes: [
+      {
+        heading: "States of matter",
+        body: "Solids keep their shape; liquids take the shape of their container; gases fill all available space. Heating melts solids and evaporates liquids; cooling condenses gases and freezes liquids.",
+        points: ["Water boils at 100°C and freezes at 0°C at sea level."],
+      },
+      {
+        heading: "Electricity and forces",
+        body: "A complete circuit needs a source (cell/battery), wires and a load (bulb), with a switch to control it. Metals are good conductors; rubber and plastic are insulators.",
+        points: ["Use only low-voltage classroom batteries — never touch mains sockets."],
+      },
+    ],
+    keyTerms: [["Conductor", "A material that lets electricity or heat pass."], ["Insulator", "A material that blocks electricity or heat."], ["Circuit", "A complete closed path for electric current."]],
+    activity: {
+      title: "Conductor tester",
+      materials: "Low-voltage cell, bulb, wires and safe objects (spoon, rubber, pencil lead, plastic).",
+      steps: ["Predict which objects will light the bulb.", "Test each object in the circuit.", "Record conductors and insulators in a table."],
+    },
+    quiz: [
+      ["What happens when liquid water is heated strongly?", "It evaporates into water vapour", "It freezes", "It turns to stone", "It disappears forever", "Heat changes liquid water to gas."],
+      ["Which is a good electrical conductor?", "Copper wire", "Rubber band", "Plastic spoon", "Dry wood", "Metals such as copper conduct electricity."],
+      ["What completes a bulb circuit?", "A closed loop with a cell and wires", "One loose wire", "A broken switch", "An open gap", "Current flows only in a complete circuit."],
+      ["Which is an insulator?", "Rubber", "Iron", "Aluminium", "Silver", "Rubber does not conduct electricity."],
+      ["Why must children avoid wall sockets?", "Mains electricity is dangerous", "They are dirty", "They use batteries", "Sockets are for lights only", "High-voltage mains power can cause serious injury."],
+    ],
+  },
+  {
+    slug: "science-earth-environment",
+    subject: "SCIENCE",
+    title: "Weather, Space & Conservation",
+    emoji: "🌍",
+    strand: "Earth Science, Space & Environmental Care",
+    summary: "Learn about climate, the solar system, soil conservation and waste management.",
+    objectives: ["Explain the water cycle and soil conservation.", "Name planets and describe Earth's day and night."],
+    notes: [
+      {
+        heading: "Earth and space",
+        body: "Earth rotates once every 24 hours, giving us day and night, and orbits the Sun once a year. The Sun is a star; planets including Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune orbit it.",
+        points: ["The Moon orbits Earth and causes tides."],
+      },
+      {
+        heading: "Caring for the environment",
+        body: "Soil erosion, deforestation, litter and polluted water harm living things. Plant trees, practise crop rotation, recycle and keep drains and water bodies clean.",
+        points: ["Reduce, reuse and recycle materials whenever possible."],
+      },
+    ],
+    keyTerms: [["Rotation", "Spinning on an axis (Earth's day)."], ["Orbit", "The path around another body."], ["Conservation", "Protecting and using resources carefully."]],
+    activity: {
+      title: "Three-bin sorting",
+      materials: "Clean paper, plastic bottle, banana peel and three labelled bins.",
+      steps: ["Sort into 'recycle', 'compost' and 'general waste'.", "Explain why organic waste can become compost for the school garden.", "Make a class recycling poster."],
+    },
+    quiz: [
+      ["What causes day and night on Earth?", "Earth's rotation on its axis", "The Moon's shadow every hour", "Clouds covering the sun", "Earth moving away from the Sun", "One full rotation takes about 24 hours."],
+      ["Which planet is known for its rings?", "Saturn", "Mars", "Venus", "Mercury", "Saturn has prominent icy rings."],
+      ["How does planting trees help farmland?", "Roots hold soil and reduce erosion", "It removes all rainfall", "It makes soil disappear", "It blocks all sunlight", "Tree roots bind the soil together."],
+      ["Which practice helps keep soil fertile?", "Crop rotation", "Burning bushes every year", "Farming on steep slopes with no cover", "Dumping plastic on fields", "Rotating crops restores soil nutrients."],
+      ["What does 'reduce, reuse, recycle' encourage?", "Less waste and smarter use of materials", "Buying more disposable items", "Burning all rubbish", "Throwing everything in rivers", "It protects land and water."],
+    ],
+  },
+  {
+    slug: "science-agric-tech",
+    subject: "SCIENCE",
+    title: "Agriculture & Technical Skills",
+    emoji: "🛠️",
+    strand: "Agriculture, Technical Drawing & Applied Science",
+    summary: "Explore crop production, soil care, farm tools and basic technical drawing.",
+    objectives: ["Name stages of crop production and soil improvement.", "Draw simple technical lines and safe workshop practices."],
+    notes: [
+      {
+        heading: "Crop production in Ghana",
+        body: "Important crops include cassava, maize, rice, cocoa, yam, plantain and vegetables. Good farming involves clearing, ploughing, planting, weeding, fertilising, harvesting and storage.",
+        points: ["Compost and manure improve soil fertility.", "Crop rotation and fallowing reduce soil exhaustion."],
+      },
+      {
+        heading: "Technical drawing & workshop safety",
+        body: "Technical drawings use clear line types: visible outlines (solid thick), hidden edges (dashed), and centre lines (dash-dot). Always wear eye protection and handle tools safely.",
+        points: ["Measure twice, cut once.", "Keep tools dry and return them to their places."],
+      },
+    ],
+    keyTerms: [["Fallowing", "Leaving land unplanted for a season to recover."], ["Compost", "Decayed organic matter used to enrich soil."], ["Hidden line", "A dashed line showing an edge you cannot see."]],
+    activity: {
+      title: "Design a school garden bed",
+      materials: "Grid paper, ruler and pencil.",
+      steps: ["Draw a rectangular bed to scale (e.g. 1 cm = 1 m).", "Mark rows for two crops with centre lines.", "List three tools and one safety rule."],
+    },
+    quiz: [
+      ["Which practice helps soil regain fertility?", "Crop rotation or fallowing", "Planting the same crop forever", "Burning all crop residue", "Paving the field", "Resting and rotating crops protect soil nutrients."],
+      ["Which line type shows a hidden edge in technical drawing?", "Dashed line", "Solid thick line", "Wavy line", "Dotted border", "Hidden edges are drawn with dashed lines."],
+      ["Which crop is a major Ghanaian export?", "Cocoa", "Ice", "Cactus", "Sand", "Ghana is well known for cocoa production."],
+      ["What should you wear when using workshop tools?", "Safety goggles", "Open sandals", "Loose sleeves near blades", "Nothing on your eyes", "Eye protection prevents injury."],
+      ["Why is compost useful on farms?", "It adds nutrients to the soil", "It stops all rain", "It replaces sunlight", "It makes tools sharper", "Compost improves soil structure and fertility."],
+    ],
+  },
+
+  /* ── History ──────────────────────────────────────────────────────────── */
+  {
+    slug: "history-people-community",
+    subject: "HISTORY",
+    title: "Local History & Sources",
+    emoji: "🏛️",
+    strand: "Local History & Historical Sources",
+    summary: "Use primary and secondary sources to investigate your community's past.",
+    objectives: ["Distinguish primary from secondary sources.", "Write a short account using gathered evidence."],
+    notes: [
+      {
+        heading: "Sources of history",
+        body: "A primary source comes directly from the time: letters, photographs, artefacts, interviews with eyewitnesses. A secondary source is written later by someone else, such as a textbook.",
+        points: ["Compare sources: people may remember events differently."],
+      },
+      {
+        heading: "Investigate locally",
+        body: "Ask elders about the founding of your town or school, visit a local landmark respectfully and record accurate notes with dates and names.",
+        points: ["Always ask permission before recording or photographing people."],
+      },
+    ],
+    keyTerms: [["Primary source", "Evidence from the time of the event."], ["Secondary source", "An account written or made later."], ["Artefact", "An object made by people in the past."]],
+    activity: {
+      title: "Interview an elder",
+      materials: "Notebook and pencil.",
+      steps: ["Prepare five questions about the community long ago.", "Interview politely with permission and take notes.", "Write a short paragraph with two facts and one quotation."],
+    },
+    quiz: [
+      ["Which is a primary source?", "A photograph of the event", "A textbook written 50 years later", "A modern cartoon", "A summary written today", "A photograph from the time is direct evidence."],
+      ["Which is a secondary source?", "A history book written later", "An eyewitness's diary", "A letter from that day", "A tool used at the time", "A later account is secondary."],
+      ["What should you do before recording an elder?", "Ask permission", "Record secretly", "Interrupt often", "Change their words", "Respect and consent come first."],
+      ["What is an artefact?", "An object made by people in the past", "A kind of weather", "A type of song only", "A modern phone", "Tools, pots and cloths are artefacts."],
+      ["Why compare two sources?", "To check accuracy and different viewpoints", "To make the story longer", "To copy one word for word", "To avoid reading", "Comparing evidence strengthens a historical account."],
+    ],
+  },
+  {
+    slug: "history-ghana",
+    subject: "HISTORY",
+    title: "The Road to Independence & Beyond",
+    emoji: "🇬🇭",
+    strand: "National History & Governance",
+    summary: "Trace the independence movement and Ghana's republics and constitutions.",
+    objectives: ["Sequence key events leading to independence.", "Explain the role of the 1957 and 1960 milestones."],
+    notes: [
+      {
+        heading: "The freedom movement",
+        body: "After the 1948 Accra riots and the United Gold Coast Convention (UGCC), Kwame Nkrumah formed the Convention People's Party (CPP) in 1949. 'Self-Government Now' campaigns led to independence on 6 March 1957.",
+        points: ["Ghana became a Republic on 1 July 1960."],
+      },
+      {
+        heading: "Building a nation",
+        body: "Ghana has had several constitutions, with the 1992 Constitution establishing the Fourth Republic and protecting fundamental human rights and freedoms.",
+        points: ["National institutions include Parliament, the Presidency and the Judiciary."],
+      },
+    ],
+    keyTerms: [["Colonial rule", "Control of a country by another power."], ["Republic", "A state governed by elected representatives without a monarch."], ["Constitution", "The supreme set of laws guiding a country."]],
+    activity: {
+      title: "Independence timeline",
+      materials: "String and event cards.",
+      steps: ["Place cards in order: 1948 riots, 1949 CPP, 1957 independence, 1960 Republic, 1992 Constitution.", "Add one sentence explaining each event.", "Display the timeline in class."],
+    },
+    quiz: [
+      ["In which year did Ghana become a Republic?", "1960", "1957", "1949", "1992", "Ghana became a Republic on 1 July 1960."],
+      ["Which party led by Kwame Nkrumah campaigned for 'Self-Government Now'?", "CPP", "UGCC", "NPP", "NDC", "The Convention People's Party was formed in 1949."],
+      ["Which constitution established Ghana's Fourth Republic?", "1992 Constitution", "1957 Constitution", "1960 Constitution", "1969 Constitution", "The 1992 Constitution guides the Fourth Republic."],
+      ["Which event happened first?", "1948 Accra riots", "1960 Republic", "1992 Constitution", "6 March 1957 independence", "The 1948 riots came before the others."],
+      ["What does a constitution do?", "Sets out the supreme laws and institutions of a country", "Lists market prices", "Names only rivers", "Chooses school subjects", "It guides how the country is governed."],
+    ],
+  },
+  {
+    slug: "history-heroes-culture",
+    subject: "HISTORY",
+    title: "Cultural Heritage & National Identity",
+    emoji: "🥁",
+    strand: "Ghanaian Cultures, Festivals & Heritage",
+    summary: "Compare Ghanaian festivals, arts and traditional institutions across regions.",
+    objectives: ["Match festivals to their communities and purposes.", "Explain why cultural heritage should be preserved."],
+    notes: [
+      {
+        heading: "Festivals across Ghana",
+        body: "Homowo (Ga) marks harvest and remembers hardship; Adae (Ashanti) honours ancestors; Asogli Te Za (Ewe, Volta) celebrates the yam harvest; Afahye (Central Region) and Damba (Northern Region) bring communities together.",
+        points: ["Festivals strengthen family ties and pass traditions to children."],
+      },
+      {
+        heading: "Arts and crafts",
+        body: "Kente weaving, Adinkra symbols, pottery, beadwork, wood carving and drumming express Ghanaian values and history.",
+        points: ["Preserving heritage does not stop us from enjoying modern music and technology."],
+      },
+    ],
+    keyTerms: [["Heritage", "Cultural gifts passed down from earlier generations."], ["Adinkra", "Symbols from Akan tradition carrying wise meanings."], ["Harvest festival", "A celebration giving thanks for crops."]],
+    activity: {
+      title: "Festival comparison chart",
+      materials: "Chart paper.",
+      steps: ["Choose two Ghanaian festivals.", "Compare community, season, foods and activities.", "Write one reason why each festival matters."],
+    },
+    quiz: [
+      ["Which festival celebrates the yam harvest in the Volta Region?", "Asogli Te Za", "Homowo", "Damba", "Adae", "Asogli Yam Festival is celebrated by the Ewe people."],
+      ["What are Adinkra symbols?", "Akan symbols with meanings", "A type of coin", "Mathematical signs", "Only drum names", "Adinkra symbols convey proverbs and values."],
+      ["Adinkra symbols are closely linked to which people?", "Akan (Ashanti and Fante)", "Only fishermen", "Only miners", "No community", "Adinkra originated among the Akan."],
+      ["Why preserve cultural heritage?", "It connects us to our identity and history", "To stop all change", "To avoid school", "To hide old stories", "Heritage gives communities a sense of belonging."],
+      ["Damba is a major festival in which part of Ghana?", "Northern Region", "Only Greater Accra", "Only the Volta Lake", "Only the Western coast", "Damba is celebrated by Dagbon and other northern communities."],
+    ],
+  },
+
+  /* ── Social Studies ───────────────────────────────────────────────────── */
+  {
+    slug: "social-my-environment",
+    subject: "SOCIAL_STUDIES",
+    title: "Ghana's Resources & Development",
+    emoji: "🏫",
+    strand: "Resources, Production & Community Development",
+    summary: "Examine how natural resources, work and infrastructure improve community life.",
+    objectives: ["Link natural resources to industries and jobs.", "Suggest practical local improvements."],
+    notes: [
+      {
+        heading: "Resources and livelihoods",
+        body: "Ghana has minerals (gold, bauxite, manganese), timber, cocoa, arable land, rivers and the Atlantic coast. These support farming, mining, fishing, transport and trade.",
+        points: ["Adding value locally (processing cocoa into chocolate) creates more jobs."],
+      },
+      {
+        heading: "Community development",
+        body: "Roads, clinics, schools, clean water and electricity improve quality of life. Communities work with local and national government to plan and maintain them.",
+        points: ["Paying taxes and keeping public facilities clean support development."],
+      },
+    ],
+    keyTerms: [["Infrastructure", "Basic facilities like roads, schools and water systems."], ["Value addition", "Processing a raw material to make it more valuable."], ["Livelihood", "A way of earning a living."]],
+    activity: {
+      title: "Community improvement plan",
+      materials: "Paper and markers.",
+      steps: ["List three needs in your community.", "Choose one and suggest a realistic solution.", "Say who could help: elders, assembly, youth or school."],
+    },
+    quiz: [
+      ["Which mineral is Ghana well known for?", "Gold", "Diamond only", "Coal only", "Salt only", "Ghana is a major gold producer."],
+      ["What is 'value addition'?", "Processing raw materials into finished goods", "Throwing away crops", "Selling only raw logs", "Closing factories", "Turning cocoa into chocolate adds value."],
+      ["Which is infrastructure?", "A rural road", "A type of yam", "A family name", "A festival dance", "Roads, bridges and clinics are infrastructure."],
+      ["How can a community care for a borehole?", "Form a maintenance committee", "Leave broken taps unreported", "Wash clothes in it", "Paint it with oil", "Maintenance keeps water safe and available."],
+      ["Why do people pay taxes?", "To fund public services", "To buy personal sweets", "To avoid school", "To close clinics", "Taxes help build roads, schools and clinics."],
+    ],
+  },
+  {
+    slug: "social-ghana-map",
+    subject: "SOCIAL_STUDIES",
+    title: "Map Skills & Ghana's 16 Regions",
+    emoji: "🗺️",
+    strand: "Location, Scale & Regional Geography",
+    summary: "Read a map scale, grid references and locate the 16 regions and major rivers.",
+    objectives: ["Use simple grid references and a map scale.", "Locate major rivers, Lake Volta and regional capitals."],
+    notes: [
+      {
+        heading: "Reading maps accurately",
+        body: "A scale shows how map distance relates to real distance (e.g. 1 cm = 20 km). Grid references use a letter and number, such as C3, to pinpoint a place.",
+        points: ["Compass directions can be combined: north-east, south-west."],
+      },
+      {
+        heading: "Ghana's physical features",
+        body: "The Volta River flows into Lake Volta and then the Gulf of Guinea. Other rivers include the Pra, Ankobra and White Volta. Ghana's climate is tropical, with rainy and dry seasons.",
+        points: ["The Volta Region lies in the south-east; the Upper West lies in the north-west."],
+      },
+    ],
+    keyTerms: [["Scale", "The ratio between a map distance and real distance."], ["Grid reference", "A letter-and-number address on a map."], ["Gulf of Guinea", "The part of the Atlantic Ocean south of Ghana."]],
+    activity: {
+      title: "Grid treasure hunt",
+      materials: "A simple gridded map of Ghana.",
+      steps: ["Find the grid reference of Accra, Ho, Kumasi and Tamale.", "Locate Lake Volta and the Volta River.", "Describe which direction Kumasi is from Accra."],
+    },
+    quiz: [
+      ["If 1 cm on a map = 20 km, how far is 3 cm?", "60 km", "6 km", "30 km", "23 km", "3 × 20 = 60 km."],
+      ["Which feature lies in the south-east of Ghana?", "Lake Volta", "Upper West Region", "Savannah Region", "Pra River only", "Lake Volta is mainly in the south-east."],
+      ["What does a grid reference like 'C3' give?", "A precise location on a map", "The price of food", "The date of independence", "The name of a river", "Letters and numbers identify squares on a map."],
+      ["Which river flows through Ghana into the Gulf of Guinea?", "Volta River", "Nile River", "Congo River", "Zambezi River", "The Volta drains into the Gulf of Guinea."],
+      ["Which direction is Upper West from Greater Accra?", "North-west", "South-east", "East", "South", "Upper West is to the north-west of Accra."],
+    ],
+  },
+  {
+    slug: "social-citizenship-safety",
+    subject: "SOCIAL_STUDIES",
+    title: "Democracy, Rights & Responsibilities",
+    emoji: "⚖️",
+    strand: "Citizenship, Governance & Human Rights",
+    summary: "Understand the rule of law, elections, fundamental rights and civic duties.",
+    objectives: ["Name fundamental human rights protected by Ghana's Constitution.", "Describe peaceful ways to resolve disagreements."],
+    notes: [
+      {
+        heading: "Rights and the rule of law",
+        body: "Ghana's Constitution protects rights such as life, dignity, education, freedom of expression and assembly. Everyone, including leaders, must obey the law.",
+        points: ["Rights come with duties: respect others' rights, obey laws and pay taxes."],
+      },
+      {
+        heading: "Peaceful participation",
+        body: "Citizens elect representatives, discuss issues respectfully and report wrongdoing through proper channels. Bullying, violence and cheating weaken democracy.",
+        points: ["Listen to differing views and use 'I think… because…' in debates."],
+      },
+    ],
+    keyTerms: [["Rule of law", "Everyone is accountable to the law."], ["Fundamental rights", "Basic freedoms protected by the Constitution."], ["Civic duty", "A responsibility of a good citizen."]],
+    activity: {
+      title: "Classroom parliament",
+      materials: "A proposal for improving the classroom.",
+      steps: ["Propose one rule or improvement.", "Debate for and against politely.", "Vote and record the decision respectfully."],
+    },
+    quiz: [
+      ["Which is a fundamental right in Ghana?", "Right to education", "Right to damage public property", "Right to bully others", "Right to skip all laws", "Education is protected under the Constitution."],
+      ["What does 'rule of law' mean?", "Everyone must obey the law", "Only leaders make decisions", "Laws are optional", "Only police follow rules", "No one is above the law."],
+      ["Which is a civic duty?", "Respecting others' property", "Ignoring traffic lights", "Tearing public notices", "Refusing to listen", "Respect for shared property is a duty."],
+      ["How should disagreements be settled in a democracy?", "Through respectful discussion and voting", "By fighting", "By insults", "By breaking things", "Peaceful dialogue resolves conflicts."],
+      ["Who makes laws in Ghana?", "Parliament", "A single market trader", "Only headmasters", "Football clubs", "Parliament passes national laws."],
+    ],
+  },
+
+  /* ── Computing ────────────────────────────────────────────────────────── */
+  {
+    slug: "computing-tools",
+    subject: "COMPUTING",
+    title: "Computer Systems & File Management",
+    emoji: "💻",
+    strand: "ICT Systems & Productivity Tools",
+    summary: "Organise files and folders and use word processing and spreadsheets safely.",
+    objectives: ["Create a clear folder and file naming structure.", "Use basic spreadsheet cells and formulas."],
+    notes: [
+      {
+        heading: "Files and folders",
+        body: "Save work in named folders (e.g. 'Basic 5 / Term 2 / Science'). Clear names such as 'Science_Quiz_1' help you find work quickly. Always save and back up important files.",
+        points: ["Do not delete files you did not create.", "Use an approved cloud or school drive only with permission."],
+      },
+      {
+        heading: "Word processors and spreadsheets",
+        body: "Word processors create documents; spreadsheets organise data in rows and columns and can calculate with formulas such as =SUM(B2:B6).",
+        points: ["A cell is identified by a column letter and row number, e.g. B3."],
+      },
+    ],
+    keyTerms: [["Folder", "A place to group related files."], ["Cell", "One box in a spreadsheet, e.g. A1."], ["Backup", "An extra copy kept in case work is lost."]],
+    activity: {
+      title: "Organise a class project folder",
+      materials: "A classroom computer or paper folder labels.",
+      steps: ["Create a folder for your group and three sub-folders: notes, images, final.", "Name three sample files clearly.", "Explain why a backup matters."],
+    },
+    quiz: [
+      ["Which file name is clearest?", "Basic5_Science_Quiz1", "doc", "final2", "asdf", "A clear name tells you the class, subject and version."],
+      ["In a spreadsheet, what is cell B3?", "Column B, row 3", "Column 3, row B", "Sheet number 3", "A formula", "Columns are letters and rows are numbers."],
+      ["What does a backup protect against?", "Losing your work", "Slow internet", "Bright screens", "Spelling mistakes", "A second copy helps if a device fails."],
+      ["Which formula adds values in cells B2 to B6?", "=SUM(B2:B6)", "=B2+B6 only", "=ADD(B2;B6)", "=TOTAL B2", "SUM adds a range of cells."],
+      ["Where should you save shared class files?", "In the approved class folder", "On a stranger's USB drive", "Only on a broken device", "In a deleted folder", "Approved locations keep work safe and accessible."],
+    ],
+  },
+  {
+    slug: "computing-safety",
+    subject: "COMPUTING",
+    title: "Cybersecurity & Digital Footprint",
+    emoji: "🔐",
+    strand: "Cybersecurity, Privacy & Responsible Use",
+    summary: "Build strong passphrases, spot scams and understand your digital footprint.",
+    objectives: ["Create a strong, private passphrase pattern.", "Identify phishing signs and safe responses."],
+    notes: [
+      {
+        heading: "Strong authentication",
+        body: "Use long passphrases with 3–4 unrelated words, numbers or symbols; never reuse the same password for school and games. Enable two-factor authentication where an adult has set it up.",
+        points: ["Do not share passwords, even with friends.", "Log out on shared or library computers."],
+      },
+      {
+        heading: "Digital footprint and scams",
+        body: "Posts, comments and photos can remain online and affect future opportunities. Phishing messages often create urgency, misspell names or ask for codes and passwords.",
+        points: ["Pause, check the sender, and ask a trusted adult before acting."],
+      },
+    ],
+    keyTerms: [["Passphrase", "A long secret phrase used like a password."], ["Digital footprint", "The trace of what you post and do online."], ["Phishing", "A deceptive message trying to steal information."]],
+    activity: {
+      title: "Spot the scam",
+      materials: "Three printed messages: one genuine, two phishing.",
+      steps: ["Underline warning signs: urgency, unknown sender, request for a code.", "Decide the safe action for each.", "Write a short safety tip for younger learners."],
+    },
+    quiz: [
+      ["Which is the strongest passphrase?", "Mango-River-42-Bicycle", "123456", "password", "Ama2015", "Long, unusual phrases are harder to guess."],
+      ["A message says 'Your account closes in 5 minutes! Send your code now.' You should…", "Stop and ask a trusted adult", "Send the code quickly", "Forward it to everyone", "Click the first link", "Urgency and code requests are classic phishing signs."],
+      ["What is a digital footprint?", "The online trail of your posts and activity", "A shoe size chart", "A type of printer", "A computer screen", "Online actions can leave lasting records."],
+      ["Why avoid reusing one password everywhere?", "One leak could open all your accounts", "It uses too much data", "It makes screens slower", "It is against colour rules", "Unique passwords limit damage from a breach."],
+      ["What should you do on a shared computer after finishing?", "Log out and close the browser", "Leave your account open", "Save your password in the browser", "Share the keyboard", "Logging out protects your account."],
+    ],
+  },
+  {
+    slug: "computing-solving",
+    subject: "COMPUTING",
+    title: "Algorithms, Loops & Simple Code",
+    emoji: "🧩",
+    strand: "Computational Thinking & Programming",
+    summary: "Design algorithms with loops and conditions, and trace simple block code.",
+    objectives: ["Represent repeated steps with a loop.", "Predict the output of a simple conditional algorithm."],
+    notes: [
+      {
+        heading: "Sequence, selection, repetition",
+        body: "Every program uses sequence (ordered steps), selection (IF…ELSE decisions) and repetition (loops). Flowcharts draw these with boxes and diamonds.",
+        points: ["IF it rains THEN take an umbrella ELSE wear a hat.", "REPEAT 5 TIMES: step forward."],
+      },
+      {
+        heading: "Trace and debug",
+        body: "Tracing means following each instruction by hand to predict the outcome. Debugging fixes logic errors such as a loop that repeats too many times.",
+        points: ["Test with small, simple inputs first."],
+      },
+    ],
+    keyTerms: [["Selection", "Choosing a path with IF…ELSE."], ["Iteration", "Repeating steps with a loop."], ["Trace", "Follow code step by step to check it."]],
+    activity: {
+      title: "Robot delivery algorithm",
+      materials: "Grid floor tape and a 'robot' partner.",
+      steps: ["Write instructions to move a parcel to a marked square using loops.", "Add an IF…ELSE rule for an obstacle.", "Trace and debug a partner's algorithm."],
+    },
+    quiz: [
+      ["Which structure repeats instructions?", "A loop", "A variable only", "A comment", "A file name", "Loops handle repetition."],
+      ["Which is a selection statement?", "IF score >= 50 THEN pass ELSE fail", "REPEAT 3 TIMES", "PRINT 'Hi'", "SET x = 2", "IF…ELSE chooses between paths."],
+      ["What is the output of: SET x = 4; REPEAT 3 TIMES: x = x + 2; PRINT x?", "10", "6", "8", "12", "Start 4; add 2 three times: 6, 8, 10."],
+      ["What does tracing a program mean?", "Following each step to see what happens", "Drawing a picture of a computer", "Deleting all variables", "Making the screen bigger", "Tracing predicts the output before running."],
+      ["A loop never stops because the condition is always true. This is…", "An infinite loop", "A correct loop", "A spelling error", "A backup", "The stop condition must eventually become false."],
+    ],
+  },
+];

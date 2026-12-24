@@ -329,7 +329,7 @@ export default async function DashboardPage() {
               </ul>
             )}
             <p className="mt-4 text-sm font-bold text-ink/60">
-              📚 {resourceCount} learning resources are ready for you.
+              🇬🇭 19 GES curriculum lessons for your class + {resourceCount} shared resources are ready.
             </p>
           </Card>
         ) : (

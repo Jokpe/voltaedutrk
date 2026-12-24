@@ -1,0 +1,663 @@
+/** GES NaCCA Junior High School (JHS 1–3) lesson seeds. */
+
+import type { LessonBank } from "@/lib/curriculum-lesson-types";
+
+export const JHS_LESSONS: LessonBank = [
+  /* ── English ──────────────────────────────────────────────────────────── */
+  {
+    slug: "english-oral-language",
+    subject: "ENGLISH",
+    title: "Debate, Discuss & Perform",
+    emoji: "🎤",
+    strand: "Oral Language, Debate & Drama",
+    summary: "Argue a point with evidence, listen actively and perform a short drama.",
+    objectives: ["Present a reasoned argument for or against a motion.", "Respond respectfully to another speaker's point."],
+    notes: [
+      {
+        heading: "Structure of an argument",
+        body: "State your position clearly, give two or three reasons supported by evidence, address a counter-argument, then summarise.",
+        points: ["Use linking words: 'furthermore', 'however', 'therefore'.", "Keep your tone courteous even when disagreeing."],
+      },
+      {
+        heading: "Drama and expression",
+        body: "Voice, pace, pause and gesture bring a character to life. Rehearse, stay in character and speak so the back row can hear.",
+        points: ["Listen to cues so you enter at the right moment."],
+      },
+    ],
+    keyTerms: [["Motion", "The statement a debate discusses."], ["Evidence", "Facts or examples that support a claim."], ["Counter-argument", "A reason against your own position."]],
+    activity: {
+      title: "Class debate: school uniform or free dress?",
+      materials: "Two teams and a timekeeper.",
+      steps: ["Form 'for' and 'against' teams and prepare three points each.", "Take turns speaking for two minutes.", "Vote on whose argument used the strongest evidence."],
+    },
+    quiz: [
+      ["Which phrase introduces a contrasting point?", "However", "For example", "In addition", "Firstly", "'However' signals a contrast."],
+      ["What makes a debate argument strong?", "Clear reasons supported by evidence", "Shouting the loudest", "Insulting the other team", "Repeating one word", "Evidence persuades listeners."],
+      ["What is a counter-argument?", "A point against your position", "Your opening greeting", "The final vote", "A stage direction", "Addressing it shows balanced reasoning."],
+      ["How should a debater disagree?", "Politely, by addressing the point", "By interrupting constantly", "By walking away", "By laughing", "Courtesy keeps discussion productive."],
+      ["Which word signals a conclusion?", "Therefore", "Suddenly", "Meanwhile", "Next", "'Therefore' introduces a result or conclusion."],
+    ],
+  },
+  {
+    slug: "english-vocabulary",
+    subject: "ENGLISH",
+    title: "Advanced Vocabulary & Comprehension",
+    emoji: "📖",
+    strand: "Vocabulary, Literary Devices & Reading",
+    summary: "Interpret figurative language, infer themes and analyse an informative text.",
+    objectives: ["Identify similes, metaphors and personification.", "Summarise and evaluate a short passage."],
+    notes: [
+      {
+        heading: "Figurative language",
+        body: "A simile compares using 'like' or 'as' ('fast like a cheetah'); a metaphor says one thing is another ('the classroom was a beehive'); personification gives human traits to non-human things ('the wind whispered').",
+        points: ["Figurative language creates vivid pictures, not literal facts."],
+      },
+      {
+        heading: "Analyse what you read",
+        body: "Identify the main idea, supporting details, purpose (to inform, persuade or entertain) and tone (serious, humorous, hopeful).",
+        points: ["Distinguish fact from opinion: facts can be checked; opinions express beliefs."],
+      },
+    ],
+    keyTerms: [["Simile", "A comparison using 'like' or 'as'."], ["Metaphor", "A direct comparison without 'like' or 'as'."], ["Tone", "The writer's attitude in a text."]],
+    activity: {
+      title: "Figurative language hunt",
+      materials: "A short poem or Ghanaian folktale in English.",
+      steps: ["Underline each simile, metaphor or personification.", "Explain the picture it creates in your own words.", "Write two original examples about your community."],
+    },
+    quiz: [
+      ["Which sentence is a simile?", "She ran like the wind.", "She is the wind.", "The wind whispered.", "She ran quickly.", "'Like' makes it a simile."],
+      ["'The moon was a silver coin' is a…", "Metaphor", "Simile", "Question", "Fact", "It directly calls the moon a coin without 'like' or 'as'."],
+      ["'The drums called us home' uses…", "Personification", "Alliteration", "Hyperbole", "Rhyme", "Drums cannot literally call; human action is given to them."],
+      ["Which statement is an opinion?", "Lake Volta is in Ghana.", "Kente is beautiful.", "Ghana has 16 regions.", "Water boils at 100°C at sea level.", "'Beautiful' expresses a personal judgement."],
+      ["What is the main purpose of a newspaper report?", "To inform readers about events", "To tell a fairy tale", "To sell sweets", "To teach multiplication", "Reports present facts about what happened."],
+    ],
+  },
+  {
+    slug: "english-writing",
+    subject: "ENGLISH",
+    title: "Essays, Reports & Editing",
+    emoji: "✍️",
+    strand: "Writing, Style & Mechanics",
+    summary: "Plan and write a clear essay or report, then revise for grammar and punctuation.",
+    objectives: ["Write a structured essay with thesis, body and conclusion.", "Use active voice, correct tenses and punctuation."],
+    notes: [
+      {
+        heading: "Plan before you write",
+        body: "A five-paragraph essay has an introduction (thesis), three body paragraphs (one idea each, with examples) and a conclusion that restates the main point.",
+        points: ["Use a plan or mind map to keep ideas organised.", "Link paragraphs with words like 'moreover' and 'in contrast'."],
+      },
+      {
+        heading: "Revise and edit",
+        body: "Revise for content and organisation; edit for grammar, spelling and punctuation. Prefer active voice: 'The students planted trees' rather than 'Trees were planted by the students'.",
+        points: ["Check subject–verb agreement: 'The boy goes', 'The boys go'.", "Use semicolons and colons correctly where appropriate."],
+      },
+    ],
+    keyTerms: [["Thesis", "The main claim or idea of an essay."], ["Active voice", "The subject performs the action."], ["Subject–verb agreement", "Matching verb form to singular or plural subject."]],
+    activity: {
+      title: "Peer editing workshop",
+      materials: "A draft paragraph from each learner.",
+      steps: ["Swap drafts and underline the topic sentence.", "Circle one grammar or punctuation error and suggest a fix.", "Rewrite one passive sentence in the active voice."],
+    },
+    quiz: [
+      ["Which sentence is in the active voice?", "The girls cleaned the classroom.", "The classroom was cleaned by the girls.", "Cleaning was done.", "The room is clean.", "The subject 'girls' performs the action."],
+      ["Which verb agrees with 'The students'?", "are", "is", "was", "has", "'Students' is plural, so 'are' is correct."],
+      ["Where do you state the main claim of an essay?", "In the introduction", "Only in the conclusion", "In the title only", "In a footnote", "The thesis usually appears in the introduction."],
+      ["Which is correctly punctuated?", "It was raining; we stayed inside.", "It was raining, we stayed; inside.", "It was raining; we, stayed inside.", "It was, raining; we stayed inside.", "A semicolon joins two closely related complete sentences."],
+      ["What is the purpose of a conclusion?", "To bring the essay to a close and reinforce the main idea", "To introduce a new topic", "To list only dates", "To replace the title", "It wraps up the argument without adding new claims."],
+    ],
+  },
+
+  /* ── Mathematics ──────────────────────────────────────────────────────── */
+  {
+    slug: "maths-numbers",
+    subject: "MATHS",
+    title: "Number Systems, Indices & Bases",
+    emoji: "🔢",
+    strand: "Number & Numeration",
+    summary: "Master indices, standard form, surds, number bases and sets.",
+    objectives: ["Apply index laws and write numbers in standard form.", "Convert between base ten and other number bases."],
+    notes: [
+      {
+        heading: "Indices and standard form",
+        body: "Index laws: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ. Standard form is A × 10ⁿ with 1 ≤ A < 10.",
+        points: ["0.00045 = 4.5 × 10⁻⁴.", "Prime factor decomposition helps find HCF and LCM."],
+      },
+      {
+        heading: "Number bases and sets",
+        body: "In base 5, place values are 5², 5¹, 5⁰. So 234₅ = 2×25 + 3×5 + 4 = 69₁₀. Sets use union (∪), intersection (∩) and complements (A').",
+        points: ["Always state the base as a subscript."],
+      },
+    ],
+    keyTerms: [["Index (power)", "How many times a base is multiplied by itself."], ["Standard form", "A × 10ⁿ where 1 ≤ A < 10."], ["Intersection", "Elements common to two sets."]],
+    activity: {
+      title: "Base-five exchange",
+      materials: "Bottle tops grouped in 1s, 5s and 25s.",
+      steps: ["Represent 38 in base ten using groups of 25, 5 and 1.", "Write the base-five numeral.", "Swap with a partner and check each other's conversion."],
+    },
+    quiz: [
+      ["Write 0.00072 in standard form.", "7.2 × 10⁻⁴", "72 × 10⁻⁵", "7.2 × 10⁴", "0.72 × 10⁻³", "Move the decimal four places right to get 7.2."],
+      ["Simplify 2⁴ × 2³.", "2⁷", "2¹²", "4⁷", "2¹", "Add the indices when multiplying."],
+      ["Convert 213₅ to base ten.", "58", "53", "213", "68", "(2 × 25) + (1 × 5) + 3 = 58."],
+      ["What is a⁻² in positive index form?", "1/a²", "−2a", "a²", "2/a", "A negative index means reciprocal."],
+      ["If A = {2, 4, 6} and B = {4, 6, 8}, what is A ∩ B?", "{4, 6}", "{2, 8}", "{2, 4, 6, 8}", "{2}", "Intersection keeps elements in both sets."],
+    ],
+  },
+  {
+    slug: "maths-operations",
+    subject: "MATHS",
+    title: "Algebra, Ratio & Probability",
+    emoji: "➕",
+    strand: "Algebra, Operations & Probability",
+    summary: "Solve equations and inequalities, work with percentages and calculate probability.",
+    objectives: ["Solve linear equations and expand/factorise expressions.", "Compute simple and compound percentages and probabilities."],
+    notes: [
+      {
+        heading: "Algebraic manipulation",
+        body: "Do the same operation to both sides of an equation. Expand brackets with the distributive law: (x + 2)(x + 3) = x² + 5x + 6. Factorising reverses expansion.",
+        points: ["Check your solution by substituting it back."],
+      },
+      {
+        heading: "Ratio, percentage and probability",
+        body: "Share an amount in a ratio by adding the parts and dividing the total. Percentage change = (change ÷ original) × 100%. Probability = favourable outcomes ÷ total possible outcomes (0 ≤ P ≤ 1).",
+        points: ["'At random' means every outcome is equally likely."],
+      },
+    ],
+    keyTerms: [["Coefficient", "The number multiplying a variable."], ["Factorise", "Write as a product of factors."], ["Probability", "Likelihood of an event, from 0 to 1."]],
+    activity: {
+      title: "Probability spinner lab",
+      materials: "A paper spinner with 8 equal sections (3 red, 3 blue, 2 green).",
+      steps: ["Predict the probability of landing on red.", "Spin 40 times and record results in a tally table.", "Compare experimental results with the theoretical probability."],
+    },
+    quiz: [
+      ["Solve 3x − 7 = 14.", "x = 7", "x = 5", "x = 9", "x = 21", "Add 7 to get 3x = 21, then divide by 3."],
+      ["Expand (x + 4)(x + 2).", "x² + 6x + 8", "x² + 8x + 6", "x² + 6x + 6", "2x² + 6x + 8", "x² + 2x + 4x + 8 = x² + 6x + 8."],
+      ["Share GH₵ 120 in the ratio 2 : 3. Larger share?", "GH₵ 72", "GH₵ 48", "GH₵ 60", "GH₵ 80", "5 parts; each part GH₵ 24; 3 × 24 = GH₵ 72."],
+      ["A GH₵ 200 item is reduced to GH₵ 170. Percentage decrease?", "15%", "30%", "17%", "85%", "30/200 × 100 = 15%."],
+      ["A fair die is rolled. Probability of a prime number (2, 3, 5)?", "1/2", "1/3", "2/3", "1/6", "3 prime faces out of 6 = 3/6 = 1/2."],
+    ],
+  },
+  {
+    slug: "maths-shapes-measure",
+    subject: "MATHS",
+    title: "Mensuration, Geometry & Statistics",
+    emoji: "📐",
+    strand: "Geometry, Mensuration & Statistics",
+    summary: "Apply Pythagoras, circle and solid formulas, bearings and data analysis.",
+    objectives: ["Calculate circumference, area and volume of common shapes.", "Interpret mean, median, mode and pie charts."],
+    notes: [
+      {
+        heading: "Key formulas",
+        body: "Circle: C = 2πr, A = πr². Cylinder: V = πr²h. Pythagoras (right triangles): c² = a² + b². Sum of interior angles of an n-gon = (n − 2) × 180°.",
+        points: ["Angles at the centre = 2 × angle at the circumference (same arc).", "Bearings are measured clockwise from North and written with three digits, e.g. 045°."],
+      },
+      {
+        heading: "Statistics",
+        body: "Mean = total ÷ count; median = middle value after ordering; mode = most frequent value; range = highest − lowest. Pie chart sectors represent fractions of 360°.",
+        points: ["Check whether outliers distort the mean."],
+      },
+    ],
+    keyTerms: [["Hypotenuse", "Longest side of a right-angled triangle."], ["Bearing", "Clockwise angle from North to a direction."], ["Median", "Middle value in an ordered data set."]],
+    activity: {
+      title: "Survey and chart",
+      materials: "Tally sheet and protractor.",
+      steps: ["Record how classmates travel to school.", "Calculate angles for each sector of a pie chart.", "Draw the pie chart and write two conclusions."],
+    },
+    quiz: [
+      ["Find the hypotenuse of a right triangle with legs 9 cm and 12 cm.", "15 cm", "21 cm", "13 cm", "18 cm", "√(81 + 144) = √225 = 15 cm."],
+      ["Area of a circle with radius 7 cm (π = 22/7)?", "154 cm²", "44 cm²", "49 cm²", "308 cm²", "22/7 × 7 × 7 = 154 cm²."],
+      ["Sum of interior angles of a hexagon (6 sides)?", "720°", "540°", "360°", "900°", "(6 − 2) × 180 = 720°."],
+      ["Find the median of 3, 9, 4, 7, 12.", "7", "4", "9", "35", "Ordered: 3, 4, 7, 9, 12 → middle is 7."],
+      ["A bearing of 090° points…", "Due East", "Due North", "Due West", "Due South", "Bearings are clockwise from North; 90° is East."],
+    ],
+  },
+
+  /* ── Science ──────────────────────────────────────────────────────────── */
+  {
+    slug: "science-living-things",
+    subject: "SCIENCE",
+    title: "Cells, Systems & Reproduction",
+    emoji: "🧬",
+    strand: "Biology & Human Health",
+    summary: "Study cells, body systems, plant reproduction and disease prevention.",
+    objectives: ["Compare plant and animal cells.", "Explain how body systems work together and how diseases are prevented."],
+    notes: [
+      {
+        heading: "Cells and organisation",
+        body: "Cells are the basic units of life. Plant cells have a cell wall, chloroplasts and a large vacuole in addition to the nucleus, cytoplasm and cell membrane found in animal cells. Cells form tissues, organs and systems.",
+        points: ["Chloroplasts contain chlorophyll for photosynthesis."],
+      },
+      {
+        heading: "Health and reproduction",
+        body: "The nervous, endocrine, circulatory, respiratory, digestive and excretory systems coordinate to keep the body healthy. Plants reproduce sexually through flowers and asexually through runners, bulbs or cuttings.",
+        points: ["Vaccination, clean water, sanitation and handwashing prevent infectious diseases."],
+      },
+    ],
+    keyTerms: [["Cell", "The smallest living unit of an organism."], ["Chloroplast", "Organelle where photosynthesis happens."], ["Pathogen", "A micro-organism that causes disease."]],
+    activity: {
+      title: "Onion cell observation",
+      materials: "Microscope, onion epidermis slide and iodine stain (teacher supervised).",
+      steps: ["Focus the slide under low, then high magnification.", "Sketch the cell wall, nucleus and cytoplasm.", "Compare your drawing with a cheek cell diagram."],
+    },
+    quiz: [
+      ["Which structure is found in plant cells but not animal cells?", "Cell wall", "Nucleus", "Cell membrane", "Cytoplasm", "The rigid cellulose cell wall supports plant cells."],
+      ["Where does photosynthesis mainly occur in a plant cell?", "Chloroplast", "Nucleus", "Vacuole", "Mitochondrion", "Chloroplasts contain chlorophyll."],
+      ["Which system sends rapid electrical messages around the body?", "Nervous system", "Digestive system", "Excretory system", "Skeletal system", "Nerves carry electrical impulses."],
+      ["Which is a way to prevent infectious disease?", "Washing hands with soap and clean water", "Sharing Used needles", "Drinking dirty water", "Skipping sleep", "Hygiene removes pathogens."],
+      ["Which is asexual plant reproduction?", "Growing from a stem cutting", "Pollen landing on a stigma", "Seed formed after fertilisation", "Bee carrying pollen", "Cuttings produce a new plant without seeds."],
+    ],
+  },
+  {
+    slug: "science-matter-energy",
+    subject: "SCIENCE",
+    title: "Atoms, Forces, Waves & Electricity",
+    emoji: "⚡",
+    strand: "Chemistry & Physics",
+    summary: "Explore atomic structure, chemical reactions, forces, waves and electric circuits.",
+    objectives: ["Describe atoms, elements, compounds and mixtures.", "Explain series/parallel circuits and energy transformations."],
+    notes: [
+      {
+        heading: "Matter and chemical change",
+        body: "Atoms have protons (+) and neutrons in the nucleus, with electrons (−) orbiting. Elements contain one type of atom; compounds join elements chemically; mixtures can be separated physically (filtration, evaporation, magnetism).",
+        points: ["Acids have pH < 7, alkalis pH > 7, neutral pH = 7.", "Burning and rusting are chemical changes; melting is physical."],
+      },
+      {
+        heading: "Forces, waves and circuits",
+        body: "Newton's laws describe motion; friction opposes movement. Light and sound are waves; sound needs a medium, light travels through a vacuum. In series circuits current is the same everywhere; in parallel circuits each branch has its own path.",
+        points: ["Ohm's law: V = I × R.", "Energy cannot be created or destroyed, only transformed."],
+      },
+    ],
+    keyTerms: [["Element", "A substance made of one kind of atom."], ["Compound", "Substances chemically joined together."], ["Voltage", "Electrical 'push' that drives current, measured in volts."]],
+    activity: {
+      title: "Separate a mixture",
+      materials: "Sand, salt, iron filings, water, magnet, filter paper and beaker.",
+      steps: ["Use a magnet to remove iron filings.", "Add water to dissolve salt, then filter out the sand.", "Evaporate the water safely to recover the salt."],
+    },
+    quiz: [
+      ["Which particle has a negative charge?", "Electron", "Proton", "Neutron", "Nucleus", "Electrons carry a negative charge."],
+      ["Which method separates sand from salt water?", "Filtration", "Magnetism", "Distillation of air", "Freezing", "Sand is insoluble and stays in the filter paper."],
+      ["What is the pH of a neutral solution?", "7", "0", "14", "1", "pH 7 is neutral; below 7 acidic, above 7 alkaline."],
+      ["In a series circuit with two bulbs, if one bulb breaks…", "Both go out", "The other stays lit", "Voltage doubles", "Current stops only at the broken bulb", "A break opens the only path."],
+      ["Which wave can travel through empty space?", "Light", "Sound", "Water wave", "Seismic wave", "Light is an electromagnetic wave needing no medium."],
+    ],
+  },
+  {
+    slug: "science-earth-environment",
+    subject: "SCIENCE",
+    title: "Earth, Climate & Sustainable Living",
+    emoji: "🌍",
+    strand: "Earth Science, Climate Change & Environment",
+    summary: "Understand plate tectonics, climate, natural resources and environmental protection.",
+    objectives: ["Explain weather vs climate and the greenhouse effect.", "Propose sustainable practices for school and community."],
+    notes: [
+      {
+        heading: "Earth's systems",
+        body: "Earth's crust is divided into tectonic plates whose movement causes earthquakes, volcanoes and mountain building. Weather is daily atmospheric conditions; climate is average weather over 30 or more years.",
+        points: ["The greenhouse effect keeps Earth warm; excess greenhouse gases increase global warming."],
+      },
+      {
+        heading: "Sustainability",
+        body: "Renewable energy (solar, wind, hydro) and careful use of forests, water and soil reduce environmental damage. Waste segregation, recycling, tree planting and clean cooking protect health.",
+        points: ["Ghana experiences rainy and dry seasons, with harmattan in the dry season."],
+      },
+    ],
+    keyTerms: [["Climate", "Long-term average weather pattern."], ["Renewable energy", "Energy from sources that naturally replenish."], ["Greenhouse gas", "Gas that traps heat in the atmosphere."]],
+    activity: {
+      title: "School energy audit",
+      materials: "Checklist and notebook.",
+      steps: ["Walk through classrooms and list lights, fans and taps left on unnecessarily.", "Estimate simple savings from switching off unused appliances.", "Propose two class rules to save energy and water."],
+    },
+    quiz: [
+      ["Which is a renewable energy source?", "Solar power", "Coal", "Petroleum", "Natural gas", "Sunlight is naturally replenished."],
+      ["What is climate?", "Average weather over many years", "Today's temperature only", "A single rainstorm", "Wind direction right now", "Climate describes long-term patterns."],
+      ["What mainly causes earthquakes?", "Movement of tectonic plates", "Heavy rain only", "Strong wind", "Planting trees", "Plate boundaries are where most quakes occur."],
+      ["Which gas is a major greenhouse gas?", "Carbon dioxide", "Oxygen", "Nitrogen", "Helium", "CO₂ traps heat in the atmosphere."],
+      ["Why segregate waste?", "To make recycling and safe disposal easier", "To make it heavier", "To hide litter", "To increase smoke", "Sorting separates recyclables and organic waste."],
+    ],
+  },
+  {
+    slug: "science-agric-tech",
+    subject: "SCIENCE",
+    title: "Agriculture, Technical Drawing & Design",
+    emoji: "🛠️",
+    strand: "Agricultural Science, Technical Drawing & Technology",
+    summary: "Connect crop and animal production with technical drawing, tools and design.",
+    objectives: ["Explain soil management, crop rotation and animal husbandry.", "Interpret orthographic projections and safe workshop practice."],
+    notes: [
+      {
+        heading: "Scientific farming",
+        body: "Soil texture, pH, organic matter and water determine crop growth. Rotation with legumes (beans, groundnuts) adds nitrogen; contour ploughing and terracing reduce erosion on slopes.",
+        points: ["Integrated farming combines crops, livestock and sometimes fish ponds."],
+      },
+      {
+        heading: "Technical drawing and design",
+        body: "Orthographic projection shows an object from front, top and side views. First-angle projection (common in Ghanaian technical drawing) places the top view below the front view and the right-side view on the left.",
+        points: ["Use correct line types: thick continuous outlines, thin dimension lines, dashed hidden lines.", "Follow the design cycle: investigate → design → make → evaluate."],
+      },
+    ],
+    keyTerms: [["Legume", "A plant such as beans that fixes nitrogen in soil."], ["Orthographic projection", "Views of an object on perpendicular planes."], ["Contour ploughing", "Ploughing along the curve of a slope to reduce erosion."]],
+    activity: {
+      title: "Draw a farm implement",
+      materials: "Grid paper, ruler, pencil.",
+      steps: ["Sketch front, top and side views of a simple wooden stool or tool box.", "Add dimension lines and a title block.", "Peer-check line weights and alignment."],
+    },
+    quiz: [
+      ["Why rotate crops with legumes?", "Legumes help restore nitrogen in the soil", "Legumes stop all rainfall", "Legumes remove all water", "Legumes make soil harder", "Legume roots fix atmospheric nitrogen."],
+      ["Which ploughing method reduces erosion on a slope?", "Contour ploughing", "Ploughing straight up and down the slope", "Burning the slope", "Removing all grass", "Contour lines slow water runoff."],
+      ["In first-angle orthographic projection, where is the top view placed?", "Below the front view", "Above the front view", "To the far right always", "On a separate sheet", "First angle puts the top view below the front view."],
+      ["Which line type represents a hidden edge?", "Dashed thin line", "Thick continuous line", "Wavy line", "Double line", "Hidden features are shown with dashed lines."],
+      ["Which stage comes after 'make' in the design cycle?", "Evaluate", "Ignore results", "Stop forever", "Erase notes", "Evaluation tests whether the solution works."],
+    ],
+  },
+
+  /* ── History ──────────────────────────────────────────────────────────── */
+  {
+    slug: "history-people-community",
+    subject: "HISTORY",
+    title: "Historical enquiry & Local Studies",
+    emoji: "🔎",
+    strand: "Historical Skills & Local History",
+    summary: "Evaluate evidence, detect bias and write a supported local history account.",
+    objectives: ["Assess reliability and bias in sources.", "Construct a short evidence-based account of a local topic."],
+    notes: [
+      {
+        heading: "Working with evidence",
+        body: "Historians ask who created a source, when, why and for whom. A source can be useful yet biased. Cross-checking several sources builds a fuller picture.",
+        points: ["Distinguish fact, opinion and interpretation."],
+      },
+      {
+        heading: "Local studies project",
+        body: "Choose a local topic (the old railway station, a historic school, a market), collect oral accounts and photographs with permission, and cite where each fact came from.",
+        points: ["Record the date and name of every interview."],
+      },
+    ],
+    keyTerms: [["Bias", "A one-sided viewpoint in a source."], ["Reliability", "How trustworthy a source is for a question."], ["Citation", "Naming where information came from."]],
+    activity: {
+      title: "Source comparison",
+      materials: "Two short accounts of the same school event (one from a student, one from a teacher).",
+      steps: ["Highlight facts they agree on.", "Mark differences and suggest why they differ.", "Write a balanced paragraph using both."],
+    },
+    quiz: [
+      ["What does 'bias' mean in a historical source?", "A one-sided slant or viewpoint", "Complete accuracy", "A missing date", "A long sentence", "Bias shapes what the author includes or emphasises."],
+      ["Which question helps judge reliability?", "Who wrote it, when and why?", "How long is it?", "Is the font big?", "Is it in a book?", "Origin, date and purpose affect trustworthiness."],
+      ["Why cross-check multiple sources?", "To confirm facts and spot different perspectives", "To copy the longest one", "To avoid interviews", "To make sources shorter", "Corroboration strengthens historical claims."],
+      ["Which is a primary source for a 1960 event?", "A letter written in 1960", "A novel set in 1960 written in 2020", "A modern documentary", "A textbook summary", "Contemporary evidence is primary."],
+      ["What should a citation include?", "Who created the source and where it was found", "Only the page colour", "Only your opinion", "Nothing at all", "Citations let others verify your evidence."],
+    ],
+  },
+  {
+    slug: "history-ghana",
+    subject: "HISTORY",
+    title: "Ghana's Political History & Constitutions",
+    emoji: "🇬🇭",
+    strand: "National History, Governance & Constitutions",
+    summary: "Trace political change from colonial rule to the Fourth Republic.",
+    objectives: ["Sequence major constitutional milestones.", "Explain the roles of the three arms of government."],
+    notes: [
+      {
+        heading: "From colony to republic",
+        body: "British rule in the Gold Coast ended with independence on 6 March 1957. Ghana became a republic in 1960, experienced several changes of government, and adopted the 1992 Constitution, which restored multiparty democracy in 1993.",
+        points: ["Key milestones: 1948 riots, 1949 CPP, 1957 independence, 1960 republic, 1992 Constitution."],
+      },
+      {
+        heading: "Separation of powers",
+        body: "The Executive (President and Cabinet) implements laws, the Legislature (Parliament) makes laws, and the Judiciary (courts) interprets laws. Independent institutions such as the Electoral Commission and Audit Service support democracy.",
+        points: ["Chapter 5 of the 1992 Constitution protects fundamental human rights."],
+      },
+    ],
+    keyTerms: [["Separation of powers", "Dividing government among executive, legislature and judiciary."], ["Multiparty democracy", "System where several parties contest elections."], ["Executive", "The arm of government that administers laws."]],
+    activity: {
+      title: "Three arms sorting exercise",
+      materials: "Cards with government roles and institutions.",
+      steps: ["Sort cards under Executive, Legislature and Judiciary.", "Give one check-and-balance example between two arms.", "Discuss why an independent judiciary matters."],
+    },
+    quiz: [
+      ["Which arm of government makes laws?", "Legislature (Parliament)", "Executive", "Judiciary", "Electoral Commission", "Parliament passes legislation."],
+      ["Which constitution introduced the Fourth Republic?", "1992 Constitution", "1957 Independence Constitution", "1960 Republican Constitution", "1969 Constitution", "The 1992 Constitution took effect with the Fourth Republic in 1993."],
+      ["What does the Judiciary do?", "Interprets laws and administers justice", "Builds roads", "Collects taxes only", "Runs political parties", "Courts interpret and apply the law."],
+      ["Which chapter of Ghana's 1992 Constitution covers fundamental human rights?", "Chapter 5", "Chapter 1", "Chapter 10", "Chapter 20", "Chapter 5 sets out fundamental rights and freedoms."],
+      ["Which body conducts Ghana's elections?", "Electoral Commission", "Bank of Ghana", "Ghana Education Service", "Judiciary", "The Electoral Commission manages elections."],
+    ],
+  },
+  {
+    slug: "history-heroes-culture",
+    subject: "HISTORY",
+    title: "Heroes, Resistance & Cultural Identity",
+    emoji: "🏛️",
+    strand: "Resistance History, Heroes & National Culture",
+    summary: "Examine anti-colonial resistance, national heroes and the role of culture in identity.",
+    objectives: ["Compare contributions of Ghanaian heroes and heroines.", "Discuss how cultural symbols express national identity."],
+    notes: [
+      {
+        heading: "Resistance and leadership",
+        body: "Yaa Asantewaa led the Ashanti resistance in the 1900 War of the Golden Stool. Kwame Nkrumah mobilised the independence movement. Leaders such as J. B. Danquah, Akufo-Addo (the elder) and many grassroots organisers also shaped the freedom struggle.",
+        points: ["Heroes' Day honours those who fought and worked for Ghana's freedom."],
+      },
+      {
+        heading: "Culture as identity",
+        body: "Languages, festivals, cloth, music, food and oral literature distinguish Ghana's many communities while uniting the nation.",
+        points: ["Ghana's official language is English; many indigenous languages are also spoken."],
+      },
+    ],
+    keyTerms: [["Resistance", "Opposition to colonial control."], ["National identity", "A shared sense of belonging to one nation."], ["Cultural symbol", "An object or practice representing shared values."]],
+    activity: {
+      title: "Heroes' gallery",
+      materials: "Chart paper and reference notes.",
+      steps: ["Choose two heroes and list their actions and impact.", "Write one evidence-based reason each deserves honour.", "Present your gallery to another group."],
+    },
+    quiz: [
+      ["What was the Yaa Asantewaa War of 1900 about?", "Defending the Ashanti Golden Stool against British colonial demand", "A trading dispute over cocoa", "A football tournament", "A flood relief effort", "Yaa Asantewaa led resistance when the British demanded the Golden Stool."],
+      ["What is Ghana's official language?", "English", "Twi", "Ewe", "Ga", "English is the official language; indigenous languages are widely spoken."],
+      ["Why do Ghanaians celebrate Heroes' Day?", "To honour those who fought and worked for freedom", "To close schools permanently", "To sell farmland", "To mark only harvests", "It commemorates national heroes and heroines."],
+      ["Which best describes national identity?", "Shared belonging and values among citizens", "Everyone wearing the same clothes", "Only one language being spoken", "Only one festival existing", "Identity can be shared while cultures remain diverse."],
+      ["Which of these is a cultural symbol?", "Kente cloth", "A traffic light", "A mathematics formula", "A bus timetable", "Kente expresses Akan and Ewe heritage and values."],
+    ],
+  },
+
+  /* ── Social Studies ───────────────────────────────────────────────────── */
+  {
+    slug: "social-my-environment",
+    subject: "SOCIAL_STUDIES",
+    title: "Economy, Work & Sustainable Development",
+    emoji: "🏫",
+    strand: "Economics, Production & Development",
+    summary: "Examine Ghana's sectors, trade, employment and responsible use of resources.",
+    objectives: ["Distinguish primary, secondary and tertiary economic activities.", "Explain how communities balance development and conservation."],
+    notes: [
+      {
+        heading: "Economic sectors",
+        body: "Primary activities extract or grow raw materials (farming, mining, fishing, forestry); secondary activities process them (manufacturing, construction); tertiary activities provide services (teaching, healthcare, banking, transport).",
+        points: ["Value addition and tourism create jobs and income."],
+      },
+      {
+        heading: "Sustainable choices",
+        body: "Development should meet present needs without harming future generations. Safe water, sanitation, education and renewable energy improve lives while protecting forests and rivers.",
+        points: ["Illegal mining (galamsey) pollutes water bodies and destroys farmland."],
+      },
+    ],
+    keyTerms: [["Primary sector", "Producing raw materials."], ["Value addition", "Processing raw materials into higher-value goods."], ["Sustainable development", "Meeting needs without destroying future resources."]],
+    activity: {
+      title: "Map a local value chain",
+      materials: "Paper and markers.",
+      steps: ["Choose cocoa, cassava or fish.", "Draw each stage from producer to consumer.", "Identify one way to add value locally and one environmental risk."],
+    },
+    quiz: [
+      ["Which is a primary economic activity?", "Cocoa farming", "Cocoa chocolate factory", "Banking", "Teaching", "Farming produces raw materials."],
+      ["Which activity belongs to the tertiary sector?", "Healthcare", "Gold mining", "Timber logging", "Canned food manufacturing", "Healthcare is a service."],
+      ["Why is illegal mining harmful?", "It pollutes rivers and destroys farmland", "It creates clean water", "It plants trees", "It improves soil", "Galamsey contaminates water bodies and land."],
+      ["What does sustainable development mean?", "Meeting today's needs while protecting tomorrow's resources", "Using everything as fast as possible", "Stopping all farming", "Building only roads", "It balances people, economy and environment."],
+      ["Which adds value to cocoa in Ghana?", "Processing cocoa into chocolate locally", "Exporting only raw beans", "Burning pods", "Leaving beans to rot", "Manufacturing creates jobs and higher earnings."],
+    ],
+  },
+  {
+    slug: "social-ghana-map",
+    subject: "SOCIAL_STUDIES",
+    title: "Regional Geography & Map Interpretation",
+    emoji: "🗺️",
+    strand: "Location, Map Scale & Ghana's Regions",
+    summary: "Interpret topographic symbols, scale and grid references across Ghana's 16 regions.",
+    objectives: ["Calculate real distances using a map scale.", "Locate all 16 regions and describe their relative positions."],
+    notes: [
+      {
+        heading: "Scale and grid references",
+        body: "A linear scale (e.g. 0—10—20 km) converts map centimetres to real kilometres. A four-figure grid reference (e.g. 24 37) identifies a square; six-figure references pinpoint smaller areas.",
+        points: ["North is usually at the top; bearings use three digits from North clockwise."],
+      },
+      {
+        heading: "Ghana's 16 regions",
+        body: "Northern regions: Upper West, Upper East, North East, Northern, Savannah. Middle belt: Bono, Bono East, Ahafo, Oti, Eastern. Southern: Greater Accra, Central, Western, Western North, Ashanti, Volta.",
+        points: ["Regional capitals include Ho (Volta), Kumasi (Ashanti), Tamale (Northern), Accra (Greater Accra) and Sekondi-Takoradi (Western)."],
+      },
+    ],
+    keyTerms: [["Linear scale", "A bar showing map distance against real distance."], ["Grid reference", "Numbers or letters locating a place on a map."], ["Topographic map", "A map showing both natural and human features."]],
+    activity: {
+      title: "Plan a route across regions",
+      materials: "Map of Ghana and a ruler.",
+      steps: ["Choose two regional capitals and measure the straight-line distance.", "Convert using the map scale.", "List the regions your route passes through."],
+    },
+    quiz: [
+      ["On a 1 : 1 000 000 map, 2 cm represents how many kilometres?", "20 km", "2 km", "200 km", "10 km", "1 cm = 10 km, so 2 cm = 20 km."],
+      ["Which is the capital of the Ashanti Region?", "Kumasi", "Ho", "Tamale", "Cape Coast", "Kumasi is Ashanti's regional capital."],
+      ["Which region lies directly north of Greater Accra?", "Eastern", "Central", "Volta", "Western", "Eastern Region borders Greater Accra to the north."],
+      ["How many regions does Ghana have?", "16", "10", "12", "27", "Ghana has 16 administrative regions."],
+      ["Which regional capital is in the Volta Region?", "Ho", "Wa", "Bolgatanga", "Sunyani", "Ho is the capital of Volta Region."],
+    ],
+  },
+  {
+    slug: "social-citizenship-safety",
+    subject: "SOCIAL_STUDIES",
+    title: "Human Rights, Law & Civic Participation",
+    emoji: "⚖️",
+    strand: "Citizenship, Human Rights & Governance",
+    summary: "Explore the 1992 Constitution, rights and duties, and active citizenship.",
+    objectives: ["Explain fundamental rights and the limits that protect others.", "Describe peaceful, lawful ways to participate in community life."],
+    notes: [
+      {
+        heading: "Rights and responsibilities",
+        body: "Chapter 5 of Ghana's 1992 Constitution protects the right to life, dignity, liberty, education, fair hearing and freedom of speech, association and worship. Exercising a right must not violate another person's rights.",
+        points: ["Duties include obeying laws, paying taxes, defending the country and respecting others."],
+      },
+      {
+        heading: "Active citizenship",
+        body: "Citizens participate by voting, joining community groups, paying attention to public issues, reporting corruption or abuse through proper channels and treating public property with care.",
+        points: ["Use dialogue and the courts or complaints bodies rather than violence."],
+      },
+    ],
+    keyTerms: [["Fundamental human rights", "Basic protections guaranteed by the Constitution."], ["Civic participation", "Taking part in community and national life."], ["Rule of law", "Everyone, including officials, is subject to the law."]],
+    activity: {
+      title: "Rights in conflict scenario",
+      materials: "Case study cards.",
+      steps: ["Read a scenario where two rights seem to clash (e.g. free speech vs dignity).", "Propose a fair resolution using the rule of law.", "Explain your reasoning to the class."],
+    },
+    quiz: [
+      ["Which document protects fundamental human rights in Ghana?", "The 1992 Constitution", "A school timetable", "A market price list", "A football rulebook", "Chapter 5 of the 1992 Constitution lists fundamental rights."],
+      ["What limit applies when exercising your freedom of speech?", "It must not violate others' rights or the law", "You may insult anyone", "You may make threats", "No limits exist", "Rights are balanced with others' rights and public order."],
+      ["Which is a lawful way to challenge an unfair decision?", "Use proper complaint or court processes", "Destroy public property", "Attack someone", "Refuse to attend school", "Peaceful, legal channels protect everyone."],
+      ["Which is a civic duty?", "Paying taxes and obeying laws", "Avoiding all news", "Littering public spaces", "Ignoring elections", "Citizens support public services through taxes and law-abiding conduct."],
+      ["Why is an independent judiciary vital?", "It can check abuses of power fairly", "It makes all laws by itself", "It runs political campaigns", "It prints money", "An independent court holds power accountable."],
+    ],
+  },
+
+  /* ── Computing ────────────────────────────────────────────────────────── */
+  {
+    slug: "computing-tools",
+    subject: "COMPUTING",
+    title: "Systems, Networks & Data",
+    emoji: "💻",
+    strand: "ICT Systems, Networking & Data Management",
+    summary: "Understand hardware/software, networks, the internet and responsible data handling.",
+    objectives: ["Describe LAN, WAN and internet basics.", "Organise and protect data with appropriate tools."],
+    notes: [
+      {
+        heading: "Hardware, software and networks",
+        body: "System software (operating system) manages hardware; application software helps users complete tasks. A LAN connects devices in one area (e.g. a school lab); a WAN connects across large distances; the internet is a global network of networks.",
+        points: ["A router connects a local network to the internet.", "Cloud storage keeps copies on remote servers — protect access with strong credentials."],
+      },
+      {
+        heading: "Data and privacy",
+        body: "Collect only data you need, keep it accurate, store it securely and respect people's privacy. Never publish personal or sensitive information without permission.",
+        points: ["Verify online information before sharing or citing it."],
+      },
+    ],
+    keyTerms: [["LAN", "Local Area Network — devices in a small area."], ["Router", "Device that forwards data between networks."], ["Operating system", "System software that manages a computer."]],
+    activity: {
+      title: "Diagram a school network",
+      materials: "Paper and markers.",
+      steps: ["Draw computers, a switch, a router and the internet.", "Show how a student in the lab reaches a learning website.", "Label one security measure (e.g. password, firewall)."],
+    },
+    quiz: [
+      ["Which is application software?", "A spreadsheet program", "The operating system", "The hard disk", "The power cable", "Application software helps users do specific tasks."],
+      ["What does LAN stand for?", "Local Area Network", "Long Area Network", "Learning App Network", "Large Access Node", "A LAN links devices within a limited area."],
+      ["Which device connects a school network to the internet?", "Router", "Keyboard", "Printer", "Monitor", "A router forwards data between networks."],
+      ["Which data practice respects privacy?", "Collect only necessary data and keep it secure", "Share everyone's phone numbers publicly", "Guess passwords", "Post private photos without asking", "Data minimisation and consent protect people."],
+      ["Before citing an online fact, you should…", "Check the source's reliability", "Copy the first result blindly", "Change the numbers", "Skip the reference", "Verification prevents spreading misinformation."],
+    ],
+  },
+  {
+    slug: "computing-safety",
+    subject: "COMPUTING",
+    title: "Cybersecurity, Ethics & Digital Life",
+    emoji: "🔐",
+    strand: "Cybersecurity, Ethics & Digital Citizenship",
+    summary: "Protect accounts and devices, respect intellectual property and manage your online reputation.",
+    objectives: ["Identify common cyber threats and safe defences.", "Explain copyright, plagiarism and respectful online conduct."],
+    notes: [
+      {
+        heading: "Threats and defences",
+        body: "Malware damages or spies on devices; phishing tricks users into giving secrets; weak passwords allow guessing. Defences include updates, unique passphrases, multi-factor authentication, backups and caution with links and downloads.",
+        points: ["Keep software updated to patch known security flaws."],
+      },
+      {
+        heading: "Digital ethics",
+        body: "Copyright protects creators' work; copying without credit is plagiarism. Cyberbullying, sharing private images and impersonation cause real harm and may break the law.",
+        points: ["Cite sources, ask permission before using images, and report abuse to a trusted adult or platform."],
+      },
+    ],
+    keyTerms: [["Malware", "Software designed to harm or spy on a device."], ["Plagiarism", "Presenting someone else's work as your own."], ["Multi-factor authentication", "Extra proof of identity beyond a password."]],
+    activity: {
+      title: "Security checklist audit",
+      materials: "A checklist of safe habits.",
+      steps: ["Mark which habits you already follow.", "Identify one habit to improve this week.", "Write a short advisory for new JHS 1 learners."],
+    },
+    quiz: [
+      ["Which is the best defence against many malware infections?", "Keep software updated and avoid unknown downloads", "Turn off all updates", "Use the same password everywhere", "Click every pop-up", "Updates patch security holes."],
+      ["What is plagiarism?", "Presenting another person's work without credit", "Quoting with a citation", "Writing your own essay", "Taking notes in class", "Giving credit avoids plagiarism."],
+      ["Multi-factor authentication adds security by…", "Requiring a second proof of identity", "Making passwords shorter", "Removing all passwords", "Slowing the internet only", "It combines something you know with something you have or are."],
+      ["What should you do if you receive an intimate or private image of someone?", "Do not forward it; tell a trusted adult", "Share it with friends", "Post it online", "Keep it to tease them", "Sharing private images harms people and may be illegal."],
+      ["Which action protects your work if a device fails?", "Keeping regular backups", "Deleting all files", "Ignoring saves", "Sharing your password", "Backups allow recovery after loss or damage."],
+    ],
+  },
+  {
+    slug: "computing-solving",
+    subject: "COMPUTING",
+    title: "Algorithms, Data Structures & Programming",
+    emoji: "🧩",
+    strand: "Computational Thinking & Programming Fundamentals",
+    summary: "Design algorithms with variables, loops and conditions, and reason about efficiency.",
+    objectives: ["Trace and write algorithms using sequence, selection and iteration.", "Explain variables, arrays and simple sorting."],
+    notes: [
+      {
+        heading: "Building blocks of programs",
+        body: "Variables store named values; arrays/lists hold ordered collections; conditions (IF…ELSE) choose paths; loops (FOR/WHILE) repeat steps. Every loop needs a clear stop condition.",
+        points: ["Use meaningful names like 'totalScore' instead of 'x'."],
+      },
+      {
+        heading: "Efficiency and testing",
+        body: "An efficient algorithm solves a task with fewer unnecessary steps. Test with normal, boundary and invalid inputs, then debug any wrong output.",
+        points: ["Example: find the maximum by comparing each item once with the current maximum."],
+      },
+    ],
+    keyTerms: [["Variable", "A named storage location for a value."], ["Array", "An ordered collection of items."], ["Algorithm efficiency", "Using minimal time or steps for a task."]],
+    activity: {
+      title: "Bubble sort by hand",
+      materials: "Number cards 1–6 shuffled.",
+      steps: ["Compare adjacent cards and swap if out of order.", "Repeat passes until no swaps are needed.", "Count how many comparisons were made."],
+    },
+    quiz: [
+      ["What does a variable do in a program?", "Stores a named value that can change", "Draws the screen", "Powers the computer", "Prints paper", "Variables hold data such as scores or names."],
+      ["Trace: SET total = 0; FOR i = 1 TO 4: total = total + i; PRINT total. Output?", "10", "4", "6", "14", "1 + 2 + 3 + 4 = 10."],
+      ["Which loop repeats until a condition becomes false?", "WHILE loop", "IF statement", "PRINT statement", "Comment", "A WHILE loop runs while its condition is true."],
+      ["Why test boundary values (e.g. 0 or negative numbers)?", "To catch errors at the edges of valid input", "To make code longer", "To change the language", "To remove all variables", "Edge cases often expose bugs."],
+      ["Which is a meaningful variable name?", "studentScore", "x1", "a", "zzz", "Descriptive names make code easier to read and debug."],
+    ],
+  },
+];
