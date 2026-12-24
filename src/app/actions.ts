@@ -32,6 +32,7 @@ import {
   AVATARS, GAME_LIMITS, badgeIdsFor, calculateGameResult, dayKey, isAvatar, isGameType,
   levelFor, nextStreak, type GameReward, type GameStats,
 } from "@/lib/games";
+import { GAME_SUBJECTS, type GameSubject } from "@/lib/curriculum-games";
 import { passwordSchema } from "@/lib/password";
 import { assertManagedSchool, createUserAccount } from "@/lib/user-service";
 import {
@@ -1769,15 +1770,28 @@ export async function submitGamePlay(formData: FormData): Promise<GameReward> {
     where: { userId: scope.id, perfect: true },
   });
 
+  const subjectValue = text(formData, "subject").toUpperCase();
+  const subject: GameSubject | null = GAME_SUBJECTS.includes(subjectValue as GameSubject)
+    ? (subjectValue as GameSubject)
+    : null;
+
   const stats: GameStats = {
     xp: totalXp,
     streak,
     plays: profile.plays + 1,
     perfectGames,
     dailyPerfect: game === GameType.DAILY_QUIZ && perfect,
-    memoryPerfect: game === GameType.MEMORY_MATHS && perfect,
-    spellingPerfect: game === GameType.SPELLING_BEE && perfect,
-    sciencePerfect: game === GameType.SCIENCE_TRIVIA && perfect,
+    memoryPerfect: (game === GameType.MEMORY_MATHS || game === GameType.CLASS_MEMORY) && perfect,
+    spellingPerfect: (game === GameType.SPELLING_BEE || game === GameType.CLASS_SPELLING) && perfect,
+    sciencePerfect:
+      (game === GameType.SCIENCE_TRIVIA || (game === GameType.CLASS_QUIZ && subject === "SCIENCE")) &&
+      perfect,
+    mathsPerfect:
+      (game === GameType.CLASS_MEMORY || (game === GameType.CLASS_QUIZ && subject === "MATHS")) &&
+      perfect,
+    englishPerfect:
+      (game === GameType.CLASS_SPELLING || (game === GameType.CLASS_QUIZ && subject === "ENGLISH")) &&
+      perfect,
   };
 
   const newBadges = badgeIdsFor(stats).filter((badge) => !profile.badges.includes(badge));

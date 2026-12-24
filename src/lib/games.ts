@@ -10,6 +10,9 @@ export const GAME_TYPES = [
   "MEMORY_MATHS",
   "SPELLING_BEE",
   "SCIENCE_TRIVIA",
+  "CLASS_QUIZ",
+  "CLASS_SPELLING",
+  "CLASS_MEMORY",
 ] as const;
 
 export type GameTypeKey = (typeof GAME_TYPES)[number];
@@ -69,6 +72,36 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
     solid: "bg-grape",
     onSolid: "text-white",
   },
+  CLASS_QUIZ: {
+    label: "Class Challenge",
+    emoji: "📚",
+    tagline: "Topic practice for your class",
+    description: "Mathematics, Science and English questions matched to your class level.",
+    href: "/learning/games",
+    tint: "bg-sky/20",
+    solid: "bg-sky",
+    onSolid: "text-ink",
+  },
+  CLASS_SPELLING: {
+    label: "Class Spelling",
+    emoji: "✍️",
+    tagline: "Spell words for your class",
+    description: "Build five English words matched to your class level, letter by letter.",
+    href: "/learning/games",
+    tint: "bg-mint/15",
+    solid: "bg-mint",
+    onSolid: "text-white",
+  },
+  CLASS_MEMORY: {
+    label: "Class Memory",
+    emoji: "🃏",
+    tagline: "Match problems with answers",
+    description: "Flip the cards and pair each Maths problem with its answer for your class level.",
+    href: "/learning/games",
+    tint: "bg-sunshine/20",
+    solid: "bg-sunshine",
+    onSolid: "text-ink",
+  },
 };
 
 export function isGameType(value: string): value is GameTypeKey {
@@ -81,6 +114,9 @@ export const GAME_LIMITS: Record<GameTypeKey, { total: number; maxXp: number }> 
   MEMORY_MATHS: { total: 8, maxXp: 70 },
   SPELLING_BEE: { total: 5, maxXp: 70 },
   SCIENCE_TRIVIA: { total: 5, maxXp: 60 },
+  CLASS_QUIZ: { total: 5, maxXp: 60 },
+  CLASS_SPELLING: { total: 5, maxXp: 70 },
+  CLASS_MEMORY: { total: 8, maxXp: 70 },
 };
 
 export type GameResultInput = {
@@ -169,17 +205,20 @@ export function calculateGameResult(
       case "DAILY_QUIZ":
         xp = correct * 10 + (correct === total ? 10 : 0);
         break;
+      case "SCIENCE_TRIVIA":
+      case "CLASS_QUIZ":
+        xp = correct * 10 + (correct === total ? 10 : 0);
+        break;
+      case "SPELLING_BEE":
+      case "CLASS_SPELLING":
+        xp = correct * 12 + (correct === total ? 10 : 0);
+        break;
       case "MEMORY_MATHS":
+      case "CLASS_MEMORY":
         xp =
           correct === total
             ? Math.max(20, 70 - Math.max(0, moves - limits.total) * 4)
             : correct * 5;
-        break;
-      case "SPELLING_BEE":
-        xp = correct * 12 + (correct === total ? 10 : 0);
-        break;
-      case "SCIENCE_TRIVIA":
-        xp = correct * 10 + (correct === total ? 10 : 0);
         break;
     }
   }
@@ -272,6 +311,8 @@ export type GameStats = {
   memoryPerfect: boolean;
   spellingPerfect: boolean;
   sciencePerfect: boolean;
+  mathsPerfect: boolean;
+  englishPerfect: boolean;
 };
 
 export type BadgeMeta = {
@@ -316,8 +357,22 @@ export const BADGES: BadgeDefinition[] = [
     id: "science-explorer",
     emoji: "🔬",
     label: "Science Explorer",
-    description: "Get every Science Trivia question right",
+    description: "Get every Science question right",
     check: (stats) => stats.sciencePerfect,
+  },
+  {
+    id: "maths-whiz",
+    emoji: "🔢",
+    label: "Maths Whiz",
+    description: "Get every Maths challenge right",
+    check: (stats) => stats.mathsPerfect,
+  },
+  {
+    id: "word-wizard",
+    emoji: "📖",
+    label: "Word Wizard",
+    description: "Get every English challenge right",
+    check: (stats) => stats.englishPerfect,
   },
   {
     id: "on-fire",

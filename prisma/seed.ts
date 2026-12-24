@@ -423,6 +423,8 @@ async function main() {
       memoryPerfect: seed.memory,
       spellingPerfect: seed.spelling,
       sciencePerfect: seed.science,
+      mathsPerfect: seed.memory,
+      englishPerfect: seed.spelling,
     });
     const avatar = [...AVATARS].reverse().find((item) => item.xp <= seed.xp)?.emoji ?? AVATARS[0].emoji;
     const lastPlayedAt = seed.streak > 0 ? new Date() : null;

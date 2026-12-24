@@ -690,6 +690,9 @@ enum GameType {
   MEMORY_MATHS
   SPELLING_BEE
   SCIENCE_TRIVIA
+  CLASS_QUIZ
+  CLASS_SPELLING
+  CLASS_MEMORY
 }
 
 /// One learner's arcade progress: XP, streak, chosen avatar and earned badges.

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { submitGamePlay } from "@/app/actions";
 import { GameResultPanel } from "@/components/games/GameResultPanel";
+import type { GameSubject } from "@/lib/curriculum-games";
 import type { GameReward } from "@/lib/games";
 
 export type SpellingRound = {
@@ -13,7 +14,15 @@ export type SpellingRound = {
   letters: string[];
 };
 
-export function SpellingGame({ rounds }: { rounds: SpellingRound[] }) {
+export function SpellingGame({
+  rounds,
+  game = "SPELLING_BEE",
+  subject,
+}: {
+  rounds: SpellingRound[];
+  game?: "SPELLING_BEE" | "CLASS_SPELLING";
+  subject?: GameSubject;
+}) {
   const total = rounds.length;
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
@@ -39,9 +48,10 @@ export function SpellingGame({ rounds }: { rounds: SpellingRound[] }) {
     setError("");
     try {
       const data = new FormData();
-      data.set("game", "SPELLING_BEE");
+      data.set("game", game);
       data.set("correct", String(correctCount));
       data.set("total", String(total));
+      if (subject) data.set("subject", subject);
       const result = await submitGamePlay(data);
       setReward(result);
     } catch (caught) {

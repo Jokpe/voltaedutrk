@@ -1,21 +1,44 @@
-import { GameType } from "@prisma/client";
+import { GameType, Role } from "@prisma/client";
 import { AreaBadge } from "@/components/AreaBadge";
 import { GameCard } from "@/components/games/GameCard";
 import { GameProfileHero } from "@/components/games/GameProfileHero";
+import { LevelPicker } from "@/components/games/LevelPicker";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
+import { GAME_BAND_META, gameBandForLevel } from "@/lib/game-bands";
 import { BADGES, GAME_TYPES, dayKey, type GameTypeKey } from "@/lib/games";
 import { getGameLeaderboards, getGameProfile } from "@/lib/games-server";
+import {
+  CURRICULUM_GAMES, GAME_SUBJECTS, SUBJECT_META, curriculumGamesBySubject, curriculumHref,
+} from "@/lib/curriculum-games";
 import { prisma } from "@/lib/prisma";
 import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
 const RANK_MEDALS = ["🥇", "🥈", "🥉"];
+const DEFAULT_LEVEL = "Basic 1";
 
-export default async function GamesPage() {
+export default async function GamesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ level?: string }>;
+}) {
   const scope = await requireScope();
   await requireActiveSubscription(scope);
   const today = dayKey();
+  const query = await searchParams;
+
+  const studentClass =
+    scope.role === Role.STUDENT && scope.classId
+      ? await prisma.schoolClass.findUnique({
+          where: { id: scope.classId },
+          select: { level: true },
+        })
+      : null;
+  const requested = typeof query.level === "string" ? query.level.trim() : "";
+  const activeLevel = requested || studentClass?.level || DEFAULT_LEVEL;
+  const band = gameBandForLevel(activeLevel);
+  const bandMeta = GAME_BAND_META[band];
 
   const [profile, boards, todayPlay] = await Promise.all([
     getGameProfile(scope.id),
@@ -28,6 +51,7 @@ export default async function GamesPage() {
 
   const firstName = scope.name.trim().split(/\s+/)[0] || "Friend";
   const earned = new Set(profile.badgeIds);
+  const bySubject = curriculumGamesBySubject();
 
   return (
     <>
@@ -41,16 +65,66 @@ export default async function GamesPage() {
       <GameProfileHero profile={profile} firstName={firstName} />
 
       <section className="mt-7">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-black text-ink sm:text-2xl">Pick a game 🕹️</h2>
-            <p className="text-sm font-bold text-ink/55">Four quick adventures. Every round earns XP!</p>
+        <Card tint="sky">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wide text-ink/55">
+                Your class-level games
+              </p>
+              <h2 className="mt-1 text-xl font-black text-ink">
+                {bandMeta.emoji} {bandMeta.label} · {activeLevel}
+              </h2>
+              <p className="mt-1 text-sm font-semibold text-ink/60">
+                {bandMeta.description} {CURRICULUM_GAMES.length} games in Mathematics, Science and English, plus the {GAME_TYPES.length} classics below.
+              </p>
+            </div>
+            <LevelPicker level={activeLevel} />
           </div>
-          <span className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-ink/60 shadow-pop">
-            ⚡ All games work on slow internet
-          </span>
-        </div>
+        </Card>
+      </section>
 
+      {GAME_SUBJECTS.map((subjectKey) => {
+        const subject = SUBJECT_META[subjectKey];
+        const games = bySubject[subjectKey];
+        return (
+          <section key={subjectKey} className="mt-8">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-xl font-black text-ink sm:text-2xl">
+                  {subject.emoji} {subject.label} games
+                </h2>
+                <p className="text-sm font-bold text-ink/55">
+                  {games.length} games matched to {activeLevel}. Every round earns XP!
+                </p>
+              </div>
+              <span className={`rounded-full px-3 py-1.5 text-xs font-black ${subject.badgeClass}`}>
+                {activeLevel}
+              </span>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {games.map((game, index) => (
+                <GameCard
+                  key={game.slug}
+                  game={game.gameType}
+                  index={index}
+                  href={curriculumHref(game.slug, activeLevel)}
+                  label={game.title}
+                  emoji={game.emoji}
+                  tagline={game.tagline}
+                  description={game.description}
+                  badge={subject.label}
+                />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      <section className="mt-8">
+        <div className="mb-4">
+          <h2 className="text-xl font-black text-ink sm:text-2xl">🕹️ Arcade classics</h2>
+          <p className="text-sm font-bold text-ink/55">Four quick favourites. Every round earns XP!</p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {GAME_TYPES.map((game, index) => {
             const note =

@@ -18,6 +18,9 @@ import {
 import {
   buildMemoryDeck, dailyQuestions, memoryPairs, scrambleWord, scienceQuestions, spellingWords,
 } from "../src/lib/game-data";
+import { GAME_BANDS, GAME_BAND_LEVELS, gameBandForLevel } from "../src/lib/game-bands";
+import { CURRICULUM_GAMES, GAME_SUBJECTS, findCurriculumGame } from "../src/lib/curriculum-games";
+import { buildCurriculumRound } from "../src/lib/curriculum-banks";
 import {
   baseSlug, defaultAbout, isHexColor, shortName, siteHref, sitePath, slugify,
 } from "../src/lib/site";
@@ -364,11 +367,14 @@ assert.equal(formatBytes(512), "512 B");
 assert.equal(formatBytes(2 * 1024 * 1024), "2.0 MB");
 
 // PROMPT 6 pure arcade helpers: game caps, XP, levels, avatars, badges and days.
-assert.equal(GAME_TYPES.length, 4);
+assert.equal(GAME_TYPES.length, 7);
 assert.equal(isGameType("DAILY_QUIZ"), true);
 assert.equal(isGameType("MEMORY_MATHS"), true);
 assert.equal(isGameType("SPELLING_BEE"), true);
 assert.equal(isGameType("SCIENCE_TRIVIA"), true);
+assert.equal(isGameType("CLASS_QUIZ"), true);
+assert.equal(isGameType("CLASS_SPELLING"), true);
+assert.equal(isGameType("CLASS_MEMORY"), true);
 assert.equal(isGameType("FOOTBALL"), false);
 
 assert.equal(GAME_LIMITS.DAILY_QUIZ.total, 5);
@@ -382,6 +388,11 @@ assert.equal(calculateGameResult("MEMORY_MATHS", { correct: 4, total: 8, moves: 
 assert.equal(calculateGameResult("SPELLING_BEE", { correct: 5, total: 5 }).xp, 70);
 assert.equal(calculateGameResult("SCIENCE_TRIVIA", { correct: 4, total: 5 }).xp, 40);
 assert.equal(calculateGameResult("SCIENCE_TRIVIA", { correct: -3, total: 5 }).xp, 0);
+assert.equal(calculateGameResult("CLASS_QUIZ", { correct: 5, total: 5 }).xp, 60);
+assert.equal(calculateGameResult("CLASS_QUIZ", { correct: 3, total: 5 }).xp, 30);
+assert.equal(calculateGameResult("CLASS_SPELLING", { correct: 5, total: 5 }).xp, 70);
+assert.equal(calculateGameResult("CLASS_MEMORY", { correct: 8, total: 8, moves: 8 }).xp, 70);
+assert.equal(calculateGameResult("CLASS_MEMORY", { correct: 8, total: 8, moves: 20 }).xp, 22);
 
 assert.equal(levelFor(0).current.level, 1);
 assert.equal(levelFor(0).next?.level, 2);
@@ -401,11 +412,13 @@ assert.equal(isAvatar("💩"), false);
 const beginnerStats = {
   xp: 0, streak: 0, plays: 1, perfectGames: 0,
   dailyPerfect: false, memoryPerfect: false, spellingPerfect: false, sciencePerfect: false,
+  mathsPerfect: false, englishPerfect: false,
 };
 assert.deepEqual(badgeIdsFor(beginnerStats), ["first-steps"]);
 const championStats = {
   xp: 540, streak: 4, plays: 11, perfectGames: 5,
   dailyPerfect: true, memoryPerfect: true, spellingPerfect: true, sciencePerfect: true,
+  mathsPerfect: true, englishPerfect: true,
 };
 assert.equal(badgeIdsFor(championStats).length, BADGES.length);
 assert.ok(badgeIdsFor(championStats).includes("jokpe-champion"));
@@ -434,7 +447,64 @@ assert.equal(spellingWords().length, 5);
 assert.equal(scienceQuestions().length, 5);
 assert.equal(scrambleWord("CAT", () => 0.4).join(""), "TCA");
 assert.notEqual(scrambleWord("CAT").join(""), "CAT");
-console.log("✅ Arcade helpers: 43/43 checks passed (XP caps, levels, avatars, badges, daily sets).");
+// Class-level curriculum games: every class band x every catalog game.
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
+
+assert.equal(GAME_BANDS.length, 5);
+assert.equal(CURRICULUM_GAMES.length, 13);
+assert.equal(CURRICULUM_GAMES.filter((game) => game.subject === "MATHS").length, 5);
+assert.equal(CURRICULUM_GAMES.filter((game) => game.subject === "SCIENCE").length, 4);
+assert.equal(CURRICULUM_GAMES.filter((game) => game.subject === "ENGLISH").length, 4);
+assert.equal(GAME_SUBJECTS.length, 3);
+assert.equal(new Set(CURRICULUM_GAMES.map((game) => game.slug)).size, CURRICULUM_GAMES.length);
+assert.equal(findCurriculumGame("maths-operations")?.gameType, "CLASS_QUIZ");
+assert.equal(findCurriculumGame("english-spelling")?.gameType, "CLASS_SPELLING");
+assert.equal(findCurriculumGame("maths-memory")?.gameType, "CLASS_MEMORY");
+assert.equal(findCurriculumGame("unknown-game"), null);
+for (const band of GAME_BANDS) {
+  for (const level of GAME_BAND_LEVELS[band]) {
+    assert.equal(gameBandForLevel(level), band);
+  }
+}
+assert.equal(gameBandForLevel("Basic 2 A"), "LOWER_PRIMARY");
+assert.equal(gameBandForLevel(null), "LOWER_PRIMARY");
+
+let generatedRounds = 0;
+for (const band of GAME_BANDS) {
+  for (const game of CURRICULUM_GAMES) {
+    const round = buildCurriculumRound(game, band, seededRandom(generatedRounds + 7));
+    generatedRounds += 1;
+    if (round.kind === "QUIZ") {
+      assert.equal(round.questions.length, GAME_LIMITS.CLASS_QUIZ.total);
+      for (const question of round.questions) {
+        assert.ok(question.prompt.length > 0);
+        assert.equal(question.options.length, 4);
+        assert.equal(new Set(question.options).size, 4);
+        assert.ok(question.answerIndex >= 0 && question.answerIndex < 4);
+      }
+    } else if (round.kind === "SPELLING") {
+      assert.equal(round.rounds.length, GAME_LIMITS.CLASS_SPELLING.total);
+      for (const item of round.rounds) {
+        assert.equal(item.letters.length, item.word.length);
+        assert.deepEqual([...item.letters].sort(), [...item.word].sort());
+        assert.ok(item.clue.length > 0);
+      }
+    } else {
+      assert.equal(round.cards.length, GAME_LIMITS.CLASS_MEMORY.total * 2);
+      assert.equal(new Set(round.cards.map((card) => card.pairId)).size, GAME_LIMITS.CLASS_MEMORY.total);
+      const answers = round.cards.filter((card) => card.kind === "ANSWER").map((card) => card.text);
+      assert.equal(new Set(answers).size, GAME_LIMITS.CLASS_MEMORY.total);
+    }
+  }
+}
+console.log("✅ Arcade helpers: checks passed (XP caps, levels, avatars, badges, daily sets).");
+console.log(`✅ Curriculum games: ${generatedRounds} band × game rounds validated (Maths, Science, English).`);
 console.log("✅ Resource helpers: 17/17 checks passed (class bands, upload types, sizes).");
 
 // PROMPT 7 pure Control Room helpers: activity ranking, area status, compact tiles.

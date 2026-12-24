@@ -9,6 +9,8 @@ export type ChoiceQuestion = {
   prompt: string;
   options: string[];
   answerIndex: number;
+  /** Optional short reading passage shown above the question. */
+  passage?: string;
 };
 
 export type MathPair = {

@@ -5,9 +5,18 @@ import { motion } from "framer-motion";
 import { submitGamePlay } from "@/app/actions";
 import { GameResultPanel } from "@/components/games/GameResultPanel";
 import { shuffle, type MemoryCard } from "@/lib/game-data";
+import type { GameSubject } from "@/lib/curriculum-games";
 import type { GameReward } from "@/lib/games";
 
-export function MemoryGame({ cards }: { cards: MemoryCard[] }) {
+export function MemoryGame({
+  cards,
+  game = "MEMORY_MATHS",
+  subject,
+}: {
+  cards: MemoryCard[];
+  game?: "MEMORY_MATHS" | "CLASS_MEMORY";
+  subject?: GameSubject;
+}) {
   const deckSize = cards.length;
   const pairCount = deckSize / 2;
   const [deck, setDeck] = useState<MemoryCard[]>(cards);
@@ -33,10 +42,11 @@ export function MemoryGame({ cards }: { cards: MemoryCard[] }) {
     setError("");
     try {
       const data = new FormData();
-      data.set("game", "MEMORY_MATHS");
+      data.set("game", game);
       data.set("correct", String(correctCount));
       data.set("total", String(pairCount));
       data.set("moves", String(moveCount));
+      if (subject) data.set("subject", subject);
       const result = await submitGamePlay(data);
       setReward(result);
     } catch (caught) {
@@ -112,7 +122,7 @@ export function MemoryGame({ cards }: { cards: MemoryCard[] }) {
     <section className="rounded-blob border-[3px] border-ink/10 bg-sky/15 p-4 shadow-soft sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-black text-ink/60">
-          Match every sum with its answer
+          Match every problem with its answer
         </p>
         <div className="flex gap-2 text-xs font-black">
           <span className="rounded-full bg-white px-3 py-1.5 text-ink/70">🔄 {moves} moves</span>
@@ -145,7 +155,7 @@ export function MemoryGame({ cards }: { cards: MemoryCard[] }) {
               {faceUp ? (
                 <span className="flex flex-col items-center gap-0.5">
                   <span className="text-[9px] font-black uppercase tracking-wide opacity-55">
-                    {card.kind === "PROMPT" ? "Sum" : "Answer"}
+                    {card.kind === "PROMPT" ? "Problem" : "Answer"}
                   </span>
                   <span className="text-base font-black leading-none sm:text-xl">{card.text}</span>
                 </span>
