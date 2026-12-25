@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Card } from "@/components/ui";
+import { ensureGhanaLocations } from "@/lib/ensure-ghana-locations";
 import { prisma } from "@/lib/prisma";
 import { StudentSelfRegisterForm } from "@/components/StudentSelfRegisterForm";
 
 export const dynamic = "force-dynamic";
 
 export default async function StudentRegisterPage() {
+  await ensureGhanaLocations();
   const regions = await prisma.region.findMany({
     where: { approved: true },
     select: { id: true, name: true },

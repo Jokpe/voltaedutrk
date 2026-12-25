@@ -37,6 +37,11 @@ import {
   AREA_STATUS_LABEL, activityScore, activitySummary, areaStatus, compactNumber,
   percentOf, rankRegions,
 } from "../src/lib/control";
+import { GHANA_REGIONS } from "../src/lib/ghana-locations";
+import {
+  CIRCUITS_PER_DISTRICT, circuitNames, ghanaLocationTotals, locationCode,
+  normalizeLocationName,
+} from "../src/lib/ensure-ghana-locations";
 import { displayPhone, maskPhone, normalizeGhanaPhone } from "../src/lib/billing/phone";
 import { paymentExpiresAt, subscriptionEndsAt } from "../src/lib/billing/reference";
 import { mapProviderStatus } from "../src/lib/billing/generic";
@@ -648,4 +653,26 @@ assert.equal(mapProviderStatus("completed"), "SUCCESSFUL");
 assert.equal(mapProviderStatus("FAILED"), "FAILED");
 assert.equal(mapProviderStatus("pending"), "PENDING");
 console.log("✅ Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
+
+// Ghana locations: display names only, 40 numbered circuits per district, collision-free codes.
+assert.equal(GHANA_REGIONS.length, 16);
+assert.equal(ghanaLocationTotals().regions, 16);
+assert.equal(ghanaLocationTotals().districts, 261);
+assert.equal(ghanaLocationTotals().circuits, 261 * CIRCUITS_PER_DISTRICT);
+assert.equal(circuitNames().length, 40);
+assert.equal(circuitNames()[0], "Circuit 1");
+assert.equal(circuitNames()[39], "Circuit 40");
+assert.ok(!circuitNames().some((name) => /[A-Z]{2,4}-/.test(name)), "No GhanaPostGPS initials in circuit names");
+for (const region of GHANA_REGIONS) {
+  assert.ok(region.districts.length > 0, `${region.name} must have districts`);
+  assert.equal(new Set(region.districts).size, region.districts.length, `${region.name} district names must be unique`);
+  for (const district of region.districts) {
+    assert.ok(!/\b[A-Z]{2,4}-/.test(district), `${district} must not include GhanaPostGPS initials`);
+  }
+}
+assert.equal(normalizeLocationName("VOL-Ho Municipal District"), normalizeLocationName("Ho"));
+assert.equal(normalizeLocationName("Greater Accra Region"), "greater accra");
+assert.notEqual(locationCode("DST", ["Volta Region", "Ho"], 1), locationCode("DST", ["Volta Region", "Hohoe"], 1));
+assert.equal(locationCode("DST", ["Volta Region", "Ho"], 1), locationCode("DST", ["Volta Region", "Ho"], 1));
+console.log(`✅ Ghana locations: 16 regions, ${ghanaLocationTotals().districts} districts, 40 circuits/district, clean names & unique codes.`);
 
