@@ -155,23 +155,9 @@ function LoginContent() {
               />
             </div>
             <div>
-              <div className="flex items-center justify-between gap-3">
-                <label className={labelClass} htmlFor="password">
-                  Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="mb-1.5 text-xs font-extrabold text-grape underline decoration-2 underline-offset-2 hover:text-grape/80"
-                >
-                  Forgot password?
-                </Link>
-                <Link
-                  href="/register/student"
-                  className="mb-1.5 ml-3 text-xs font-extrabold text-mint underline decoration-2 underline-offset-2 hover:text-mint/80"
-                >
-                  New student? Create account
-                </Link>
-              </div>
+              <label className={labelClass} htmlFor="password">
+                Password
+              </label>
               <input
                 id="password"
                 type="password"
@@ -210,6 +196,20 @@ function LoginContent() {
             <Button type="submit" tone="grape" className="w-full text-lg" disabled={busy}>
               {busy ? "Opening the door…" : "🚀 Sign in"}
             </Button>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-extrabold">
+              <Link
+                href="/forgot-password"
+                className="text-grape underline decoration-2 underline-offset-2 hover:text-grape/80"
+              >
+                Forgot password?
+              </Link>
+              <Link
+                href="/register/student"
+                className="text-mint underline decoration-2 underline-offset-2 hover:text-mint/80"
+              >
+                New student? Create account
+              </Link>
+            </div>
           </form>
 
           {SHOW_DEMO_ACCOUNTS && (

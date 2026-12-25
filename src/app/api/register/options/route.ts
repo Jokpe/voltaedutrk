@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ensureGhanaLocations } from "@/lib/ensure-ghana-locations";
+import { ensureGhanaLocations, ensureSchoolClasses } from "@/lib/ensure-ghana-locations";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -58,6 +58,7 @@ export async function GET(request: Request) {
       return NextResponse.json(rows, { headers: NO_STORE });
     }
 
+    await ensureSchoolClasses(parentId);
     const rows = await prisma.schoolClass.findMany({
       where: { schoolId: parentId },
       select: { id: true, name: true, level: true },

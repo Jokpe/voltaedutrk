@@ -39,8 +39,8 @@ import {
 } from "../src/lib/control";
 import { GHANA_REGIONS } from "../src/lib/ghana-locations";
 import {
-  CIRCUITS_PER_DISTRICT, circuitNames, ghanaLocationTotals, locationCode,
-  normalizeLocationName,
+  CIRCUITS_PER_DISTRICT, COMPLEX_CLASSES, SCHOOLS_PER_CIRCUIT, circuitNames,
+  ghanaLocationTotals, locationCode, normalizeLocationName, schoolNames,
 } from "../src/lib/ensure-ghana-locations";
 import { displayPhone, maskPhone, normalizeGhanaPhone } from "../src/lib/billing/phone";
 import { paymentExpiresAt, subscriptionEndsAt } from "../src/lib/billing/reference";
@@ -654,14 +654,26 @@ assert.equal(mapProviderStatus("FAILED"), "FAILED");
 assert.equal(mapProviderStatus("pending"), "PENDING");
 console.log("✅ Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
 
-// Ghana locations: display names only, 40 numbered circuits per district, collision-free codes.
+// Ghana locations: display names only, 5 numbered circuits/district,
+// 5 Jokpe School Complex schools/circuit, collision-free codes.
 assert.equal(GHANA_REGIONS.length, 16);
+assert.equal(CIRCUITS_PER_DISTRICT, 5);
+assert.equal(SCHOOLS_PER_CIRCUIT, 5);
 assert.equal(ghanaLocationTotals().regions, 16);
 assert.equal(ghanaLocationTotals().districts, 261);
-assert.equal(ghanaLocationTotals().circuits, 261 * CIRCUITS_PER_DISTRICT);
-assert.equal(circuitNames().length, 40);
-assert.equal(circuitNames()[0], "Circuit 1");
-assert.equal(circuitNames()[39], "Circuit 40");
+assert.equal(ghanaLocationTotals().circuits, 261 * 5);
+assert.equal(ghanaLocationTotals().schools, 261 * 5 * 5);
+assert.deepEqual(circuitNames(), ["Circuit 1", "Circuit 2", "Circuit 3", "Circuit 4", "Circuit 5"]);
+assert.deepEqual(schoolNames(), [
+  "Jokpe School Complex1",
+  "Jokpe School Complex2",
+  "Jokpe School Complex3",
+  "Jokpe School Complex4",
+  "Jokpe School Complex5",
+]);
+assert.equal(COMPLEX_CLASSES.length, 14);
+assert.equal(COMPLEX_CLASSES[0].name, "KG 1 A");
+assert.equal(COMPLEX_CLASSES[13].name, "SHS 3 A");
 assert.ok(!circuitNames().some((name) => /[A-Z]{2,4}-/.test(name)), "No GhanaPostGPS initials in circuit names");
 for (const region of GHANA_REGIONS) {
   assert.ok(region.districts.length > 0, `${region.name} must have districts`);
@@ -674,5 +686,9 @@ assert.equal(normalizeLocationName("VOL-Ho Municipal District"), normalizeLocati
 assert.equal(normalizeLocationName("Greater Accra Region"), "greater accra");
 assert.notEqual(locationCode("DST", ["Volta Region", "Ho"], 1), locationCode("DST", ["Volta Region", "Hohoe"], 1));
 assert.equal(locationCode("DST", ["Volta Region", "Ho"], 1), locationCode("DST", ["Volta Region", "Ho"], 1));
-console.log(`✅ Ghana locations: 16 regions, ${ghanaLocationTotals().districts} districts, 40 circuits/district, clean names & unique codes.`);
+assert.notEqual(
+  locationCode("SCH", ["dst-id", "circuit-1", "Jokpe School Complex1"], 1),
+  locationCode("SCH", ["dst-id", "circuit-2", "Jokpe School Complex1"], 1),
+);
+console.log(`✅ Ghana locations: 16 regions, ${ghanaLocationTotals().districts} districts, 5 circuits/district, 5 Jokpe School Complex schools/circuit, clean names & unique codes.`);
 

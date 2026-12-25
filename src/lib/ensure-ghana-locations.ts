@@ -1,10 +1,13 @@
 /**
  * Idempotent Ghana location bootstrap for student self-registration.
  *
- * The registration form needs real Region, District and Circuit rows so the
- * selected IDs can be saved on the Student user. If a deployment has regions
- * but no districts/circuits (because `npm run seed:ghana` was never run), this
- * module ensures the full GES location tree exists on demand.
+ * The registration form needs real Region, District, Circuit, School and Class
+ * rows so the selected IDs can be saved on the Student user. This module
+ * ensures the GES location tree exists on demand:
+ *   - 16 regions and 261 districts (clean display names, no GPS initials)
+ *   - `Circuit 1`–`Circuit 5` per district
+ *   - `Jokpe School Complex1`–`Jokpe School Complex5` per circuit
+ *   - the 14 standard class levels per school (created on demand)
  *
  * Safe to call from concurrent requests and CLI scripts: every generated row
  * has a deterministic unique `code`, and all inserts use `skipDuplicates`.
@@ -15,8 +18,10 @@ import { createHash } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { GHANA_REGIONS } from "@/lib/ghana-locations";
+import { CLASS_LEVELS } from "@/lib/school";
 
-export const CIRCUITS_PER_DISTRICT = 40;
+export const CIRCUITS_PER_DISTRICT = 5;
+export const SCHOOLS_PER_CIRCUIT = 5;
 
 /** Collision-resistant internal identifier (never shown to users). */
 export function locationCode(prefix: string, parts: readonly string[], n: number): string {
@@ -29,10 +34,18 @@ export function locationCode(prefix: string, parts: readonly string[], n: number
   return `${prefix}-${clean}-${fingerprint}-${n}`;
 }
 
-/** `Circuit 1`, `Circuit 2`, … `Circuit 40` — no initials. */
+/** `Circuit 1` … `Circuit 5` — no initials. */
 export function circuitNames(): string[] {
   return Array.from({ length: CIRCUITS_PER_DISTRICT }, (_, index) => `Circuit ${index + 1}`);
 }
+
+/** `Jokpe School Complex1` … `Jokpe School Complex5`. */
+export function schoolNames(): string[] {
+  return Array.from({ length: SCHOOLS_PER_CIRCUIT }, (_, index) => `Jokpe School Complex${index + 1}`);
+}
+
+/** The standard Ghana basic-to-SHS class ladder for every complex school. */
+export const COMPLEX_CLASSES = CLASS_LEVELS.map((level) => ({ name: `${level} A`, level }));
 
 /** Loose comparison so legacy names like "VOL-Ho Municipal" match "Ho". */
 export function normalizeLocationName(value: string): string {
@@ -47,15 +60,104 @@ export function normalizeLocationName(value: string): string {
 
 export function ghanaLocationTotals() {
   const districts = GHANA_REGIONS.reduce((total, region) => total + region.districts.length, 0);
+  const circuits = districts * CIRCUITS_PER_DISTRICT;
   return {
     regions: GHANA_REGIONS.length,
     districts,
-    circuits: districts * CIRCUITS_PER_DISTRICT,
+    circuits,
+    schools: circuits * SCHOOLS_PER_CIRCUIT,
   };
 }
 
 type RegionRow = { id: string; name: string; approved: boolean };
 type DistrictRow = { id: string; name: string; regionId: string };
+
+const CHUNK = 500;
+
+async function createInChunks<T>(
+  db: PrismaClient,
+  rows: T[],
+  insert: (chunk: T[]) => Promise<unknown>,
+): Promise<void> {
+  for (let offset = 0; offset < rows.length; offset += CHUNK) {
+    await insert(rows.slice(offset, offset + CHUNK));
+  }
+}
+
+/**
+ * Remove extra numbered circuits (Circuit 6+) left over from the previous
+ * 40-circuit layout, but only when they hold no people or school records.
+ * Legacy demo circuits with custom names and demo users are never touched.
+ */
+async function pruneExtraCircuits(db: PrismaClient): Promise<void> {
+  const candidates = await db.circuit.findMany({
+    where: { name: { startsWith: "Circuit " } },
+    select: {
+      id: true,
+      name: true,
+      siteContent: { select: { id: true } },
+      _count: { select: { users: true, announcements: true, invites: true } },
+      schools: {
+        select: {
+          siteContent: { select: { id: true } },
+          _count: {
+            select: {
+              users: true,
+              subjects: true,
+              assignments: true,
+              resources: true,
+              announcements: true,
+              invites: true,
+              timetable: true,
+            },
+          },
+          classes: {
+            select: {
+              _count: {
+                select: {
+                  students: true,
+                  teachers: true,
+                  scores: true,
+                  attendances: true,
+                  assignments: true,
+                  resources: true,
+                  enrollments: true,
+                  subjectLinks: true,
+                  timetable: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  const safeIds: string[] = [];
+  for (const circuit of candidates) {
+    const match = /^Circuit (\d+)$/.exec(circuit.name.trim());
+    const number = match ? Number(match[1]) : NaN;
+    if (!Number.isInteger(number) || number <= CIRCUITS_PER_DISTRICT) continue;
+    if (circuit.siteContent) continue;
+    if (circuit._count.users > 0 || circuit._count.announcements > 0 || circuit._count.invites > 0) continue;
+
+    const hasSchoolActivity = circuit.schools.some((school) => {
+      if (school.siteContent) return true;
+      const c = school._count;
+      if (c.users || c.subjects || c.assignments || c.resources || c.announcements || c.invites || c.timetable) {
+        return true;
+      }
+      return school.classes.some((klass) =>
+        Object.values(klass._count).some((count) => count > 0),
+      );
+    });
+    if (!hasSchoolActivity) safeIds.push(circuit.id);
+  }
+
+  await createInChunks(db, safeIds, (chunk) =>
+    db.circuit.deleteMany({ where: { id: { in: chunk } } }),
+  );
+}
 
 async function seedLocations(db: PrismaClient): Promise<void> {
   const [existingRegions, existingDistricts, existingCircuits] = await Promise.all([
@@ -120,8 +222,7 @@ async function seedLocations(db: PrismaClient): Promise<void> {
   }
 
   const newDistricts: { name: string; code: string; regionId: string }[] = [];
-  for (let r = 0; r < GHANA_REGIONS.length; r++) {
-    const region = GHANA_REGIONS[r];
+  for (const region of GHANA_REGIONS) {
     const regionId = regionIdsByName.get(region.name);
     if (!regionId) continue;
     let map = districtsByRegion.get(regionId);
@@ -142,10 +243,15 @@ async function seedLocations(db: PrismaClient): Promise<void> {
   }
 
   if (newDistricts.length > 0) {
-    await db.district.createMany({ data: newDistricts, skipDuplicates: true });
+    await createInChunks(db, newDistricts, (chunk) =>
+      db.district.createMany({ data: chunk, skipDuplicates: true }),
+    );
   }
 
-  // Reload districts once so every district (canonical or legacy) gets numbered circuits.
+  // Retire unused Circuit 6–40 rows from the old layout before ensuring the 5.
+  await pruneExtraCircuits(db);
+
+  // Reload districts once so every district (canonical or legacy) gets 5 circuits.
   const canonicalRegionIds = [...new Set(regionIdsByName.values())].filter(
     (id) => !id.startsWith("pending:"),
   );
@@ -174,18 +280,51 @@ async function seedLocations(db: PrismaClient): Promise<void> {
     }
   }
 
-  const CHUNK = 500;
-  for (let offset = 0; offset < newCircuits.length; offset += CHUNK) {
-    await db.circuit.createMany({
-      data: newCircuits.slice(offset, offset + CHUNK),
-      skipDuplicates: true,
-    });
+  await createInChunks(db, newCircuits, (chunk) =>
+    db.circuit.createMany({ data: chunk, skipDuplicates: true }),
+  );
+
+  // Ensure 5 Jokpe School Complex schools in each canonical numbered circuit.
+  const circuits = await db.circuit.findMany({
+    where: { name: { in: names }, districtId: { in: allDistricts.map((d) => d.id) } },
+    select: { id: true, name: true, districtId: true },
+  });
+  const existingSchools = await db.school.findMany({
+    where: { circuitId: { in: circuits.map((c) => c.id) } },
+    select: { id: true, name: true, circuitId: true },
+  });
+  const schoolKeys = new Set(
+    existingSchools.map((school) => `${school.circuitId}|${normalizeLocationName(school.name)}`),
+  );
+  const schoolTemplate = schoolNames();
+  const newSchools: {
+    name: string;
+    code: string;
+    circuitId: string;
+    districtId: string;
+  }[] = [];
+
+  for (const circuit of circuits) {
+    for (let index = 0; index < schoolTemplate.length; index++) {
+      const name = schoolTemplate[index];
+      if (schoolKeys.has(`${circuit.id}|${normalizeLocationName(name)}`)) continue;
+      newSchools.push({
+        name,
+        code: locationCode("SCH", [circuit.districtId, circuit.id, name], index + 1),
+        circuitId: circuit.id,
+        districtId: circuit.districtId,
+      });
+    }
   }
+
+  await createInChunks(db, newSchools, (chunk) =>
+    db.school.createMany({ data: chunk, skipDuplicates: true }),
+  );
 }
 
 let bootstrapPromise: Promise<void> | null = null;
 
-/** Ensures all Ghana regions, districts and numbered circuits exist. */
+/** Ensures all Ghana regions, districts, circuits and complex schools exist. */
 export function ensureGhanaLocations(db: PrismaClient = prisma): Promise<void> {
   if (!bootstrapPromise) {
     bootstrapPromise = seedLocations(db).catch((error) => {
@@ -199,4 +338,29 @@ export function ensureGhanaLocations(db: PrismaClient = prisma): Promise<void> {
 /** Test/CLI helper: reset the in-process bootstrap cache. */
 export function resetGhanaLocationBootstrap(): void {
   bootstrapPromise = null;
+}
+
+const classesEnsured = new Set<string>();
+
+/**
+ * Ensures one school has the 14 standard class levels, created on demand when
+ * the registration form asks for its classes (avoids 90k eager class rows).
+ */
+export async function ensureSchoolClasses(schoolId: string, db: PrismaClient = prisma): Promise<void> {
+  if (classesEnsured.has(schoolId)) return;
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { id: true } });
+  if (!school) return;
+  const existing = await db.schoolClass.findMany({
+    where: { schoolId },
+    select: { name: true },
+  });
+  const names = new Set(existing.map((row) => row.name));
+  const missing = COMPLEX_CLASSES.filter((row) => !names.has(row.name));
+  if (missing.length > 0) {
+    await db.schoolClass.createMany({
+      data: missing.map((row) => ({ ...row, schoolId })),
+      skipDuplicates: true,
+    });
+  }
+  classesEnsured.add(schoolId);
 }

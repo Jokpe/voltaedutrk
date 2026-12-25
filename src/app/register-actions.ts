@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { passwordSchema } from "@/lib/password";
 import { resolveGeoPlacement, trimGeoForRole, issueAdmissionNumber } from "@/lib/user-service";
+import { ensureSchoolClasses } from "@/lib/ensure-ghana-locations";
 import { clientIpFingerprint, consumeThrottle, hashThrottleKey, throttleAllows } from "@/lib/throttle";
 
 export type SelfRegisterResult = { ok: true } | { ok: false; error: string };
@@ -53,6 +54,7 @@ export async function selfRegisterStudent(formData: FormData): Promise<SelfRegis
     const placement = trimGeoForRole(Role.STUDENT, geo);
     if (!placement.schoolId) return { ok: false, error: "Choose your school." };
 
+    await ensureSchoolClasses(placement.schoolId!);
     const schoolClass = await prisma.schoolClass.findUnique({ where: { id: classId }, select: { id: true, schoolId: true, name: true } });
     if (!schoolClass || schoolClass.schoolId !== placement.schoolId) {
       return { ok: false, error: "The selected class does not belong to the selected school." };
