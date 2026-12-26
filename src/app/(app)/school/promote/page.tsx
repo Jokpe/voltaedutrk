@@ -4,7 +4,7 @@ import { AreaBadge } from "@/components/AreaBadge";
 import { Alert, Button, Card, EmptyState, Field, PageHeader, inputClass, tdClass, thClass } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
-import { isPromotion, nextLevel } from "@/lib/school";
+import { classLabel, isPromotion, nextLevel } from "@/lib/school";
 import { requireScope, schoolIdFor } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
@@ -52,7 +52,7 @@ export default async function PromotePage({
             <form method="get" className="grid gap-3 sm:max-w-md">
               <Field label="Starting class 🏫" htmlFor="promote-from">
                 <select id="promote-from" name="classId" defaultValue={from.id} className={inputClass}>
-                  {classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                  {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
               <Button type="submit" tone="grape">🔎 Show learners</Button>
@@ -75,7 +75,7 @@ export default async function PromotePage({
                 <Field label="Promote them to 🎒" htmlFor="promote-target">
                   <select id="promote-target" name="targetClassId" required className={inputClass}>
                     <option value="">Choose the next class…</option>
-                    {targets.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                    {targets.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                   </select>
                 </Field>
                 <div className="mt-5 overflow-x-auto rounded-3xl border-[3px] border-ink/10 bg-white">

@@ -45,7 +45,7 @@ export function schoolNames(): string[] {
 }
 
 /** The standard Ghana basic-to-SHS class ladder for every complex school. */
-export const COMPLEX_CLASSES = CLASS_LEVELS.map((level) => ({ name: `${level} A`, level }));
+export const COMPLEX_CLASSES = CLASS_LEVELS.map((level) => ({ name: level, level }));
 
 /** Loose comparison so legacy names like "VOL-Ho Municipal" match "Ho". */
 export function normalizeLocationName(value: string): string {
@@ -320,6 +320,30 @@ async function seedLocations(db: PrismaClient): Promise<void> {
   await createInChunks(db, newSchools, (chunk) =>
     db.school.createMany({ data: chunk, skipDuplicates: true }),
   );
+
+  await normalizeComplexClassNames(db);
+}
+
+/** Clean up previously created "<level> A" class names in Jokpe school complexes. */
+async function normalizeComplexClassNames(db: PrismaClient): Promise<void> {
+  const rows = await db.schoolClass.findMany({
+    where: { school: { name: { startsWith: "Jokpe School Complex" } } },
+    select: { id: true, name: true, level: true, schoolId: true },
+  });
+  const names = new Set(rows.map((row) => `${row.schoolId}|${row.name}`));
+  for (const row of rows) {
+    const level = row.level.trim();
+    if (!level || row.name !== `${level} A`) continue;
+    const targetKey = `${row.schoolId}|${level}`;
+    if (names.has(targetKey)) continue;
+    try {
+      await db.schoolClass.update({ where: { id: row.id }, data: { name: level } });
+      names.delete(`${row.schoolId}|${row.name}`);
+      names.add(targetKey);
+    } catch {
+      // Unique race with another writer; leave the existing name intact.
+    }
+  }
 }
 
 let bootstrapPromise: Promise<void> | null = null;
@@ -352,9 +376,17 @@ export async function ensureSchoolClasses(schoolId: string, db: PrismaClient = p
   if (!school) return;
   const existing = await db.schoolClass.findMany({
     where: { schoolId },
-    select: { name: true },
+    select: { id: true, name: true, level: true },
   });
   const names = new Set(existing.map((row) => row.name));
+  for (const row of existing) {
+    const level = row.level.trim();
+    if (level && row.name === `${level} A` && !names.has(level)) {
+      await db.schoolClass.update({ where: { id: row.id }, data: { name: level } });
+      names.delete(row.name);
+      names.add(level);
+    }
+  }
   const missing = COMPLEX_CLASSES.filter((row) => !names.has(row.name));
   if (missing.length > 0) {
     await db.schoolClass.createMany({

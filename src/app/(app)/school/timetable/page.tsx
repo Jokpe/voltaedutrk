@@ -4,7 +4,7 @@ import { AreaBadge } from "@/components/AreaBadge";
 import { Alert, Button, Card, EmptyState, Field, PageHeader, Table, inputClass, tdClass, thClass } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
-import { DAYS, PERIOD_COLORS, PERIODS } from "@/lib/school";
+import { DAYS, PERIOD_COLORS, PERIODS, classLabel } from "@/lib/school";
 import { requireScope, schoolIdFor } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
@@ -59,7 +59,7 @@ export default async function SchoolTimetablePage({
             <form method="get" className="grid gap-3 sm:max-w-md">
               <Field label="Choose a class 🏫" htmlFor="tt-class">
                 <select id="tt-class" name="classId" defaultValue={selected.id} className={inputClass}>
-                  {classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                  {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
               <Button type="submit" tone="grape">🔎 Show timetable</Button>

@@ -2,7 +2,7 @@ import { Role } from "@prisma/client";
 import { AreaBadge } from "@/components/AreaBadge";
 import { Button, Card, EmptyState, Field, PageHeader, Table, inputClass, tdClass, thClass } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
-import { DAYS, PERIOD_COLORS, PERIODS } from "@/lib/school";
+import { DAYS, PERIOD_COLORS, PERIODS, classLabel } from "@/lib/school";
 import { classWhere, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
@@ -68,7 +68,7 @@ export default async function TimetablePage({
 
   return (
     <>
-      <PageHeader emoji="🗓️" title="My timetable" subtitle={`${selected.name} · ${selected.level}`} action={<AreaBadge compact />} />
+      <PageHeader emoji="🗓️" title="My timetable" subtitle={classLabel(selected.name, selected.level)} action={<AreaBadge compact />} />
 
       <div className="space-y-6">
         {classes.length > 1 && (
@@ -76,7 +76,7 @@ export default async function TimetablePage({
             <form method="get" className="grid gap-3 sm:max-w-md">
               <Field label="Class 🏫" htmlFor="tt-view-class">
                 <select id="tt-view-class" name="classId" defaultValue={selected.id} className={inputClass}>
-                  {classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                  {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
               <Button type="submit" tone="grape">🔎 Show timetable</Button>

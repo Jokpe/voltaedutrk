@@ -5,6 +5,7 @@ import { Alert, Button, Card, EmptyState, Field, PageHeader, Table, inputClass, 
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { requireScope, schoolIdFor } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
@@ -62,7 +63,7 @@ export default async function AssignSubjectsPage({
             <form method="get" className="grid gap-3 sm:max-w-md">
               <Field label="Choose a class 🏫" htmlFor="subject-class">
                 <select id="subject-class" name="classId" defaultValue={selected.id} className={inputClass}>
-                  {classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                  {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
               <Button type="submit" tone="grape">🔎 Show subjects</Button>

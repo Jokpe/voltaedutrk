@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { Role, SiteLevel, TransferStatus } from "@prisma/client";
 import { evaluateAccess, type AccessInput } from "../src/lib/access";
 import { NEXT_INVITE_ROLE, ROLE_FROM_SLUG, effectiveStatus, invitePath } from "../src/lib/invite";
-import { CLASS_LEVELS, gradeComment, isPromotion, nextLevel, weightedTotal } from "../src/lib/school";
+import { CLASS_LEVELS, classLabel, gradeComment, isPromotion, nextLevel, weightedTotal } from "../src/lib/school";
 import {
   RESOURCE_KINDS, RESOURCE_KIND_META, bandFromClassLevel, formatBytes, isClassBand,
   isResourceKind,
@@ -672,8 +672,14 @@ assert.deepEqual(schoolNames(), [
   "Jokpe School Complex5",
 ]);
 assert.equal(COMPLEX_CLASSES.length, 14);
-assert.equal(COMPLEX_CLASSES[0].name, "KG 1 A");
-assert.equal(COMPLEX_CLASSES[13].name, "SHS 3 A");
+assert.equal(COMPLEX_CLASSES[0].name, "KG 1");
+assert.equal(COMPLEX_CLASSES[13].name, "SHS 3");
+assert.ok(COMPLEX_CLASSES.every((c) => c.name === c.level), "Class name and level should match (no 'A' suffix)");
+assert.equal(classLabel("KG 1", "KG 1"), "KG 1");
+assert.equal(classLabel("KG 1 A", "KG 1"), "KG 1");
+assert.equal(classLabel("Basic 1", "Basic 1"), "Basic 1");
+assert.equal(classLabel("Basic 1 B", "Basic 1"), "Basic 1 B");
+assert.equal(classLabel("SHS 3", "SHS 3"), "SHS 3");
 assert.ok(!circuitNames().some((name) => /[A-Z]{2,4}-/.test(name)), "No GhanaPostGPS initials in circuit names");
 for (const region of GHANA_REGIONS) {
   assert.ok(region.districts.length > 0, `${region.name} must have districts`);

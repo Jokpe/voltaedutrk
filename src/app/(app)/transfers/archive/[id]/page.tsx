@@ -8,6 +8,7 @@ import { verifySnapshot } from "@/lib/archive";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { requireScope } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 import { canViewTransfer } from "@/lib/transfers";
 
 export const dynamic = "force-dynamic";
@@ -162,7 +163,7 @@ export default async function TransferArchivePage({
               {snapshot.enrollments.map((enrollment, index) => (
                 <tr key={`${enrollment.year}-${enrollment.class.name}-${index}`}>
                   <td className={tdClass}>{enrollment.year}</td>
-                  <td className={tdClass}>{enrollment.class.name} ({enrollment.class.level})</td>
+                  <td className={tdClass}>{classLabel(enrollment.class.name, enrollment.class.level)}</td>
                   <td className={tdClass}>{enrollment.class.school.name}</td>
                   <td className={tdClass}>{enrollment.active ? "Yes" : "Closed"}</td>
                 </tr>

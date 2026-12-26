@@ -6,6 +6,7 @@ import { requireAtMost } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { ROLE_LEVEL } from "@/lib/roles";
 import { classWhere, requireScope } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 const YEAR = new Date().getUTCFullYear();
@@ -102,7 +103,7 @@ export default async function ScoresPage({
           <form method="get" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
             <Field label="Choose a class 🏫" htmlFor="score-class">
               <select id="score-class" name="classId" defaultValue={classId} className={inputClass}>
-                {classes.map((item) => <option key={item.id} value={item.id}>{item.name}{item.level ? ` · ${item.level}` : ""}</option>)}
+                {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
               </select>
             </Field>
             <Field label="Term" htmlFor="score-term">

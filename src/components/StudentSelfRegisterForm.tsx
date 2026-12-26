@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { selfRegisterStudent } from "@/app/register-actions";
 import { Alert, Button, Field, inputClass } from "@/components/ui";
+import { classLabel } from "@/lib/school";
 
 type Opt = { id: string; name: string };
 type ClassOpt = Opt & { level: string };
@@ -254,7 +255,7 @@ export function StudentSelfRegisterForm(props: { regions: Opt[] }) {
                     ? "No classes registered in this school"
                     : `Choose your class (${classes.length})`}
           </option>
-          {classes.map((c) => <option key={c.id} value={c.id}>{c.name} — {c.level}</option>)}
+          {classes.map((c) => <option key={c.id} value={c.id}>{classLabel(c.name, c.level)}</option>)}
         </select>
       </Field>
 

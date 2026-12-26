@@ -4,7 +4,7 @@ import { AreaBadge } from "@/components/AreaBadge";
 import { Alert, Button, Card, EmptyState, Field, PageHeader, Table, inputClass, tdClass, thClass } from "@/components/ui";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
-import { CLASS_LEVELS } from "@/lib/school";
+import { CLASS_LEVELS, classLabel } from "@/lib/school";
 import { classWhere, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
@@ -67,8 +67,7 @@ export default async function ClassesPage() {
               {classes.map((item) => (
                 <tr key={item.id}>
                   <td className={tdClass}>
-                    <span className="font-black">🎒 {item.name}</span>
-                    <span className="ml-2 text-xs font-bold text-ink/50">{item.level}</span>
+                    <span className="font-black">🎒 {classLabel(item.name, item.level)}</span>
                   </td>
                   <td className={tdClass}>{item.school.name}</td>
                   <td className={tdClass}>{item._count.students}</td>

@@ -7,6 +7,7 @@ import {
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { requireScope, schoolIdFor } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 import { applyDueTransfers } from "@/lib/transfer-runner";
 import {
   boundaryValue, buildApprovalPlan, describeMove, formatBoundary, upcomingBoundaries,
@@ -240,7 +241,7 @@ export default async function NewTransferPage({
                     <select id="transfer-class" name="toClassId" required className={inputClass}>
                       <option value="">Choose a class…</option>
                       {destinationClasses.map((item) => (
-                        <option key={item.id} value={item.id}>{item.name} · {item.level}</option>
+                        <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>
                       ))}
                     </select>
                   </Field>

@@ -9,6 +9,7 @@ import { getAreaLabel } from "@/lib/area";
 import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { requireScope, schoolIdFor } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
@@ -107,7 +108,7 @@ export default async function SchoolPage() {
             <Field label="Class 🎒" htmlFor="student-class">
               <select id="student-class" name="classId" required className={inputClass}>
                 <option value="">Choose a class…</option>
-                {classes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+                {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
               </select>
             </Field>
             <div className="sm:col-span-2">

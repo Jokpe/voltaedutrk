@@ -22,6 +22,26 @@ export const CLASS_LEVELS = [
 
 export type ClassLevel = (typeof CLASS_LEVELS)[number];
 
+/**
+ * Single, non-duplicated display label for a class.
+ * "KG 1" + "KG 1" -> "KG 1", "KG 1 A" + "KG 1" -> "KG 1",
+ * while distinct streams like "Basic 1 B" stay clear as "Basic 1 B".
+ */
+export function classLabel(name: string, level?: string | null): string {
+  const cleanName = name.trim();
+  const canonical = CLASS_LEVELS.find(
+    (item) => item.toLowerCase() === (level ?? "").trim().toLowerCase(),
+  );
+  const cleanLevel = canonical ?? level?.trim() ?? "";
+  if (!cleanLevel) return cleanName;
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const a = normalize(cleanName);
+  const b = normalize(cleanLevel);
+  if (a === b) return cleanLevel;
+  if (a.endsWith("a") && a.slice(0, -1) === b) return cleanLevel;
+  return cleanName;
+}
+
 /** KG1 → KG2 → Basic 1…6 → JHS1…3 → SHS1…3 → graduation. */
 export function nextLevel(level: string): ClassLevel | null {
   const index = CLASS_LEVELS.indexOf(level.trim() as ClassLevel);

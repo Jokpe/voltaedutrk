@@ -5,6 +5,7 @@ import { requireRoles } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { ADMIN_ROLES } from "@/lib/roles";
 import { requireScope, userWhere } from "@/lib/scope";
+import { classLabel } from "@/lib/school";
 import { approveSelfRegistration, rejectSelfRegistration } from "@/app/approval-actions";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +74,7 @@ export default async function ApprovalsPage() {
                   </td>
                   <td className={tdClass}>
                     <p className="font-bold">{user.school?.name ?? "?"}</p>
-                    <p className="text-xs font-bold text-ink/50">{user.class ? `${user.class.name} · ${user.class.level}` : "No class"}</p>
+                    <p className="text-xs font-bold text-ink/50">{user.class ? classLabel(user.class.name, user.class.level) : "No class"}</p>
                   </td>
                   <td className={tdClass}>
                     <span className="text-xs font-bold text-ink/60">

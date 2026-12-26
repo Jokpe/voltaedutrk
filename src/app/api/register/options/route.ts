@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { ensureGhanaLocations, ensureSchoolClasses } from "@/lib/ensure-ghana-locations";
 import { prisma } from "@/lib/prisma";
+import { CLASS_LEVELS } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +66,11 @@ export async function GET(request: Request) {
       orderBy: [{ level: "asc" }, { name: "asc" }],
       take: 500,
     });
+    const rank = (level: string) => {
+      const index = CLASS_LEVELS.indexOf(level.trim() as (typeof CLASS_LEVELS)[number]);
+      return index < 0 ? CLASS_LEVELS.length : index;
+    };
+    rows.sort((a, b) => rank(a.level) - rank(b.level) || a.name.localeCompare(b.name));
     return NextResponse.json(rows, { headers: NO_STORE });
   } catch (error) {
     console.error(`[register/options] failed to load ${type}:`, error);
