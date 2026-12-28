@@ -42,6 +42,11 @@ import {
   CIRCUITS_PER_DISTRICT, COMPLEX_CLASSES, SCHOOLS_PER_CIRCUIT, circuitNames,
   ghanaLocationTotals, locationCode, normalizeLocationName, schoolNames,
 } from "../src/lib/ensure-ghana-locations";
+import {
+  canPurchasePass,
+  globalSubscriptionMode,
+  resolveSubscriptionAccess,
+} from "../src/lib/billing/control";
 import { displayPhone, maskPhone, normalizeGhanaPhone } from "../src/lib/billing/phone";
 import { paymentExpiresAt, subscriptionEndsAt } from "../src/lib/billing/reference";
 import { mapProviderStatus } from "../src/lib/billing/generic";
@@ -653,6 +658,33 @@ assert.equal(mapProviderStatus("completed"), "SUCCESSFUL");
 assert.equal(mapProviderStatus("FAILED"), "FAILED");
 assert.equal(mapProviderStatus("pending"), "PENDING");
 console.log("✅ Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
+
+// Developer subscription switches: global ON/OFF + per-student override precedence.
+assert.equal(globalSubscriptionMode(null), "NORMAL");
+assert.equal(globalSubscriptionMode(true), "ALL_ON");
+assert.equal(globalSubscriptionMode(false), "ALL_OFF");
+assert.deepEqual(resolveSubscriptionAccess({ globalMode: "NORMAL", paidActive: false }), { active: false, source: "NONE" });
+assert.deepEqual(resolveSubscriptionAccess({ globalMode: "NORMAL", paidActive: true }), { active: true, source: "PAID" });
+assert.deepEqual(resolveSubscriptionAccess({ globalMode: "ALL_ON", paidActive: false }), { active: true, source: "GLOBAL_ON" });
+assert.deepEqual(resolveSubscriptionAccess({ globalMode: "ALL_OFF", paidActive: true }), { active: false, source: "GLOBAL_OFF" });
+assert.deepEqual(
+  resolveSubscriptionAccess({ globalMode: "ALL_OFF", override: "FORCE_ON", paidActive: false }),
+  { active: true, source: "STUDENT_ON" }
+);
+assert.deepEqual(
+  resolveSubscriptionAccess({ globalMode: "ALL_ON", override: "FORCE_OFF", paidActive: false }),
+  { active: false, source: "STUDENT_OFF" }
+);
+assert.deepEqual(
+  resolveSubscriptionAccess({ globalMode: "NORMAL", override: "FORCE_ON", paidActive: true, suspended: true }),
+  { active: false, source: "SUSPENDED" }
+);
+assert.equal(canPurchasePass({ globalMode: "NORMAL" }).allowed, true);
+assert.equal(canPurchasePass({ globalMode: "ALL_OFF" }).allowed, false);
+assert.equal(canPurchasePass({ globalMode: "ALL_ON" }).allowed, false);
+assert.equal(canPurchasePass({ globalMode: "ALL_ON", override: "FORCE_OFF" }).allowed, false);
+assert.equal(canPurchasePass({ globalMode: "ALL_OFF", override: "FORCE_ON" }).allowed, false);
+console.log("✅ Subscription switches: 15/15 checks passed (global ON/OFF, per-student precedence, suspension, payment guard).");
 
 // Ghana locations: display names only, 5 numbered circuits/district,
 // 5 Jokpe School Complex schools/circuit, collision-free codes.

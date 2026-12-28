@@ -4,6 +4,7 @@ import { Prisma, Role } from "@prisma/client";
 import { authOptions } from "@/lib/auth";
 import { getAreaSuspension } from "@/lib/suspension";
 import { getSessionState, sessionIsCurrent } from "@/lib/session-state";
+import type { SubscriptionSource } from "@/lib/billing/control";
 
 export type Scope = {
   id: string;
@@ -21,6 +22,7 @@ export type Scope = {
   sessionVersion: number;
   subscriptionActive: boolean;
   subscriptionEndsAt: string | null;
+  subscriptionSource: SubscriptionSource;
 };
 
 export type GeoTarget = {
@@ -50,11 +52,16 @@ function liveScope(id: string, state: NonNullable<Awaited<ReturnType<typeof getS
     sessionVersion: state.sessionVersion,
     subscriptionActive: state.subscriptionActive,
     subscriptionEndsAt: state.subscriptionEndsAt,
+    subscriptionSource: state.subscriptionSource,
   };
 }
 
-/** Server-only. Redirects to login when there is no session. */
-export async function requireScope(): Promise<Scope> {
+/**
+ * Server-only. Redirects to login when there is no session.
+ * `allowUnsubscribed` is used by /subscribe itself so the optional platform-wide
+ * paywall never creates a redirect loop on the page students use to subscribe.
+ */
+export async function requireScope(options?: { allowUnsubscribed?: boolean }): Promise<Scope> {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) redirect("/login");
   const user = session.user;
@@ -78,6 +85,7 @@ export async function requireScope(): Promise<Scope> {
   // Optional platform-wide paywall. Off by default so core learning, results
   // and attendance stay free; turn on only with institutional authorisation.
   if (
+    !options?.allowUnsubscribed &&
     scope.role === Role.STUDENT &&
     process.env.SUBSCRIPTION_GATE_ALL_STUDENTS === "true" &&
     !state.subscriptionActive

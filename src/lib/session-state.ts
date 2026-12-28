@@ -2,6 +2,7 @@ import { cache } from "react";
 import { ApprovalStatus, RegistrationSource, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { subscriptionStateFor } from "@/lib/billing/service";
+import type { SubscriptionSource } from "@/lib/billing/control";
 
 /**
  * Live account state for a signed-in user. Reading it on every server render
@@ -26,6 +27,7 @@ export type SessionState = {
   approvalStatus: ApprovalStatus;
   subscriptionActive: boolean;
   subscriptionEndsAt: string | null;
+  subscriptionSource: SubscriptionSource;
 };
 
 export const getSessionState = cache(async (userId: string): Promise<SessionState | null> => {
@@ -69,6 +71,7 @@ export const getSessionState = cache(async (userId: string): Promise<SessionStat
     approvalStatus: user.approvalStatus,
     subscriptionActive: subscription.active,
     subscriptionEndsAt: subscription.endsAt,
+    subscriptionSource: subscription.source,
   };
 });
 

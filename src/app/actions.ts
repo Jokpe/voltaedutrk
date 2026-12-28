@@ -7,7 +7,7 @@ import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomInt, randomUUID } from "node:crypto";
 import {
-  AttendanceStatus, ClassBand, GameType, InviteStatus, ResourceKind, Role, SiteLevel, Term,
+  AttendanceStatus, ClassBand, GameType, InviteStatus, ResourceKind, Role, SiteLevel, SubscriptionOverride, Term,
 } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -33,6 +33,7 @@ import {
   levelFor, nextStreak, type GameReward, type GameStats,
 } from "@/lib/games";
 import { GAME_SUBJECTS, type GameSubject } from "@/lib/curriculum-games";
+import { GLOBAL_MODE_LABEL } from "@/lib/billing/control";
 import { passwordSchema } from "@/lib/password";
 import { assertManagedSchool, createUserAccount } from "@/lib/user-service";
 import {
@@ -315,6 +316,7 @@ function refresh() {
     "/c",
     "/s",
     "/announcements",
+    "/subscribe",
     "/profile",
     "/audit",
     "/transfers",
@@ -400,6 +402,68 @@ export async function approveRegion(formData: FormData) {
     data: { approved: true },
   });
   await audit(scope, "APPROVE_REGION", `Approved region ${region.name}`);
+  refresh();
+}
+
+/**
+ * Control Room master switch. `ALL_ON` turns the subscription on for every
+ * student, `ALL_OFF` turns it off for every student, and `NORMAL` restores
+ * paid 30-day passes. A per-student override always wins over this switch.
+ */
+export async function setGlobalSubscription(formData: FormData) {
+  const scope = await begin();
+  assertRoles(scope, [Role.SUPER_ADMIN]);
+  const mode = z.enum(["NORMAL", "ALL_ON", "ALL_OFF"]).parse(text(formData, "mode"));
+  const reason = bounded(text(formData, "reason"), 240);
+  const forceEnabled = mode === "ALL_ON" ? true : mode === "ALL_OFF" ? false : null;
+  await prisma.subscriptionControl.upsert({
+    where: { key: "GLOBAL" },
+    create: { key: "GLOBAL", forceEnabled, reason },
+    update: { forceEnabled, reason },
+  });
+  await audit(
+    scope,
+    "SET_GLOBAL_SUBSCRIPTION",
+    `Subscriptions ${GLOBAL_MODE_LABEL[mode].toLowerCase()}${reason ? `: ${reason}` : ""}`
+  );
+  refresh();
+}
+
+/** Control Room switch for one student, overriding both global state and payment. */
+export async function setStudentSubscription(formData: FormData) {
+  const scope = await begin();
+  assertRoles(scope, [Role.SUPER_ADMIN]);
+  const userId = z.string().min(1).parse(text(formData, "userId"));
+  const override = z
+    .enum(["NONE", "FORCE_ON", "FORCE_OFF"])
+    .parse(text(formData, "override")) as SubscriptionOverride;
+  const reason = bounded(text(formData, "reason"), 240);
+  const student = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { name: true, email: true, role: true },
+  });
+  if (!student || student.role !== Role.STUDENT) throw new Error("Student not found.");
+
+  if (override === SubscriptionOverride.NONE) {
+    await prisma.studentSubscriptionOverride.deleteMany({ where: { userId } });
+  } else {
+    await prisma.studentSubscriptionOverride.upsert({
+      where: { userId },
+      create: { userId, override, reason },
+      update: { override, reason },
+    });
+  }
+  const verb =
+    override === SubscriptionOverride.FORCE_ON
+      ? "Turned ON"
+      : override === SubscriptionOverride.FORCE_OFF
+        ? "Turned OFF"
+        : "Reset";
+  await audit(
+    scope,
+    "SET_STUDENT_SUBSCRIPTION",
+    `${verb} subscription for ${student.name} (${student.email})${reason ? `: ${reason}` : ""}`
+  );
   refresh();
 }
 

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { MoMoPaymentStatus, Role, SubscriptionStatus } from "@prisma/client";
+import { MoMoPaymentStatus, Role } from "@prisma/client";
 import { Alert, Card, EmptyState, PageHeader } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 import { requireScope } from "@/lib/scope";
 import { getSessionState } from "@/lib/session-state";
+import { SUBSCRIPTION_SOURCE_LABEL } from "@/lib/billing/control";
 import { MOMO_NETWORKS, networkLabel, pesewasToGhs, subscriptionPricePesewas } from "@/lib/billing/config";
 import { configuredNetworks } from "@/lib/billing/provider";
 import { maskedPhone } from "@/lib/billing/service";
@@ -26,7 +27,9 @@ export default async function SubscribePage({
 }: {
   searchParams: Promise<{ reason?: string }>;
 }) {
-  const scope = await requireScope();
+  // allowUnsubscribed prevents a redirect loop when the optional env paywall is
+  // enabled and the developer has switched subscriptions OFF.
+  const scope = await requireScope({ allowUnsubscribed: true });
   if (scope.role !== Role.STUDENT) redirect("/dashboard");
   const { reason } = await searchParams;
 
@@ -51,10 +54,10 @@ export default async function SubscribePage({
     where: { userId: scope.id },
     select: { status: true, endsAt: true, startsAt: true },
   });
-  const active =
-    subscription?.status === SubscriptionStatus.ACTIVE &&
-    Boolean(state?.subscriptionActive) &&
-    subscription.endsAt.getTime() > Date.now();
+  const active = Boolean(state?.subscriptionActive);
+  const source = state?.subscriptionSource ?? "NONE";
+  const developerControlled =
+    source === "GLOBAL_ON" || source === "GLOBAL_OFF" || source === "STUDENT_ON" || source === "STUDENT_OFF";
 
   return (
     <>
@@ -69,17 +72,28 @@ export default async function SubscribePage({
         }
       />
 
-      {reason === "feature" && !active && (
+      {reason === "feature" && !active && !developerControlled && (
         <Alert kind="info">
           The Arcade is a paid extra. Core classes, results and attendance stay free — subscribe only if you want the games.
         </Alert>
       )}
-      {active && (
+      {developerControlled && active && (
         <Alert kind="success">
-          Your pass is active until {subscription!.endsAt.toISOString().slice(0, 10)}. Enjoy the Arcade!
+          {SUBSCRIPTION_SOURCE_LABEL[source]} — your Student Pass is switched ON. Enjoy the Arcade; no payment is needed.
         </Alert>
       )}
-      {price === null && (
+      {developerControlled && !active && (
+        <Alert kind="info">
+          {SUBSCRIPTION_SOURCE_LABEL[source]} — the developer has turned subscriptions off. Core classes, results
+          and attendance remain free.
+        </Alert>
+      )}
+      {active && !developerControlled && subscription && (
+        <Alert kind="success">
+          Your pass is active until {subscription.endsAt.toISOString().slice(0, 10)}. Enjoy the Arcade!
+        </Alert>
+      )}
+      {price === null && !developerControlled && (
         <Alert kind="error">The subscription price has not been configured by the administrator yet.</Alert>
       )}
 
@@ -89,7 +103,26 @@ export default async function SubscribePage({
           <p className="mt-1 text-sm font-semibold text-ink/60">
             GHS {price === null ? "—" : pesewasToGhs(price)} for 30 days from the moment your payment is confirmed.
           </p>
-          {options.length === 0 ? (
+          {developerControlled ? (
+            <div className="mt-5">
+              <EmptyState
+                emoji="🔧"
+                message={
+                  active
+                    ? "Your Student Pass is managed by the developer. No payment is needed."
+                    : "Subscriptions are currently managed by the developer."
+                }
+              />
+              <div className="mt-4 text-center">
+                <Link
+                  href={active ? "/learning/games" : "/dashboard"}
+                  className="inline-block rounded-full bg-white px-4 py-2 text-sm font-black text-ink shadow-pop"
+                >
+                  {active ? "🎮 Enter the Arcade →" : "← Back to dashboard"}
+                </Link>
+              </div>
+            </div>
+          ) : options.length === 0 ? (
             <div className="mt-5">
               <EmptyState emoji="📲" message="No mobile-money network is configured yet. Ask the administrator to add wallet credentials." />
             </div>

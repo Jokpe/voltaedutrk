@@ -1,6 +1,12 @@
 import { Role } from "@prisma/client";
 import Link from "next/link";
-import { approveRegion, broadcastAnnouncement, setAreaSuspension } from "@/app/actions";
+import {
+  approveRegion,
+  broadcastAnnouncement,
+  setAreaSuspension,
+  setGlobalSubscription,
+  setStudentSubscription,
+} from "@/app/actions";
 import { AreaBadge } from "@/components/AreaBadge";
 import { BrandLogo } from "@/components/BrandLogo";
 import { AutoRefresh } from "@/components/control/AutoRefresh";
@@ -36,6 +42,7 @@ import {
   invitePath,
   type InviteRole,
 } from "@/lib/invite";
+import { GLOBAL_MODE_LABEL, SUBSCRIPTION_SOURCE_LABEL } from "@/lib/billing/control";
 import { ROLE_LABEL } from "@/lib/roles";
 import { requireScope } from "@/lib/scope";
 
@@ -183,10 +190,17 @@ function MiniStat({
   );
 }
 
-export default async function ControlRoomPage() {
+export default async function ControlRoomPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ studentQuery?: string; overriddenOnly?: string }>;
+}) {
   const scope = await requireScope();
   requireRoles(scope, [Role.SUPER_ADMIN]);
-  const data = await getControlRoomData();
+  const params = await searchParams;
+  const studentQuery = params.studentQuery?.trim().slice(0, 80) ?? "";
+  const overriddenOnly = params.overriddenOnly === "1";
+  const data = await getControlRoomData({ studentQuery, overriddenOnly });
 
   const activityRows: ChartRow[] = data.topRegions
     .filter((row) => row.activity > 0)
@@ -438,6 +452,177 @@ export default async function ControlRoomPage() {
           </div>
         </Card>
       </div>
+
+      <section id="subscriptions" className="mt-8 scroll-mt-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-black text-ink">📱 Subscription switches</h2>
+            <p className="mt-1 text-sm font-semibold text-ink/60">
+              Turn the Student Pass ON or OFF for every student, or for one learner. Changes take effect
+              on the next page load — no re-login needed.
+            </p>
+          </div>
+          <span className="rounded-full bg-grape px-4 py-1.5 text-xs font-black text-white">
+            🌐 {GLOBAL_MODE_LABEL[data.subscriptionControl.mode]}
+          </span>
+        </div>
+
+        <Card tint="grape" className="mt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-lg font-black text-ink">All students</h3>
+            <span className="rounded-full bg-white px-3 py-1 text-xs font-black text-grape">
+              {GLOBAL_MODE_LABEL[data.subscriptionControl.mode]}
+            </span>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-ink/60">
+            ON grants every student access without payment. OFF blocks access even for paid passes.
+            Normal restores paid 30-day passes. Individual overrides below always win.
+          </p>
+          {data.subscriptionControl.reason && (
+            <p className="mt-2 text-xs font-semibold text-ink/70">
+              Latest reason: “{data.subscriptionControl.reason}”
+            </p>
+          )}
+          <form action={setGlobalSubscription} className="mt-4 flex flex-wrap items-center gap-2">
+            <input
+              name="reason"
+              maxLength={240}
+              placeholder="Reason (optional)"
+              aria-label="Global subscription reason"
+              className="min-h-10 w-full rounded-xl border-2 border-ink/15 bg-white px-3 py-1.5 text-xs font-semibold text-ink outline-none focus:border-grape sm:w-56"
+            />
+            {data.subscriptionControl.mode !== "ALL_ON" && (
+              <Button type="submit" name="mode" value="ALL_ON" tone="mint" className="min-h-9 px-3 py-1 text-xs">
+                ✅ Turn ON for all
+              </Button>
+            )}
+            {data.subscriptionControl.mode !== "ALL_OFF" && (
+              <Button type="submit" name="mode" value="ALL_OFF" tone="bubblegum" className="min-h-9 px-3 py-1 text-xs">
+                ⛔ Turn OFF for all
+              </Button>
+            )}
+            {data.subscriptionControl.mode !== "NORMAL" && (
+              <Button type="submit" name="mode" value="NORMAL" tone="sky" className="min-h-9 px-3 py-1 text-xs">
+                ↩ Back to paid passes
+              </Button>
+            )}
+          </form>
+        </Card>
+
+        <Card tint="white" className="mt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-black text-ink">🧒 Individual students</h3>
+              <p className="mt-1 text-xs font-semibold text-ink/60">
+                {data.subscriptionControl.overriddenCount} student override(s) · Core classes, results and
+                attendance stay free for everyone.
+              </p>
+            </div>
+            <form method="get" className="flex flex-wrap items-center gap-2">
+              <input
+                name="studentQuery"
+                defaultValue={studentQuery}
+                maxLength={80}
+                placeholder="Search name or email"
+                aria-label="Search students"
+                className="min-h-9 w-48 rounded-xl border-2 border-ink/15 bg-white px-3 py-1 text-xs font-semibold text-ink outline-none focus:border-grape"
+              />
+              <label className="flex items-center gap-1.5 text-xs font-bold text-ink/70">
+                <input
+                  type="checkbox"
+                  name="overriddenOnly"
+                  value="1"
+                  defaultChecked={overriddenOnly}
+                />
+                Overrides only
+              </label>
+              <Button type="submit" tone="sky" className="min-h-9 px-3 py-1 text-xs">
+                Search
+              </Button>
+            </form>
+          </div>
+          <p className="mt-2 text-xs font-bold text-ink/45">
+            Precedence: student override → all-students switch → paid 30-day pass.
+          </p>
+
+          {data.subscriptionStudents.length === 0 ? (
+            <p className="mt-4 text-sm font-semibold text-ink/55">No students match this search.</p>
+          ) : (
+            <div className="mt-4">
+              <Table>
+                <thead>
+                  <tr>
+                    <th className={thClass}>Student</th>
+                    <th className={thClass}>Access</th>
+                    <th className={thClass}>Paid pass</th>
+                    <th className={thClass}><span className="sr-only">Control</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.subscriptionStudents.map((student) => (
+                    <tr key={student.id}>
+                      <td className={tdClass}>
+                        <span className="font-black">{student.name}</span>
+                        <span className="block text-xs font-semibold text-ink/50">{student.email}</span>
+                        <span className="block text-xs font-semibold text-ink/40">{student.schoolName}</span>
+                      </td>
+                      <td className={tdClass}>
+                        <span
+                          className={`inline-flex rounded-full px-3 py-1 text-xs font-black ${
+                            student.active ? "bg-mint text-white" : "bg-bubblegum text-white"
+                          }`}
+                        >
+                          {student.active ? "● ON" : "⛔ OFF"}
+                        </span>
+                        <span className="mt-1 block text-xs font-semibold text-ink/50">
+                          {SUBSCRIPTION_SOURCE_LABEL[student.source]}
+                        </span>
+                        {student.overrideReason && (
+                          <span className="mt-0.5 block text-xs font-semibold text-bubblegum">
+                            “{student.overrideReason}”
+                          </span>
+                        )}
+                      </td>
+                      <td className={tdClass}>
+                        {student.paidActive && student.paidEndsAt ? (
+                          <span className="text-xs font-bold text-ink/70">
+                            Until {student.paidEndsAt.slice(0, 10)}
+                          </span>
+                        ) : (
+                          <span className="text-xs font-bold text-ink/40">—</span>
+                        )}
+                      </td>
+                      <td className={tdClass}>
+                        <form action={setStudentSubscription} className="flex flex-wrap items-center justify-end gap-2">
+                          <input type="hidden" name="userId" value={student.id} />
+                          <input
+                            name="reason"
+                            maxLength={240}
+                            placeholder="Reason (optional)"
+                            aria-label={`Reason for ${student.name}`}
+                            className="min-h-9 w-36 rounded-xl border-2 border-ink/15 bg-white px-3 py-1 text-xs font-semibold text-ink outline-none focus:border-grape"
+                          />
+                          <Button type="submit" name="override" value="FORCE_ON" tone="mint" className="min-h-9 px-3 py-1 text-xs">
+                            ✅ ON
+                          </Button>
+                          <Button type="submit" name="override" value="FORCE_OFF" tone="bubblegum" className="min-h-9 px-3 py-1 text-xs">
+                            ⛔ OFF
+                          </Button>
+                          {student.override !== "NONE" && (
+                            <Button type="submit" name="override" value="NONE" tone="sky" className="min-h-9 px-3 py-1 text-xs">
+                              ↩ Reset
+                            </Button>
+                          )}
+                        </form>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </div>
+          )}
+        </Card>
+      </section>
 
       <section className="mt-8">
         <h2 className="text-2xl font-black text-ink">🛑 Suspension bay</h2>

@@ -15,6 +15,14 @@ import {
   networkLabel,
   subscriptionPricePesewas,
 } from "@/lib/billing/config";
+import {
+  canPurchasePass,
+  globalSubscriptionMode,
+  resolveSubscriptionAccess,
+  type GlobalSubscriptionMode,
+  type StudentOverrideMode,
+  type SubscriptionSource,
+} from "@/lib/billing/control";
 import { displayPhone, maskPhone, normalizeGhanaPhone } from "@/lib/billing/phone";
 import {
   newPaymentReference,
@@ -24,31 +32,71 @@ import {
 } from "@/lib/billing/reference";
 import { prisma as auditPrisma } from "@/lib/prisma";
 
+export type SubscriptionControlState = {
+  globalMode: GlobalSubscriptionMode;
+  globalReason: string | null;
+  globalUpdatedAt: Date | null;
+  override: StudentOverrideMode;
+  overrideReason: string | null;
+  overrideUpdatedAt: Date | null;
+};
+
 export type SubscriptionAccess = {
   active: boolean;
   endsAt: string | null;
   status: SubscriptionStatus | null;
+  source: SubscriptionSource;
 };
 
+/** Reads the developer's global switch and this learner's override. */
+export async function subscriptionControlFor(userId: string): Promise<SubscriptionControlState> {
+  const [global, studentOverride] = await Promise.all([
+    prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } }),
+    prisma.studentSubscriptionOverride.findUnique({
+      where: { userId },
+      select: { override: true, reason: true, updatedAt: true },
+    }),
+  ]);
+  return {
+    globalMode: globalSubscriptionMode(global?.forceEnabled),
+    globalReason: global?.reason ?? null,
+    globalUpdatedAt: global?.updatedAt ?? null,
+    override: (studentOverride?.override ?? "NONE") as StudentOverrideMode,
+    overrideReason: studentOverride?.reason ?? null,
+    overrideUpdatedAt: studentOverride?.updatedAt ?? null,
+  };
+}
+
 /**
- * The single entitlement lookup. Only approved, active students can hold a
- * paid subscription. Suspended areas expire immediately.
+ * The single entitlement lookup. Developer switches take precedence over paid
+ * 30-day passes: per-student override, then global switch, then paid pass.
+ * Suspended areas lose access immediately.
  */
 export async function subscriptionAccess(userId: string): Promise<SubscriptionAccess> {
-  const [sub, suspension] = await Promise.all([
+  const [sub, suspension, control] = await Promise.all([
     prisma.studentSubscription.findUnique({ where: { userId }, select: { status: true, endsAt: true } }),
     getAreaSuspension(userId),
+    subscriptionControlFor(userId),
   ]);
-  if (suspension) return { active: false, endsAt: sub?.endsAt.toISOString() ?? null, status: sub?.status ?? null };
-  const active =
-    sub?.status === SubscriptionStatus.ACTIVE && sub.endsAt.getTime() > Date.now() && !suspension;
-  return { active, endsAt: sub?.endsAt.toISOString() ?? null, status: sub?.status ?? null };
+  const paidActive = sub?.status === SubscriptionStatus.ACTIVE && sub.endsAt.getTime() > Date.now();
+  const resolved = resolveSubscriptionAccess({
+    globalMode: control.globalMode,
+    override: control.override,
+    paidActive,
+    suspended: Boolean(suspension),
+  });
+  return {
+    active: resolved.active,
+    endsAt: sub?.endsAt.toISOString() ?? null,
+    status: sub?.status ?? null,
+    source: resolved.source,
+  };
 }
 
 /** Called from the live session-state choke point so actions and pages agree. */
 export async function subscriptionStateFor(userId: string, role: string): Promise<SubscriptionAccess> {
   // Subscription is a student-only product; skip the extra query for staff.
-  if (role !== "STUDENT") return { active: false, endsAt: null, status: null };
+  if (role !== "STUDENT") return { active: false, endsAt: null, status: null, source: "NONE" };
   return subscriptionAccess(userId);
 }
 
@@ -81,6 +129,9 @@ export async function initiatePayment(
   ) {
     throw new Error("Only approved, active student accounts can subscribe.");
   }
+
+  const purchase = canPurchasePass(await subscriptionControlFor(userId));
+  if (!purchase.allowed) throw new Error(purchase.message ?? "Subscriptions are controlled by the developer.");
 
   const provider = providerFor(network);
   if (!provider) {

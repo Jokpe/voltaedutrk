@@ -1,6 +1,13 @@
 import { Prisma, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
+  globalSubscriptionMode,
+  resolveSubscriptionAccess,
+  type GlobalSubscriptionMode,
+  type StudentOverrideMode,
+  type SubscriptionSource,
+} from "@/lib/billing/control";
+import {
   rankRegions,
   type RegionActivity,
   type SchoolPerformance,
@@ -17,8 +24,12 @@ const inviteInclude = {
 
 export type ControlInvite = Prisma.InviteGetPayload<{ include: typeof inviteInclude }>;
 
-export async function getControlRoomData() {
+export async function getControlRoomData(options?: {
+  studentQuery?: string;
+  overriddenOnly?: boolean;
+}) {
   const now = new Date();
+  const studentQuery = options?.studentQuery?.trim().slice(0, 80) || "";
   const since30 = new Date(now.getTime() - 30 * 86_400_000);
   const since7 = new Date(now.getTime() - 7 * 86_400_000);
   const startOfDay = new Date(now);
@@ -40,6 +51,9 @@ export async function getControlRoomData() {
     districts,
     schools,
     recentLogs,
+    globalControl,
+    students,
+    subscriptionOverrideCount,
   ] = await Promise.all([
     prisma.user.groupBy({ by: ["role"], _count: { _all: true } }),
     prisma.region.count(),
@@ -121,6 +135,34 @@ export async function getControlRoomData() {
         createdAt: true,
       },
     }),
+    prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } }),
+    prisma.user.findMany({
+      where: {
+        role: Role.STUDENT,
+        ...(studentQuery
+          ? {
+              OR: [
+                { name: { contains: studentQuery, mode: "insensitive" } },
+                { email: { contains: studentQuery, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+        ...(options?.overriddenOnly
+          ? { subscriptionOverride: { is: { override: { not: "NONE" } } } }
+          : {}),
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        school: { select: { name: true } },
+        subscription: { select: { status: true, endsAt: true } },
+        subscriptionOverride: { select: { override: true, reason: true, updatedAt: true } },
+      },
+      orderBy: [{ name: "asc" }, { email: "asc" }],
+      take: 100,
+    }),
+    prisma.studentSubscriptionOverride.count({ where: { override: { not: "NONE" } } }),
   ]);
 
   const countByRole: Record<string, number> = {};
@@ -134,6 +176,26 @@ export async function getControlRoomData() {
     regions.filter((region) => region.suspendedAt || !region.approved).length +
     districts.filter((district) => district.suspendedAt).length +
     schools.filter((school) => school.suspendedAt).length;
+
+  const globalMode: GlobalSubscriptionMode = globalSubscriptionMode(globalControl?.forceEnabled);
+  const subscriptionStudents = students.map((student) => {
+    const override = (student.subscriptionOverride?.override ?? "NONE") as StudentOverrideMode;
+    const paidActive =
+      student.subscription?.status === "ACTIVE" && student.subscription.endsAt.getTime() > now.getTime();
+    const access = resolveSubscriptionAccess({ globalMode, override, paidActive });
+    return {
+      id: student.id,
+      name: student.name,
+      email: student.email,
+      schoolName: student.school?.name ?? "—",
+      override,
+      overrideReason: student.subscriptionOverride?.reason ?? null,
+      paidEndsAt: student.subscription?.endsAt.toISOString() ?? null,
+      paidActive,
+      active: access.active,
+      source: access.source as SubscriptionSource,
+    };
+  });
 
   return {
     now,
@@ -162,5 +224,12 @@ export async function getControlRoomData() {
     schools,
     pendingRegions,
     recentLogs,
+    subscriptionControl: {
+      mode: globalMode,
+      reason: globalControl?.reason ?? null,
+      updatedAt: globalControl?.updatedAt.toISOString() ?? null,
+      overriddenCount: subscriptionOverrideCount,
+    },
+    subscriptionStudents,
   };
 }

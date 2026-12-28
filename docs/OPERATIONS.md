@@ -48,6 +48,20 @@ core learning, results and attendance remain free. By default only the Arcade is
 gated. Set `SUBSCRIPTION_GATE_ALL_STUDENTS=true` only after institutional approval
 to gate every student page and server action.
 
+The Developer / Super Admin can switch subscriptions ON or OFF at any time from
+the **Nuclear Control Room → 📱 Subscription switches**:
+
+- **All students**: `ALL_ON` grants every student access with no payment;
+  `ALL_OFF` blocks access even for paid passes; `NORMAL` restores paid 30-day passes.
+- **Individual student**: `FORCE_ON`, `FORCE_OFF` or `Reset` for one learner,
+  searchable by name or email.
+- **Precedence**: area suspension → per-student override → all-students switch →
+  paid pass. Every toggle is recorded in the audit log and takes effect on the
+  next page load or server action, without re-login. Mobile-money payments are
+  refused while the developer has switched access ON or OFF. Run
+  `npm run test:subscription` against the local DB and built server to verify
+  the precedence chain end-to-end.
+
 Networks are MTN MoMo, Telecel Cash and AirtelTigo Money. MTN uses the official
 Collections API (`/collection/token/` → `/collection/v1_0/requesttopay` → status
 check). Telecel and AirtelTigo are merchant-onboarded APIs: their base URL, API

@@ -316,6 +316,8 @@ model User {
   schoolRegistrations SchoolRegistration[] @relation("StudentRegistrations")
   momoPayments    MoMoPayment[]
   subscription    StudentSubscription?
+  /// Developer override for this learner's subscription entitlement.
+  subscriptionOverride StudentSubscriptionOverride?
 
   @@index([role])
   @@index([schoolId])
@@ -949,6 +951,13 @@ enum SubscriptionStatus {
   REFUNDED
 }
 
+/// Developer switch for one learner, independent of any payment record.
+enum SubscriptionOverride {
+  NONE
+  FORCE_ON
+  FORCE_OFF
+}
+
 /// One student's attempt to pay for a 30-day subscription. Money never flows
 /// through this database: we only keep the provider reference and a masked
 /// payer number. `reference` is our own idempotency key sent to the network.
@@ -1014,5 +1023,30 @@ model PaymentEvent {
 
   @@index([provider, createdAt])
   @@map("payment_events")
+}
+
+/// Developer master switch in the Control Room. `forceEnabled` is null in
+/// normal paid-pass mode, true to turn subscriptions ON for every student,
+/// or false to turn them OFF for every student.
+model SubscriptionControl {
+  key          String    @id @default("GLOBAL")
+  forceEnabled Boolean?
+  reason       String?
+  updatedAt    DateTime  @updatedAt
+
+  @@map("subscription_control")
+}
+
+/// Per-student developer switch. Takes precedence over the global switch and
+/// over any paid 30-day pass, so one learner can be exempted in either direction.
+model StudentSubscriptionOverride {
+  userId    String               @id
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  override  SubscriptionOverride @default(NONE)
+  reason    String?
+  updatedAt DateTime             @updatedAt
+
+  @@index([override])
+  @@map("student_subscription_overrides")
 }
 
