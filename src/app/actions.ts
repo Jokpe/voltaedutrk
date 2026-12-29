@@ -280,51 +280,10 @@ async function ownSchoolSite(scope: Scope) {
 }
 
 function refresh() {
-  for (const path of [
-    "/dashboard",
-    "/manage/control",
-    "/manage/regions",
-    "/manage/districts",
-    "/manage/circuits",
-    "/manage/schools",
-    "/manage/users",
-    "/manage/classes",
-    "/manage/subjects",
-    "/manage/resources",
-    "/manage/resources/quiz",
-    "/teaching/scores",
-    "/teaching/attendance",
-    "/teaching/assignments",
-    "/teaching/performance",
-    "/learning/results",
-    "/learning/attendance",
-    "/learning/timetable",
-    "/learning/resources",
-    "/learning/games",
-    "/learning/games/daily",
-    "/learning/games/memory",
-    "/learning/games/spelling",
-    "/learning/games/science",
-    "/school",
-    "/school/subjects",
-    "/school/promote",
-    "/school/timetable",
-    "/school/site",
-    "/site",
-    "/r",
-    "/d",
-    "/c",
-    "/s",
-    "/announcements",
-    "/subscribe",
-    "/profile",
-    "/audit",
-    "/transfers",
-    "/invites",
-    "/suspended",
-  ]) {
-    revalidatePath(path);
-  }
+  // One layout invalidation clears the client router cache for every nested
+  // page. Revalidating each route individually made every button slower on
+  // high-latency connections.
+  revalidatePath("/", "layout");
 }
 
 /* ------------------------------------------------------------------ */

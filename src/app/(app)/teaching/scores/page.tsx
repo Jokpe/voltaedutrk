@@ -121,7 +121,7 @@ export default async function ScoresPage({
           <StatCard emoji="⭐" label="Class average" value={format(average(scores.map((score) => score.value)))} index={2} />
         </div>
 
-        <p><Alert kind="info">🧮 Enter <strong>CW</strong> (classwork, 30%) and <strong>Exam</strong> (70%). The total is calculated for you, then checked again on the server.</Alert></p>
+        <div><Alert kind="info">🧮 Enter <strong>CW</strong> (classwork, 30%) and <strong>Exam</strong> (70%). The total is calculated for you, then checked again on the server.</Alert></div>
 
         {!subjects.length ? (
           <Alert kind="info">📚 No subjects assigned yet. A school admin can assign them in “Assign Subjects”.</Alert>

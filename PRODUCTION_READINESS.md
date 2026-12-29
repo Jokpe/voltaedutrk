@@ -12,6 +12,7 @@ controls that are implemented and the checks that must be completed for a real d
 | `NEXTAUTH_SECRET` | At least 32 random characters. Production refuses to start without it. |
 | `NEXT_PUBLIC_APP_URL` | Public origin used in invite/reset links. |
 | `NEXT_PUBLIC_SITE_URL` | Public origin used in generated GES websites. |
+| `SERVER_ACTION_ORIGINS` | Optional comma-separated extra origins allowed to call Server Actions behind a reverse proxy. |
 | `TRANSFER_CRON_SECRET` | At least 16 characters; protects `/api/transfers/due`. |
 | `MFA_ENCRYPTION_KEY` | 32-byte key (base64 or hex) for TOTP secrets at rest. Set before enabling MFA. |
 
@@ -32,10 +33,11 @@ Apply reviewed migrations in order:
 prisma migrate deploy
 ```
 
-`0001_initial`, `0002_password_reset`, `0003_transfers` and `0004_hardening`
-must all be present. `0004_hardening` adds MFA columns, the notification outbox, job locks,
-append-only audit triggers and transfer integrity constraints. Do not use `db push` on a
-deployed database.
+Migrations `0001_initial` through `0008_subscription_control` must all be present.
+`0004_hardening` adds MFA columns, the notification outbox, job locks,
+append-only audit triggers and transfer integrity constraints; `0005`–`0008` add
+self-registration, direct MoMo billing, class-level Arcade games and developer
+subscription switches. Do not use `db push` on a deployed database.
 
 Back up PostgreSQL immediately before each migration and verify the backup can be restored.
 
@@ -66,6 +68,13 @@ Back up PostgreSQL immediately before each migration and verify the backup can b
   name/email/emoji, `sessionVersion`).
 - Strict parent-chain RBAC and school tenancy in `src/lib/access.ts` and `src/lib/scope.ts`.
 - Upload signature/MIME sniffing; `next.config.ts` security headers; custom error/not-found pages.
+- Network resilience: no external font CDN on any page, Server Actions accept the configured
+  public origins behind a reverse proxy (`SERVER_ACTION_ORIGINS`), submit buttons show a live
+  “Working…” pending state, and interrupted connections surface a retry banner instead of
+  silently dead clicks. The Control Room shows all paused areas plus up to 60 search matches
+  rather than rendering every school on one page, pauses its 60-second auto-refresh while
+  an admin is typing or submitting a form, and limits location pickers on the People page
+  to 200 searchable matches instead of loading thousands of options.
 - MFA secrets encrypted at rest; admins can reset a lost device.
 - Append-only audit log trigger; transfer archive SHA-256 verification.
 - Scoped CSV exports and dry-run/commit CSV import with row-level validation.
@@ -95,6 +104,8 @@ With local DB and app running:
 
 ```bash
 npm run test:suspension
+npm run test:subscription
+npm run test:buttons
 npm run smoke:login
 npm run smoke:pages
 npm run smoke:rebrand

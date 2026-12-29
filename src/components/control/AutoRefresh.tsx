@@ -13,6 +13,18 @@ export function AutoRefresh({ seconds = 60 }: { seconds?: number }) {
 
   useEffect(() => {
     if (left <= 0) {
+      const active = document.activeElement;
+      const typing =
+        active instanceof HTMLElement &&
+        ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName);
+      const submitting = Boolean(document.querySelector('[aria-busy="true"]'));
+      // Never replace the server tree while someone is typing a reason or a
+      // Server Action is in flight: that drops typed input and makes buttons
+      // look like their clicks did nothing.
+      if (document.visibilityState !== "visible" || typing || submitting) {
+        setLeft(15);
+        return;
+      }
       router.refresh();
       setLeft(seconds);
       return;

@@ -85,7 +85,7 @@ export default async function RegionsPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 A region can only be deleted when it has no districts inside it.</Alert></p>
+        <div className="mt-3"><Alert kind="info">🔒 A region can only be deleted when it has no districts inside it.</Alert></div>
       </section>
     </>
   );

@@ -186,7 +186,7 @@ export default async function InvitesPage() {
           </div>
         </Card>
       ) : (
-        <p className="mt-8"><Alert kind="info">🎉 This is the end of the invite chain — learners and parents join through their school.</Alert></p>
+        <div className="mt-8"><Alert kind="info">🎉 This is the end of the invite chain — learners and parents join through their school.</Alert></div>
       )}
 
       <section className="mt-9">

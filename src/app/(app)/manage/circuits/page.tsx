@@ -80,7 +80,7 @@ export default async function CircuitsPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 You only see circuits in your own chain. Delete the schools first.</Alert></p>
+        <div className="mt-3"><Alert kind="info">🔒 You only see circuits in your own chain. Delete the schools first.</Alert></div>
       </section>
     </>
   );

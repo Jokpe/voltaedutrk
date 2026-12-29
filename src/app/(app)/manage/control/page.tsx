@@ -193,14 +193,15 @@ function MiniStat({
 export default async function ControlRoomPage({
   searchParams,
 }: {
-  searchParams: Promise<{ studentQuery?: string; overriddenOnly?: string }>;
+  searchParams: Promise<{ studentQuery?: string; overriddenOnly?: string; areaQuery?: string }>;
 }) {
   const scope = await requireScope();
   requireRoles(scope, [Role.SUPER_ADMIN]);
   const params = await searchParams;
   const studentQuery = params.studentQuery?.trim().slice(0, 80) ?? "";
   const overriddenOnly = params.overriddenOnly === "1";
-  const data = await getControlRoomData({ studentQuery, overriddenOnly });
+  const areaQuery = params.areaQuery?.trim().slice(0, 80) ?? "";
+  const data = await getControlRoomData({ studentQuery, overriddenOnly, areaQuery });
 
   const activityRows: ChartRow[] = data.topRegions
     .filter((row) => row.activity > 0)
@@ -519,6 +520,7 @@ export default async function ControlRoomPage({
               </p>
             </div>
             <form method="get" className="flex flex-wrap items-center gap-2">
+              {areaQuery && <input type="hidden" name="areaQuery" value={areaQuery} />}
               <input
                 name="studentQuery"
                 defaultValue={studentQuery}
@@ -625,15 +627,37 @@ export default async function ControlRoomPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="text-2xl font-black text-ink">🛑 Suspension bay</h2>
-        <p className="mt-1 text-sm font-semibold text-ink/60">
-          Pausing an area is always reversible. Data stays safe; people are locked out until you restore them.
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-black text-ink">🛑 Suspension bay</h2>
+            <p className="mt-1 text-sm font-semibold text-ink/60">
+              Pausing an area is always reversible. Data stays safe; people are locked out until you restore them.
+            </p>
+          </div>
+          <form method="get" className="flex flex-wrap items-center gap-2">
+            {studentQuery && <input type="hidden" name="studentQuery" value={studentQuery} />}
+            {overriddenOnly && <input type="hidden" name="overriddenOnly" value="1" />}
+            <input
+              name="areaQuery"
+              defaultValue={areaQuery}
+              maxLength={80}
+              placeholder="Find district or school"
+              aria-label="Search districts and schools"
+              className="min-h-9 w-48 rounded-xl border-2 border-ink/15 bg-white px-3 py-1 text-xs font-semibold text-ink outline-none focus:border-bubblegum"
+            />
+            <Button type="submit" tone="sky" className="min-h-9 px-3 py-1 text-xs">
+              Search
+            </Button>
+          </form>
+        </div>
+        <p className="mt-2 text-xs font-bold text-ink/45">
+          Showing every paused area and up to 60 matches. Search by name or code to suspend any other district or school.
         </p>
 
         <div className="mt-5 space-y-4">
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5" open>
             <summary className="cursor-pointer text-lg font-black text-ink">
-              🌍 Regions ({data.regions.filter((region) => region.suspendedAt || !region.approved).length} paused)
+              🌍 Regions ({data.totals.suspendedRegions} paused)
             </summary>
             <div className="mt-4">
               <Table>
@@ -672,9 +696,14 @@ export default async function ControlRoomPage({
 
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5">
             <summary className="cursor-pointer text-lg font-black text-ink">
-              🏙️ Districts ({data.districts.filter((district) => district.suspendedAt).length} paused)
+              🏙️ Districts ({data.totals.suspendedDistricts} paused)
             </summary>
             <div className="mt-4">
+              {data.districts.length === 0 ? (
+                <p className="text-sm font-semibold text-ink/55">
+                  No paused or matching districts. Search by name or code above to suspend one.
+                </p>
+              ) : (
               <Table>
                 <thead>
                   <tr>
@@ -709,14 +738,20 @@ export default async function ControlRoomPage({
                   })}
                 </tbody>
               </Table>
+              )}
             </div>
           </details>
 
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5">
             <summary className="cursor-pointer text-lg font-black text-ink">
-              🏫 Schools ({data.schools.filter((school) => school.suspendedAt).length} paused)
+              🏫 Schools ({data.totals.suspendedSchools} paused)
             </summary>
             <div className="mt-4">
+              {data.schools.length === 0 ? (
+                <p className="text-sm font-semibold text-ink/55">
+                  No paused or matching schools. Search by name or code above to suspend one.
+                </p>
+              ) : (
               <Table>
                 <thead>
                   <tr>
@@ -755,6 +790,7 @@ export default async function ControlRoomPage({
                   })}
                 </tbody>
               </Table>
+              )}
             </div>
           </details>
         </div>

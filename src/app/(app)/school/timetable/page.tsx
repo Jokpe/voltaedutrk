@@ -135,7 +135,7 @@ export default async function SchoolTimetablePage({
                 </tbody>
               </Table>
             )}
-            <p className="mt-4"><Alert kind="info">🔒 Timetable rows carry both classId and schoolId, so another school can never see them.</Alert></p>
+            <div className="mt-4"><Alert kind="info">🔒 Timetable rows carry both classId and schoolId, so another school can never see them.</Alert></div>
           </section>
         </>
       )}

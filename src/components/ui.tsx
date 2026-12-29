@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Role } from "@prisma/client";
 import { ROLE_COLOR, ROLE_EMOJI, ROLE_LABEL } from "@/lib/roles";
+import { buttonTones, type ButtonTone } from "@/components/button-tones";
+export { Button } from "@/components/ActionButton";
 
 export function Card({
   children,
@@ -24,60 +26,6 @@ export function Card({
     <section className={`rounded-blob border-[3px] border-ink/10 ${tints[tint]} p-5 shadow-soft sm:p-7 ${className}`}>
       {children}
     </section>
-  );
-}
-
-type ButtonTone = "grape" | "sunshine" | "bubblegum" | "mint" | "sky" | "ink" | "white";
-
-const buttonTones: Record<ButtonTone, string> = {
-  grape: "bg-grape text-white hover:bg-grape/90",
-  sunshine: "bg-sunshine text-ink hover:bg-sunshine/85",
-  bubblegum: "bg-bubblegum text-white hover:bg-bubblegum/90",
-  mint: "bg-mint text-white hover:bg-mint/90",
-  sky: "bg-sky text-ink hover:bg-sky/85",
-  ink: "bg-ink text-white hover:bg-ink/90",
-  white: "bg-white text-ink hover:bg-cream",
-};
-
-export function Button({
-  children,
-  tone = "grape",
-  type = "button",
-  className = "",
-  name,
-  value,
-  disabled,
-  title,
-  ariaLabel,
-  form,
-  onClick,
-}: {
-  children: ReactNode;
-  tone?: ButtonTone;
-  type?: "button" | "submit";
-  className?: string;
-  name?: string;
-  value?: string;
-  disabled?: boolean;
-  title?: string;
-  ariaLabel?: string;
-  form?: string;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      type={type}
-      name={name}
-      value={value}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      form={form}
-      onClick={onClick}
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 px-5 py-3 text-base font-extrabold shadow-pop transition hover:-translate-y-0.5 active:translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 ${buttonTones[tone]} ${className}`}
-    >
-      {children}
-    </button>
   );
 }
 

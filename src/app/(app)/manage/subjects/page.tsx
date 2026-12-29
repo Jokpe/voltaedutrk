@@ -73,7 +73,7 @@ export default async function SubjectsPage() {
           </form>
         </Card>
       ) : (
-        <p className="mt-6"><Alert kind="info">Only the Developer / Super Admin can add or remove national subjects. You can assign the subjects below to classes in your school.</Alert></p>
+        <div className="mt-6"><Alert kind="info">Only the Developer / Super Admin can add or remove national subjects. You can assign the subjects below to classes in your school.</Alert></div>
       )}
 
       <section className="mt-8">
@@ -119,7 +119,7 @@ export default async function SubjectsPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">Science covers Agric, Technical Drawing and other science-related branches. Religious studies is not offered.</Alert></p>
+        <div className="mt-3"><Alert kind="info">Science covers Agric, Technical Drawing and other science-related branches. Religious studies is not offered.</Alert></div>
       </section>
     </>
   );

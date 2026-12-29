@@ -99,7 +99,7 @@ export function InviteGenerator({
       </form>
 
       {result && !result.ok && (
-        <p className="mt-4"><Alert kind="error">🚫 {result.error}</Alert></p>
+        <div className="mt-4"><Alert kind="error">🚫 {result.error}</Alert></div>
       )}
 
       {result?.ok && (

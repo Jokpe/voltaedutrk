@@ -178,7 +178,7 @@ export default async function SchoolPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-4"><Alert kind="info">🔒 Every list on this page is filtered by your schoolId. No other school can appear here.</Alert></p>
+        <div className="mt-4"><Alert kind="info">🔒 Every list on this page is filtered by your schoolId. No other school can appear here.</Alert></div>
       </section>
     </>
   );

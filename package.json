@@ -12,6 +12,7 @@
     "test:rbac": "tsx scripts/verify-rbac.ts",
     "test:suspension": "tsx scripts/verify-suspension.ts",
     "test:subscription": "tsx scripts/verify-subscription-control.ts",
+    "test:buttons": "tsx scripts/verify-control-buttons.ts",
     "smoke:login": "node scripts/smoke-login.mjs",
     "smoke:pages": "node scripts/smoke-pages.mjs",
     "smoke:rebrand": "node scripts/smoke-rebrand.mjs",

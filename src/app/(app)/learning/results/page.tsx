@@ -197,7 +197,7 @@ export default async function ResultsPage({
               </div>
             ))}
           </div>
-          <p className="mt-4"><Alert kind="info">🔒 Results follow the learner across a transfer and show the class and school where each mark was earned.</Alert></p>
+          <div className="mt-4"><Alert kind="info">🔒 Results follow the learner across a transfer and show the class and school where each mark was earned.</Alert></div>
         </Card>
       </div>
     </>

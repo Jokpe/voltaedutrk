@@ -143,7 +143,7 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
           </div>
         )}
         <Pagination page={page.page} totalPages={page.totalPages} basePath="/announcements" query={q ? { q } : {}} />
-        <p className="mt-4"><Alert kind="info">🔒 Announcements are shown only to the chain they target — no neighbour&apos;s news.</Alert></p>
+        <div className="mt-4"><Alert kind="info">🔒 Announcements are shown only to the chain they target — no neighbour&apos;s news.</Alert></div>
       </section>
     </>
   );

@@ -27,9 +27,26 @@ export type ControlInvite = Prisma.InviteGetPayload<{ include: typeof inviteIncl
 export async function getControlRoomData(options?: {
   studentQuery?: string;
   overriddenOnly?: boolean;
+  areaQuery?: string;
 }) {
   const now = new Date();
   const studentQuery = options?.studentQuery?.trim().slice(0, 80) || "";
+  const areaQuery = options?.areaQuery?.trim().slice(0, 80) || "";
+  // Suspension tables render interactive forms per row. Loading all 6,500+
+  // schools at once produced a ~25 MB page that froze hydration and made
+  // every button on the Control Room appear unresponsive on school networks.
+  // Show every suspended area plus up to 60 exact search matches instead.
+  const areaWhere = (query: string) => ({
+    OR: [
+      { suspendedAt: { not: null } },
+      ...(query
+        ? [
+            { name: { contains: query, mode: "insensitive" as const } },
+            { code: { contains: query, mode: "insensitive" as const } },
+          ]
+        : []),
+    ],
+  });
   const since30 = new Date(now.getTime() - 30 * 86_400_000);
   const since7 = new Date(now.getTime() - 7 * 86_400_000);
   const startOfDay = new Date(now);
@@ -50,6 +67,8 @@ export async function getControlRoomData(options?: {
     regions,
     districts,
     schools,
+    suspendedDistrictCount,
+    suspendedSchoolCount,
     recentLogs,
     globalControl,
     students,
@@ -110,20 +129,26 @@ export async function getControlRoomData(options?: {
       orderBy: { name: "asc" },
     }),
     prisma.district.findMany({
+      where: areaWhere(areaQuery),
       include: {
         region: { select: { name: true } },
         _count: { select: { circuits: true, schools: true, users: true } },
       },
       orderBy: { name: "asc" },
+      take: 60,
     }),
     prisma.school.findMany({
+      where: areaWhere(areaQuery),
       include: {
         circuit: { select: { name: true } },
         district: { select: { name: true } },
         _count: { select: { users: true, classes: true } },
       },
       orderBy: { name: "asc" },
+      take: 60,
     }),
+    prisma.district.count({ where: { suspendedAt: { not: null } } }),
+    prisma.school.count({ where: { suspendedAt: { not: null } } }),
     prisma.auditLog.findMany({
       orderBy: { createdAt: "desc" },
       take: 8,
@@ -174,8 +199,8 @@ export async function getControlRoomData(options?: {
   const pendingRegions = regions.filter((region) => !region.approved);
   const suspendedAreas =
     regions.filter((region) => region.suspendedAt || !region.approved).length +
-    districts.filter((district) => district.suspendedAt).length +
-    schools.filter((school) => school.suspendedAt).length;
+    suspendedDistrictCount +
+    suspendedSchoolCount;
 
   const globalMode: GlobalSubscriptionMode = globalSubscriptionMode(globalControl?.forceEnabled);
   const subscriptionStudents = students.map((student) => {
@@ -212,6 +237,9 @@ export async function getControlRoomData(options?: {
       pendingInvites,
       announcements: announcementCount,
       suspendedAreas,
+      suspendedRegions: regions.filter((region) => region.suspendedAt || !region.approved).length,
+      suspendedDistricts: suspendedDistrictCount,
+      suspendedSchools: suspendedSchoolCount,
     },
     regionActivity: ranking,
     topRegions,

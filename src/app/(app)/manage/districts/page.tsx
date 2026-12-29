@@ -83,7 +83,7 @@ export default async function DistrictsPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 You only see districts in your own region. Delete the circuits first.</Alert></p>
+        <div className="mt-3"><Alert kind="info">🔒 You only see districts in your own region. Delete the circuits first.</Alert></div>
       </section>
     </>
   );

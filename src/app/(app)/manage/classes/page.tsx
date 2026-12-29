@@ -83,7 +83,7 @@ export default async function ClassesPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 Only classes in your school (or your assigned classes) are shown.</Alert></p>
+        <div className="mt-3"><Alert kind="info">🔒 Only classes in your school (or your assigned classes) are shown.</Alert></div>
       </section>
     </>
   );

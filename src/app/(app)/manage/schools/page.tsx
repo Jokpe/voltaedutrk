@@ -95,7 +95,7 @@ export default async function SchoolsPage() {
             </tbody>
           </Table>
         )}
-        <p className="mt-3"><Alert kind="info">🔒 You only see schools in your chain. Remove the people first before deleting.</Alert></p>
+        <div className="mt-3"><Alert kind="info">🔒 You only see schools in your chain. Remove the people first before deleting.</Alert></div>
       </section>
     </>
   );

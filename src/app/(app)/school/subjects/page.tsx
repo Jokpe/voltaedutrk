@@ -125,7 +125,7 @@ export default async function AssignSubjectsPage({
                 </tbody>
               </Table>
             )}
-            <p className="mt-4"><Alert kind="info">🔒 Only this school&apos;s subjects and teachers can be chosen. Score entry now uses this list.</Alert></p>
+            <div className="mt-4"><Alert kind="info">🔒 Only this school&apos;s subjects and teachers can be chosen. Score entry now uses this list.</Alert></div>
           </section>
         </>
       )}

@@ -25,6 +25,16 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
 
   const params = await searchParams;
   const q = searchTerm(params.q);
+  const geoQuery = searchTerm(params.geoQuery).slice(0, 80);
+  // Thousands of school <option> elements made this page ~2 MB and stalled
+  // hydration/buttons. Load 200 matching locations at a time; search by name
+  // or code reaches any school in the chain.
+  const geoWhere = (query: string) => ({
+    OR: query ? [
+      { name: { contains: query, mode: "insensitive" as const } },
+      { code: { contains: query, mode: "insensitive" as const } },
+    ] : undefined,
+  });
   // AND keeps the tenant boundary intact even when the search adds its own OR.
   const userFilter: Prisma.UserWhereInput = {
     AND: [
@@ -65,13 +75,25 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
       ? prisma.region.findMany({ where: regionWhere(scope), orderBy: { name: "asc" } })
       : Promise.resolve([]),
     isAdmin && scope.role !== Role.SCHOOL_ADMIN
-      ? prisma.district.findMany({ where: districtWhere(scope), orderBy: { name: "asc" } })
+      ? prisma.district.findMany({
+          where: { AND: [districtWhere(scope), geoWhere(geoQuery)] },
+          orderBy: { name: "asc" },
+          take: 200,
+        })
       : Promise.resolve([]),
     isAdmin && scope.role !== Role.SCHOOL_ADMIN && scope.role !== Role.CIRCUIT_ADMIN
-      ? prisma.circuit.findMany({ where: circuitWhere(scope), orderBy: { name: "asc" } })
+      ? prisma.circuit.findMany({
+          where: { AND: [circuitWhere(scope), geoWhere(geoQuery)] },
+          orderBy: { name: "asc" },
+          take: 200,
+        })
       : Promise.resolve([]),
     isAdmin && scope.role !== Role.SCHOOL_ADMIN
-      ? prisma.school.findMany({ where: schoolWhere(scope), orderBy: { name: "asc" } })
+      ? prisma.school.findMany({
+          where: { AND: [schoolWhere(scope), geoWhere(geoQuery)] },
+          orderBy: { name: "asc" },
+          take: 200,
+        })
       : Promise.resolve([]),
     prisma.schoolClass.findMany({ where: classWhere(scope), orderBy: { name: "asc" } }),
     prisma.user.findMany({
@@ -98,6 +120,27 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
           <p className="mt-1 text-sm font-semibold text-ink/60">
             You can create: {canCreate.map((role) => ROLE_LABEL[role]).join(", ")}.
           </p>
+          {showGeo && (
+            <form method="get" className="mt-3 flex flex-wrap items-center gap-2">
+              {q && <input type="hidden" name="q" value={q} />}
+              <input
+                name="geoQuery"
+                defaultValue={geoQuery}
+                maxLength={80}
+                placeholder="Find district, circuit or school (name / code)"
+                aria-label="Filter location pickers"
+                className="min-h-10 w-full rounded-xl border-2 border-ink/15 bg-white px-3 py-1.5 text-xs font-semibold text-ink outline-none focus:border-grape sm:w-80"
+              />
+              <Button type="submit" tone="sky" className="min-h-9 px-3 py-1 text-xs">
+                Filter locations
+              </Button>
+              {geoQuery && (
+                <span className="text-xs font-bold text-ink/50">
+                  Showing up to 200 matches — narrow your search for other areas.
+                </span>
+              )}
+            </form>
+          )}
           <form action={createUser} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Field label="Full name" htmlFor="user-name">
               <input id="user-name" name="name" required minLength={2} placeholder="e.g. Emefa Dziwornu" className={inputClass} />
