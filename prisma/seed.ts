@@ -157,6 +157,8 @@ async function main() {
     );
   }
   console.log("🌱 Seeding Jokpe EduTrk demo data...");
+   await prisma.district.deleteMany();
+   await prisma.region.deleteMany();
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12);
   const year = new Date().getUTCFullYear();
 

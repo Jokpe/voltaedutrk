@@ -105,6 +105,7 @@ model Region {
   siteContent     SiteContent?   @relation("SiteRegion")
 
   @@index([approved])
+  @@index([suspendedAt])
   @@map("regions")
 }
 
@@ -125,6 +126,7 @@ model District {
 
   @@unique([regionId, name])
   @@index([regionId])
+  @@index([suspendedAt])
   @@map("districts")
 }
 
@@ -167,6 +169,8 @@ model School {
   createdAt     DateTime       @default(now())
 
   @@index([circuitId])
+  @@index([districtId])
+  @@index([suspendedAt])
   @@map("schools")
 }
 
@@ -320,8 +324,13 @@ model User {
   subscriptionOverride StudentSubscriptionOverride?
 
   @@index([role])
+  @@index([role, lastLoginAt])
+  @@index([lastLoginAt])
+  @@index([regionId, lastLoginAt])
   @@index([schoolId])
   @@index([regionId])
+  @@index([classId])
+  @@index([approvalStatus, role])
   @@map("users")
 }
 
@@ -421,6 +430,7 @@ model Invite {
 
   @@index([inviterId])
   @@index([status])
+  @@index([status, expiresAt, createdAt])
   @@map("invites")
 }
 
@@ -457,6 +467,8 @@ model Score {
 
   @@unique([studentId, subjectId, term, year])
   @@index([classId, term, year])
+  @@index([updatedAt])
+  @@index([studentId, updatedAt])
   @@map("scores")
 }
 
@@ -475,6 +487,7 @@ model Attendance {
 
   @@unique([studentId, date])
   @@index([classId, date])
+  @@index([date])
   @@map("attendance")
 }
 
@@ -732,6 +745,7 @@ model GamePlay {
   @@index([userId, game])
   @@index([game, dayKey])
   @@index([userId, createdAt])
+  @@index([createdAt])
   @@map("game_plays")
 }
 
@@ -1050,3 +1064,13 @@ model StudentSubscriptionOverride {
   @@map("student_subscription_overrides")
 }
 
+/** Precomputed Control Room analytics snapshot. */
+model ControlRoomSnapshot {
+  key        String   @id @default("GLOBAL")
+  computedAt DateTime @default(now())
+  totals     Json
+  topRegions Json
+  bestSchool Json?
+
+  @@map("control_room_snapshots")
+}
