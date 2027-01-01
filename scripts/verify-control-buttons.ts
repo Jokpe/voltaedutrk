@@ -2,9 +2,9 @@
  * Live check that Control Room buttons actually execute their Server Actions.
  *
  * Run with the local database and built server running:
- *   npm run db:local   (terminal 1)
- *   npm run build && npm run start   (terminal 2)
- *   npx tsx scripts/verify-control-buttons.ts
+ * npm run db:local (terminal 1)
+ * npm run build && npm run start (terminal 2)
+ * npx tsx scripts/verify-control-buttons.ts
  */
 import assert from "node:assert/strict";
 import { PrismaClient } from "@prisma/client";
@@ -45,7 +45,7 @@ function decode(value: string) {
 
 /** Finds the hidden Server Action fields for the form containing `marker`. */
 function hiddenFields(html: string, marker: string): Array<[string, string]> {
-  const forms = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/g) ?? [];
+  const forms = html.match(/<form\b[^>]*>[\s\S]*<\/form>/g) ?? [];
   const form = forms.find((candidate) => candidate.includes(marker));
   assert.ok(form, `Could not find the form containing ${marker}.`);
   const fields: Array<[string, string]> = [];
@@ -114,19 +114,21 @@ async function main() {
     html.length < 1_500_000,
     `Control Room HTML must stay light for mobile buttons (got ${html.length} bytes).`
   );
-  console.log(`✅ Control Room payload: ${(html.length / 1024).toFixed(0)} KB (was ~25 MB)`);
+  console.log(`OK Control Room payload: ${(html.length / 1024).toFixed(0)} KB (was ~25 MB)`);
 
   // Global ON button
   await submit('value="ALL_ON"', { mode: "ALL_ON", reason });
   let global = await prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } });
-  assert.equal(global?.forceEnabled, true, "Turn ON for all button updated the database.");
-  console.log("✅ Button: Turn ON for all → subscription_control.forceEnabled = true");
+  assert.ok(global, "Subscription control row missing after ON.");
+  assert.equal(global.forceEnabled, true, "Turn ON for all button updated the database.");
+  console.log("OK Button: Turn ON for all -> subscription_control.forceEnabled = true");
 
   // Global OFF button
   await submit('value="ALL_OFF"', { mode: "ALL_OFF", reason });
   global = await prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } });
-  assert.equal(global?.forceEnabled, false, "Turn OFF for all button updated the database.");
-  console.log("✅ Button: Turn OFF for all → subscription_control.forceEnabled = false");
+  assert.ok(global, "Subscription control row missing after OFF.");
+  assert.equal(global.forceEnabled, false, "Turn OFF for all button updated the database.");
+  console.log("OK Button: Turn OFF for all -> subscription_control.forceEnabled = false");
 
   // Individual student ON button
   await submit('value="FORCE_ON"', {
@@ -135,8 +137,9 @@ async function main() {
     reason,
   });
   let override = await prisma.studentSubscriptionOverride.findUnique({ where: { userId: student.id } });
-  assert.equal(override?.override, "FORCE_ON", "Individual ON button updated the database.");
-  console.log("✅ Button: Individual ON → student_subscription_overrides = FORCE_ON");
+  assert.ok(override, "Override row missing after ON.");
+  assert.equal(override.override, "FORCE_ON", "Individual ON button updated the database.");
+  console.log("OK Button: Individual ON -> student_subscription_overrides = FORCE_ON");
 
   // Individual student OFF button
   await submit('value="FORCE_OFF"', {
@@ -145,8 +148,9 @@ async function main() {
     reason,
   });
   override = await prisma.studentSubscriptionOverride.findUnique({ where: { userId: student.id } });
-  assert.equal(override?.override, "FORCE_OFF", "Individual OFF button updated the database.");
-  console.log("✅ Button: Individual OFF → student_subscription_overrides = FORCE_OFF");
+  assert.ok(override, "Override row missing after OFF.");
+  assert.equal(override.override, "FORCE_OFF", "Individual OFF button updated the database.");
+  console.log("OK Button: Individual OFF -> student_subscription_overrides = FORCE_OFF");
 
   // Individual student Reset button
   await submit('value="NONE"', {
@@ -156,13 +160,14 @@ async function main() {
   });
   override = await prisma.studentSubscriptionOverride.findUnique({ where: { userId: student.id } });
   assert.equal(override, null, "Individual Reset button removed the override row.");
-  console.log("✅ Button: Individual Reset → override cleared");
+  console.log("OK Button: Individual Reset -> override cleared");
 
   // Back to paid passes button
   await submit('value="NORMAL"', { mode: "NORMAL", reason });
-  global = await prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } });
-  assert.equal(global?.forceEnabled, null, "Back to paid passes button restored normal mode.");
-  console.log("✅ Button: Back to paid passes → subscription_control.forceEnabled = null");
+  const control = await prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } });
+  assert.ok(control, "Subscription control row missing.");
+  assert.equal(control.forceEnabled, null, "Back to paid passes button restored normal mode.");
+  console.log("OK Button: Back to paid passes -> subscription_control.forceEnabled = null");
 
   // Suspension bay: search for a school via GET form, then suspend/restore it.
   const school = await prisma.school.findFirst({
@@ -180,7 +185,7 @@ async function main() {
     searchedHtml.includes(`name="id" value="${school.id}"`),
     "Searching by school code surfaces its suspension form."
   );
-  console.log(`✅ Suspension bay search: found ${school.code}`);
+  console.log(`OK Suspension bay search: found ${school.code}`);
 
   const suspendForm = async (marker: string, fields: Record<string, string>) => {
     const body = new FormData();
@@ -206,7 +211,7 @@ async function main() {
   });
   let fresh = await prisma.school.findUnique({ where: { id: school.id } });
   assert.ok(fresh?.suspendedAt, "Suspend button paused the school.");
-  console.log("✅ Button: Suspend school → suspendedAt set");
+  console.log("OK Button: Suspend school -> suspendedAt set");
 
   const restoredHtml = await (
     await fetch(`${base}/manage/control?areaQuery=${encodeURIComponent(school.code)}`, {
@@ -234,18 +239,18 @@ async function main() {
   assert.ok(restored.status < 400, "Restore action failed.");
   fresh = await prisma.school.findUnique({ where: { id: school.id } });
   assert.equal(fresh?.suspendedAt, null, "Restore button unpaused the school.");
-  console.log("✅ Button: Restore school → suspendedAt cleared");
+  console.log("OK Button: Restore school -> suspendedAt cleared");
 
   const audits = await prisma.auditLog.count({
     where: { action: { in: ["SET_GLOBAL_SUBSCRIPTION", "SET_STUDENT_SUBSCRIPTION"] }, summary: { contains: reason } },
   });
   assert.ok(audits >= 6, "All six subscription button clicks were audited.");
-  console.log(`✅ Audit log: ${audits} Control Room actions recorded (append-only).`);
+  console.log(`OK Audit log: ${audits} Control Room actions recorded (append-only).`);
 }
 
 main()
   .catch((error) => {
-    console.error("❌ Control Room button check failed:", error);
+    console.error("X Control Room button check failed:", error);
     process.exitCode = 1;
   })
   .finally(async () => {

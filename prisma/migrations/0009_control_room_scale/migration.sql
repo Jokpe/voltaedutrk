@@ -1,4 +1,4 @@
-﻿-- Control Room scale: indexes + precomputed snapshot table.
+-- Control Room scale: indexes + precomputed snapshot table.
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- Snapshot holds precomputed national/region/school analytics so the Control Room
