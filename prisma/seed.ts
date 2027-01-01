@@ -175,8 +175,6 @@ async function main() {
       where: { code: region.code },
       update: { name: region.name, approved: region.pending ? false : true },
       create: {
-        suspendedAt:null,
-        suspendedReason:null,
         name: region.name,
         code: region.code,
         approved: region.pending ? false : true,

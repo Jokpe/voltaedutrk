@@ -95,8 +95,8 @@ model Region {
   /// New regions can be queued by the Developer and switched on in the Control Room.
   approved Boolean @default(true)
   /// A suspended area keeps its data, but its people cannot sign in or use the app.
-  suspendedAt DateTime?
-  suspendedReason String?
+  suspendedAt DateTime
+  suspendedReason String
   createdAt DateTime @default(now())
   districts District[]
   users User[] @relation("UserRegion")
@@ -115,8 +115,8 @@ model District {
   code String @unique
   regionId String
   region Region @relation(fields: [regionId], references: [id], onDelete: Cascade)
-  suspendedAt DateTime?
-  suspendedReason String?
+  suspendedAt DateTime
+  suspendedReason String
   circuits Circuit[]
   schools School[]
   users User[] @relation("UserDistrict")
@@ -155,8 +155,8 @@ model School {
   circuit Circuit @relation(fields: [circuitId], references: [id], onDelete: Cascade)
   districtId String
   district District @relation(fields: [districtId], references: [id], onDelete: SetNull)
-  suspendedAt DateTime?
-  suspendedReason String?
+  suspendedAt DateTime
+  suspendedReason String
   classes SchoolClass[]
   users User[] @relation("UserSchool")
   subjects Subject[]
@@ -178,8 +178,8 @@ model SchoolClass {
   id String @id @default(cuid())
   name String
   level String
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   students User[] @relation("UserClass")
   teachers TeacherClass[]
   scores Score[]
@@ -212,8 +212,8 @@ model Subject {
   name String
   code String @unique
   emoji String @default("")
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   scores Score[]
   assignments Assignment[]
   classLinks ClassSubject[]
@@ -241,8 +241,8 @@ model ClassSubject {
 /// One weekly lesson slot. Everything is tied to a class AND a school.
 model TimetableEntry {
   id String @id @default(cuid())
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   classId String
   class SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
   subjectId String
@@ -280,8 +280,8 @@ model User {
   district District @relation("UserDistrict", fields: [districtId], references: [id], onDelete: SetNull)
   circuitId String
   circuit Circuit @relation("UserCircuit", fields: [circuitId], references: [id], onDelete: SetNull)
-  schoolId String?
-  school School? @relation("UserSchool", fields: [schoolId], references: [id], onDelete: SetNull)
+  schoolId String
+  school School @relation("UserSchool", fields: [schoolId], references: [id], onDelete: SetNull)
   classId String
   class SchoolClass @relation("UserClass", fields: [classId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
@@ -417,8 +417,8 @@ model Invite {
   district District @relation("InviteDistrict", fields: [districtId], references: [id], onDelete: SetNull)
   circuitId String
   circuit Circuit @relation("InviteCircuit", fields: [circuitId], references: [id], onDelete: SetNull)
-  schoolId String?
-  school School? @relation("InviteSchool", fields: [schoolId], references: [id], onDelete: SetNull)
+  schoolId String
+  school School @relation("InviteSchool", fields: [schoolId], references: [id], onDelete: SetNull)
   classIds String[] @default([])
   inviterId String
   inviter User @relation("InvitesSent", fields: [inviterId], references: [id], onDelete: Cascade)
@@ -502,8 +502,8 @@ model Assignment {
   subject Subject @relation(fields: [subjectId], references: [id])
   teacherId String
   teacher User @relation("AssignmentTeacher", fields: [teacherId], references: [id])
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   submissions Submission[]
   createdAt DateTime @default(now())
 
@@ -533,8 +533,8 @@ model Resource {
   emoji String @default("")
   classId String
   class SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   kind ResourceKind @default(LINK)
   band ClassBand
   subjectId String
@@ -612,8 +612,8 @@ model Announcement {
   district District @relation(fields: [districtId], references: [id], onDelete: Cascade)
   circuitId String
   circuit Circuit @relation(fields: [circuitId], references: [id], onDelete: Cascade)
-  schoolId String?
-  school School? @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  schoolId String
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
 
   @@index([schoolId])
@@ -759,7 +759,7 @@ model SchoolRegistration {
   id String @id @default(cuid())
   studentUserId String
   student User @relation("StudentRegistrations", fields: [studentUserId], references: [id], onDelete: Restrict)
-  schoolId String?
+  schoolId String
   /// Snapshot of the school name, kept after a move so the footprint is readable.
   schoolName String
   /// The fresh student ID issued by this school, e.g. `JMS001-2027-0001`.
@@ -781,7 +781,7 @@ model SchoolRegistration {
 /// admission number. The prefix is the school code, snapshotted at reset time.
 model SchoolSequence {
   id String @id @default(cuid())
-  schoolId String?
+  schoolId String
   year Int
   prefix String
   value Int @default(0)
