@@ -102,7 +102,7 @@ model Region {
   users User[] @relation("UserRegion")
   announcements Announcement[]
   invites Invite[] @relation("InviteRegion")
-  siteContent SiteContent @relation("SiteRegion")
+  siteContent SiteContent? @relation("SiteRegion")
 
   @@index([approved])
   @@index([suspendedAt])
@@ -122,7 +122,7 @@ model District {
   users User[] @relation("UserDistrict")
   announcements Announcement[]
   invites Invite[] @relation("InviteDistrict")
-  siteContent SiteContent @relation("SiteDistrict")
+  siteContent SiteContent? @relation("SiteDistrict")
 
   @@unique([regionId, name])
   @@index([regionId])
@@ -140,7 +140,7 @@ model Circuit {
   users User[] @relation("UserCircuit")
   announcements Announcement[]
   invites Invite[] @relation("InviteCircuit")
-  siteContent SiteContent @relation("SiteCircuit")
+  siteContent SiteContent? @relation("SiteCircuit")
 
   @@unique([districtId, name])
   @@index([districtId])
@@ -165,7 +165,7 @@ model School {
   announcements Announcement[]
   invites Invite[] @relation("InviteSchool")
   timetable TimetableEntry[]
-  siteContent SiteContent @relation("SiteSchool")
+  siteContent SiteContent? @relation("SiteSchool")
   createdAt DateTime @default(now())
 
   @@index([circuitId])
