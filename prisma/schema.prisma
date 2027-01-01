@@ -641,13 +641,13 @@ model SiteContent {
   level SiteLevel
   slug String @unique
   regionId String @unique
-  region   Region   @relation("SiteRegion", fields: [regionId], references: [id], onDelete: Cascade)
+  region   Region   @relation("SiteRegion", fields: [regionId], references: [id])
   districtId String @unique
-  district District @relation("SiteDistrict", fields: [districtId], references: [id], onDelete: Cascade)
+  district District @relation("SiteDistrict", fields: [districtId], references: [id])
   circuitId String @unique
-  circuit  Circuit  @relation("SiteCircuit", fields: [circuitId], references: [id], onDelete: Cascade)
+  circuit  Circuit  @relation("SiteCircuit", fields: [circuitId], references: [id])
   schoolId String @unique
-  school   School   @relation("SiteSchool", fields: [schoolId], references: [id], onDelete: Cascade)
+  school   School   @relation("SiteSchool", fields: [schoolId], references: [id])
   logo String
   heroPhoto String
   tagline String
@@ -1014,7 +1014,7 @@ model StudentSubscription {
   startsAt DateTime
   endsAt DateTime
   paymentId String @unique
- payment  MoMoPayment @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+ payment  MoMoPayment @relation(fields: [paymentId], references: [id])
   cancelledAt DateTime
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
