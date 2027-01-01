@@ -133,13 +133,6 @@ async function ensureSeedSite(level: SiteLevel, areaId: string, name: string) {
       about: defaultAbout(level, name),
       tagline: level === SiteLevel.SCHOOL ? "Learn Together, Beyond Your School" : `Welcome to ${name}`,
       logo: "/brand/jokpe-logo.png",
-      heroPhoto: "",
-      headteacherName: "",
-      headteacherPhoto: "",
-      headteacherMessage: "",
-      contactEmail: "",
-      contactPhone: "",
-      address: "",
     },
   });
 }

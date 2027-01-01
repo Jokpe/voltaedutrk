@@ -25,7 +25,6 @@ CREATE INDEX IF NOT EXISTS "users_email_trgm_idx" ON "users" USING gin (lower("e
 CREATE INDEX IF NOT EXISTS "scores_updatedAt_idx" ON "scores"("updatedAt");
 CREATE INDEX IF NOT EXISTS "scores_studentId_updatedAt_idx" ON "scores"("studentId", "updatedAt");
 CREATE INDEX IF NOT EXISTS "attendance_date_idx" ON "attendance"("date");
-CREATE INDEX IF NOT EXISTS "attendance_studentId_date_idx" ON "attendance"("studentId", "date");
 CREATE INDEX IF NOT EXISTS "game_plays_createdAt_idx" ON "game_plays"("createdAt");
 
 -- Invite/admin indexes.

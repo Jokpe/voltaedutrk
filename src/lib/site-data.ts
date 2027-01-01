@@ -44,15 +44,7 @@ export async function ensureSiteContent(level: SiteLevel, areaId: string, name: 
       ...where,
       slug: await uniqueSlug(baseSlug(name, level)),
       about: defaultAbout(level, name),
-      tagline: level === SiteLevel.SCHOOL ? "Learn. Play. Grow." : `Welcome to ${name}`,
-      logo: "",
-      heroPhoto: "",
-      headteacherName: "",
-      headteacherPhoto: "",
-      headteacherMessage: "",
-      contactEmail: "",
-      contactPhone: "",
-      address: "",
+      tagline: level === SiteLevel.SCHOOL ? "Learn · Play · Grow" : `Welcome to ${name}`,
     },
   });
 }

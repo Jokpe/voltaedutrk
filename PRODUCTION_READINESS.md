@@ -1,4 +1,4 @@
-# Jokpe EduTrk — production readiness
+# Jokpe EduTrk - production readiness
 
 This is the operator runbook for the hardened source in this repository. It describes the
 controls that are implemented and the checks that must be completed for a real deployment.
@@ -33,11 +33,12 @@ Apply reviewed migrations in order:
 prisma migrate deploy
 ```
 
-Migrations `0001_initial` through `0008_subscription_control` must all be present.
+Migrations `0001_initial` through `0009_control_room_scale` must all be present.
 `0004_hardening` adds MFA columns, the notification outbox, job locks,
-append-only audit triggers and transfer integrity constraints; `0005`–`0008` add
+append-only audit triggers and transfer integrity constraints; `0005`-`0008` add
 self-registration, direct MoMo billing, class-level Arcade games and developer
-subscription switches. Do not use `db push` on a deployed database.
+subscription switches; `0009` adds the Control Room snapshot table and indexes
+(enable the `pg_trgm` extension). Do not use `db push` on a deployed database.
 
 Back up PostgreSQL immediately before each migration and verify the backup can be restored.
 
@@ -60,7 +61,7 @@ Back up PostgreSQL immediately before each migration and verify the backup can b
 
 ## Security controls in place
 
-- Password policy: 8–128 characters, at least three of lowercase, uppercase, number and symbol.
+- Password policy: 8-128 characters, at least three of lowercase, uppercase, number and symbol.
   The seeded demo password `Volta123!` remains valid.
 - Fail-closed NextAuth secret in production; dev-only fallback outside production.
 - Hashed per-user/IP login throttling backed by `AuthThrottle`.
@@ -70,7 +71,7 @@ Back up PostgreSQL immediately before each migration and verify the backup can b
 - Upload signature/MIME sniffing; `next.config.ts` security headers; custom error/not-found pages.
 - Network resilience: no external font CDN on any page, Server Actions accept the configured
   public origins behind a reverse proxy (`SERVER_ACTION_ORIGINS`), submit buttons show a live
-  “Working…” pending state, and interrupted connections surface a retry banner instead of
+  "Working..." pending state, and interrupted connections surface a retry banner instead of
   silently dead clicks. The Control Room shows all paused areas plus up to 60 search matches
   rather than rendering every school on one page, pauses its 60-second auto-refresh while
   an admin is typing or submitting a form, and limits location pickers on the People page
@@ -83,7 +84,7 @@ Back up PostgreSQL immediately before each migration and verify the backup can b
 
 - Approval is signature-based and atomic; two officers cannot claim the same stage.
 - Final approval before a boundary leaves the request `PENDING` with
-  `currentStage = totalStages` and label “Approved · awaiting term start”.
+  `currentStage = totalStages` and label "Approved - awaiting term start".
 - `applyDueTransfers()` completes it only on 1 September, 1 January or 1 April.
 - The source footprint is archived and immutable; the destination gets a fresh admissions ID.
 - Parents are not auto-moved; the destination school and requester are notified through outbox.

@@ -1,4 +1,4 @@
-import { Prisma, Role } from "@prisma/client";
+﻿import { Prisma, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   globalSubscriptionMode,
@@ -154,69 +154,20 @@ export async function getControlRoomData(options?: { studentQuery?: string; over
     prisma.subscriptionControl.findUnique({ where: { key: "GLOBAL" } }),
     prisma.studentSubscriptionOverride.count({ where: { override: { not: "NONE" } } }),
     prisma.user.findMany({
-      where: {
-        role: Role.STUDENT,
-        ...(options?.overriddenOnly ? { subscriptionOverride: { is: { override: { not: "NONE" } } } } : {}),
-        ...(studentQuery
-          ? {
-              OR: [
-                { email: { equals: studentQuery, mode: "insensitive" } },
-                { name: { contains: studentQuery, mode: "insensitive" } },
-                { email: { contains: studentQuery, mode: "insensitive" } },
-              ],
-            }
-          : {}),
-      },
+      where: { role: Role.STUDENT, ...(options?.overriddenOnly ? { subscriptionOverride: { is: { override: { not: "NONE" } } } } : {}), ...(studentQuery ? { OR: [{ email: { equals: studentQuery, mode: "insensitive" } }, { name: { contains: studentQuery, mode: "insensitive" } }, { email: { contains: studentQuery, mode: "insensitive" } }] } : {}) },
       orderBy: [{ subscriptionOverride: { updatedAt: "desc" } }, { name: "asc" }],
       take: studentQuery || options?.overriddenOnly ? 100 : 40,
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        school: { select: { name: true } },
-        subscriptionOverride: { select: { override: true, reason: true } },
-        subscription: { select: { status: true, endsAt: true } },
-      },
+      select: { id: true, name: true, email: true, school: { select: { name: true } }, subscriptionOverride: { select: { override: true, reason: true } }, subscription: { select: { status: true, endsAt: true } } },
     }),
   ]);
 
   const globalMode = globalSubscriptionMode(globalSetting?.forceEnabled);
   const subscriptionStudents = studentRows.map((student) => {
     const override = (student.subscriptionOverride?.override ?? "NONE") as StudentOverrideMode;
-    const paidEndsAt =
-      student.subscription?.status === "ACTIVE" && student.subscription.endsAt > new Date()
-        ? student.subscription.endsAt
-        : null;
+    const paidEndsAt = student.subscription?.status === "ACTIVE" && student.subscription.endsAt > new Date() ? student.subscription.endsAt : null;
     const access = resolveSubscriptionAccess({ globalMode, override, paidActive: Boolean(paidEndsAt) });
-    return {
-      id: student.id,
-      name: student.name,
-      email: student.email,
-      schoolName: student.school?.name ?? "No school",
-      override,
-      overrideReason: student.subscriptionOverride?.reason ?? null,
-      paidEndsAt: paidEndsAt?.toISOString() ?? null,
-      paidActive: Boolean(paidEndsAt),
-      active: access.active,
-      source: access.source as SubscriptionSource,
-    };
+    return { id: student.id, name: student.name, email: student.email, schoolName: student.school?.name ?? "No school", override, overrideReason: student.subscriptionOverride?.reason ?? null, paidEndsAt: paidEndsAt?.toISOString() ?? null, paidActive: Boolean(paidEndsAt), active: access.active, source: access.source as SubscriptionSource };
   });
 
-  return {
-    totals: analytics.totals,
-    mostActiveRegion: analytics.topRegions[0] ?? null,
-    topRegions: analytics.topRegions.slice(0, 8),
-    bestSchool: analytics.bestSchool,
-    analyticsComputedAt: analytics.computedAt?.toISOString() ?? null,
-    analyticsStale: analytics.stale,
-    pendingRegions: regions.filter((region) => !region.approved),
-    regions,
-    districts,
-    schools,
-    suspendedOnly,
-    invites,
-    recentLogs,
-    subscriptionStudents,
-    subscriptionControl: { mode: globalMode, reason: globalSetting?.reason ?? null, overriddenCount: overrideCount },
-  };
+  return { totals: analytics.totals, mostActiveRegion: analytics.topRegions[0] ?? null, topRegions: analytics.topRegions.slice(0, 8), bestSchool: analytics.bestSchool, analyticsComputedAt: analytics.computedAt?.toISOString() ?? null, analyticsStale: analytics.stale, pendingRegions: regions.filter((region) => !region.approved), regions, districts, schools, suspendedOnly, invites, recentLogs, subscriptionStudents, subscriptionControl: { mode: globalMode, reason: globalSetting?.reason ?? null, overriddenCount: overrideCount } };
 }

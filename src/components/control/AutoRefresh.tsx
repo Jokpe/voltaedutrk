@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
  * Refreshes the server-rendered Control Room on a short timer, so the charts
  * and totals feel live without a websocket or a heavyweight client bundle.
  */
-export function AutoRefresh({ seconds = 60 }: { seconds: number }) {
+export function AutoRefresh({ seconds = 60 }: { seconds?: number }) {
   const router = useRouter();
   const [left, setLeft] = useState(seconds);
 
@@ -47,7 +47,7 @@ export function AutoRefresh({ seconds = 60 }: { seconds: number }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
       </span>
-      Live refresh in {left}s
+      Live · refresh in {left}s
     </button>
   );
 }

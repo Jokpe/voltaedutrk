@@ -6,7 +6,7 @@ import { buttonTones, type ButtonTone } from "@/components/button-tones";
 
 /**
  * Client button with live pending feedback. On slow mobile networks the
- * button disables and shows "Working..." while the server action is in flight,
+ * button disables and shows “Working…” while the server action is in flight,
  * so a click never looks like it did nothing.
  */
 export function Button({
@@ -51,7 +51,7 @@ export function Button({
       {type === "submit" && pending ? (
         <>
           <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
-          Working...
+          Working…
         </>
       ) : (
         children

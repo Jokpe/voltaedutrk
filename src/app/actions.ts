@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -294,7 +294,7 @@ function refreshControlRoom() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Geography: Region ' District ' Circuit ' School                     */
+/* Geography: Region â†’ District â†’ Circuit â†’ School                     */
 /* ------------------------------------------------------------------ */
 
 export async function createRegion(formData: FormData) {
@@ -439,7 +439,7 @@ export async function broadcastAnnouncement(formData: FormData) {
   assertRoles(scope, [Role.SUPER_ADMIN]);
   const title = z.string().min(3).parse(text(formData, "title"));
   const body = z.string().min(5).parse(text(formData, "body"));
-  const emoji = text(formData, "emoji") || "Notice";
+  const emoji = text(formData, "emoji") || "ðŸ“¢";
 
   await prisma.announcement.create({
     data: { title, body, emoji, authorId: scope.id },
@@ -666,7 +666,7 @@ export async function deleteUser(formData: FormData) {
 export async function updateProfile(formData: FormData) {
   const scope = await begin();
   const name = z.string().min(2).parse(text(formData, "name"));
-  const emoji = text(formData, "emoji") || "Notice";
+  const emoji = text(formData, "emoji") || "ðŸ™‚";
   const phone = text(formData, "phone") || null;
   await prisma.user.update({ where: { id: scope.id }, data: { name, emoji, phone } });
   await audit(scope, "UPDATE_PROFILE", `Updated profile: ${name}`);
@@ -831,7 +831,7 @@ export async function removeClassSubject(formData: FormData) {
 
 /**
  * Moves learners to the next class level. Both classes must be in the caller's
- * school and the target must be further along the KG1 ' SHS3 ladder.
+ * school and the target must be further along the KG1 â†’ SHS3 ladder.
  */
 export async function promoteStudents(formData: FormData) {
   const scope = await begin();
@@ -878,7 +878,7 @@ export async function promoteStudents(formData: FormData) {
     }
   }
 
-  await audit(scope, "PROMOTE_STUDENTS", `Promoted ${studentIds.length} learner(s): ${from.name} ' ${to.name}`);
+  await audit(scope, "PROMOTE_STUDENTS", `Promoted ${studentIds.length} learner(s): ${from.name} â†’ ${to.name}`);
   refresh();
 }
 
@@ -1029,7 +1029,7 @@ export async function markAttendance(formData: FormData) {
   refresh();
 }
 
-/** The whole class in one click " perfect for a busy morning register. */
+/** The whole class in one click â€” perfect for a busy morning register. */
 export async function markAllAttendance(formData: FormData) {
   const scope = await begin();
   assertRoles(scope, TEACHING_ROLES);
@@ -1200,7 +1200,7 @@ export async function createSiteNews(formData: FormData) {
   const site = await ownSchoolSite(scope);
   const title = z.string().min(3).max(160).parse(text(formData, "title"));
   const body = z.string().min(5).max(4000).parse(text(formData, "body"));
-  const emoji = z.string().max(8).parse(text(formData, "emoji") || "News");
+  const emoji = z.string().max(8).parse(text(formData, "emoji") || "ðŸ“°");
   const image = await saveSiteImage(formData.get("image"), "News image");
   await prisma.siteNews.create({
     data: { siteId: site.id, title, body, emoji, image },
@@ -1233,7 +1233,7 @@ export async function createResource(formData: FormData) {
   const title = z.string().min(2).parse(text(formData, "title"));
   const url = safeLink(text(formData, "url"));
   const description = text(formData, "description") || null;
-  const emoji = text(formData, "emoji") || "Notice";
+  const emoji = text(formData, "emoji") || "ðŸ“š";
   const classId = text(formData, "classId") || null;
 
   let schoolId = scope.schoolId ?? null;
@@ -1328,7 +1328,7 @@ export async function createDeveloperQuiz(formData: FormData) {
   const description = bounded(text(formData, "description"), 4000);
   const band = parseClassBand(text(formData, "band"));
   const subjectId = await validSubjectId(text(formData, "subjectId"));
-  const emoji = z.string().max(8).parse(text(formData, "emoji") || " ");
+  const emoji = z.string().max(8).parse(text(formData, "emoji") || "ðŸ§ ");
 
   const prompts = formData.getAll("question").map((value) => String(value).trim());
   const optionA = formData.getAll("optionA").map((value) => String(value).trim());
@@ -1422,10 +1422,10 @@ async function resourceForViewer(scope: Scope, resourceId: string) {
   }
 
   if (resource.schoolId && !schoolIds.has(resource.schoolId)) {
-    throw new Error(" That resource belongs to a different school.");
+    throw new Error("ðŸš« That resource belongs to a different school.");
   }
   if (resource.classId && !classIds.has(resource.classId)) {
-    throw new Error(" That resource belongs to a different class.");
+    throw new Error("ðŸš« That resource belongs to a different class.");
   }
   return resource;
 }
@@ -1465,7 +1465,7 @@ export async function createAnnouncement(formData: FormData) {
   assertRoles(scope, TEACHING_ROLES);
   const title = z.string().min(3).parse(text(formData, "title"));
   const body = z.string().min(5).parse(text(formData, "body"));
-  const emoji = text(formData, "emoji") || "Notice";
+  const emoji = text(formData, "emoji") || "ðŸ“£";
   const geo = inheritedScope(scope);
 
   if (scope.role === Role.SUPER_ADMIN) {
@@ -1506,12 +1506,12 @@ export async function deleteAnnouncement(formData: FormData) {
 }
 
 /* ------------------------------------------------------------------ */
-/* The invite chain: Region ' District ' Circuit ' School ' Teacher     */
+/* The invite chain: Region â†’ District â†’ Circuit â†’ School â†’ Teacher     */
 /* ------------------------------------------------------------------ */
 
 const INVITE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-/** Friendly, unambiguous tokens: ABC123 " no 0/O or 1/I confusion. */
+/** Friendly, unambiguous tokens: ABC123 â€” no 0/O or 1/I confusion. */
 function newInviteToken(): string {
   let value = "";
   for (let i = 0; i < 6; i++) value += INVITE_ALPHABET[randomInt(INVITE_ALPHABET.length)];
@@ -1642,7 +1642,7 @@ export async function deactivateInvite(formData: FormData) {
 /**
  * Public registration. The token is the proof of authority: the new account
  * gets the invite's role and area automatically, and the invite is marked
- * Accepted so the family tree can connect inviter ' invitee.
+ * Accepted so the family tree can connect inviter â†’ invitee.
  */
 export async function acceptInvite(formData: FormData): Promise<JoinResult> {
   try {
@@ -1682,7 +1682,7 @@ export async function acceptInvite(formData: FormData): Promise<JoinResult> {
           email,
           passwordHash,
           role: invite.role,
-          emoji: invite.role === Role.TEACHER ? "'" : "''",
+          emoji: invite.role === Role.TEACHER ? "ðŸ‘©â€ðŸ«" : "ðŸ§‘â€ðŸ’¼",
           regionId: invite.regionId,
           districtId: invite.districtId,
           circuitId: invite.circuitId,
