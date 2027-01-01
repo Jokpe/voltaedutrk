@@ -282,19 +282,19 @@ export default async function ControlRoomPage({
 
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-white/60">
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-              ' {compactNumber(data.totals.users)} people on the platform
+              {compactNumber(data.totals.users)} people on the platform
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
                {data.totals.pendingInvites} invites waiting
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-              " {data.totals.suspendedAreas} areas paused
+              {data.totals.suspendedAreas} areas paused
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-              " {data.totals.announcements} announcements
+              {data.totals.announcements} announcements
             </span>
             <Link href="#invites" className="rounded-full bg-emerald-400/20 px-3 py-1.5 text-emerald-200 hover:bg-emerald-400/30">
-              "- View all invite links '
+              View all invite links
             </Link>
           </div>
         </div>

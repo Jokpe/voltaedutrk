@@ -309,19 +309,19 @@ model User {
   scores Score[] @relation("ScoreStudent")
   attendances Attendance[] @relation("AttendanceStudent")
   submissions Submission[] @relation("SubmissionStudent")
-  studentProfile Student
-  teacherProfile Teacher
+  studentProfile Student?
+  teacherProfile Teacher?
   invitesSent Invite[] @relation("InvitesSent")
-  inviteReceived Invite @relation("InviteAccepted")
-  gameProfile GameProfile
+  inviteReceived Invite? @relation("InviteAccepted")
+  gameProfile GameProfile?
   gamePlays GamePlay[]
   passwordResetTokens PasswordResetToken[] @relation("PasswordResetUser")
   passwordResetsCreated PasswordResetToken[] @relation("PasswordResetCreatedBy")
   schoolRegistrations SchoolRegistration[] @relation("StudentRegistrations")
   momoPayments MoMoPayment[]
-  subscription StudentSubscription
+  subscription StudentSubscription?
   /// Developer override for this learner's subscription entitlement.
-  subscriptionOverride StudentSubscriptionOverride
+  subscriptionOverride StudentSubscriptionOverride?
 
   @@index([role])
   @@index([role, lastLoginAt])
@@ -831,7 +831,7 @@ model TransferRequest {
   updatedAt DateTime @updatedAt
   completedAt DateTime
   approvals TransferApproval[]
-  archive TransferArchive
+  archive TransferArchive?
 
   @@index([fromSchoolId, status])
   @@index([toSchoolId, status])
@@ -993,7 +993,7 @@ model MoMoPayment {
   expiresAt DateTime
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  subscription StudentSubscription
+  subscription StudentSubscription?
   events PaymentEvent[]
 
   @@index([userId, createdAt])
