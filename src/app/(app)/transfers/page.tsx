@@ -105,10 +105,10 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
               </td>
               <td className={tdClass}>
                 <span className="font-bold">{transfer.fromSchoolName}</span>
-                <span className="mx-1 text-ink/40">→</span>
+                <span className="mx-1 text-ink/40">-</span>
                 <span className="font-bold">{transfer.toSchoolName}</span>
                 <span className="block text-xs font-bold text-ink/50">
-                  {transfer.fromClassName} → {transfer.toClassName}
+                  {transfer.fromClassName} - {transfer.toClassName}
                 </span>
               </td>
               <td className={tdClass}>{transfer.effectiveDate.toISOString().slice(0, 10)}</td>
@@ -116,8 +116,8 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
                 {transfer.status !== TransferStatus.PENDING
                   ? transferStatusLabel(transfer)
                   : scheduled
-                    ? `Term start · ${transfer.effectiveDate.toISOString().slice(0, 10)}`
-                    : current?.title ?? "—"}
+                    ? `Term start - ${transfer.effectiveDate.toISOString().slice(0, 10)}`
+                    : current?.title ?? "-"}
                 {yourTurn && <span className="ml-2 rounded-full bg-grape px-2 py-0.5 text-[10px] font-black text-white">YOUR TURN</span>}
               </td>
               <td className={tdClass}>
@@ -140,17 +140,17 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader
-        emoji="🔁"
+        emoji=""
         title="Student transfers"
-        subtitle="Move a learner to another school, circuit, district or region — with a full approval chain and a sealed footprint at the old school."
+        subtitle="Move a learner to another school, circuit, district or region - with a full approval chain and a sealed footprint at the old school."
         action={<AreaBadge compact />}
       />
 
       {scope.role === Role.SCHOOL_ADMIN && (
         <div className="mb-6 flex flex-wrap gap-3">
-          <LinkButton href="/transfers/new" tone="grape">➕ New transfer request</LinkButton>
+          <LinkButton href="/transfers/new" tone="grape">+ New transfer request</LinkButton>
           <a href="/api/export/transfers" className="inline-flex min-h-11 items-center rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-2 text-sm font-black text-ink">
-            ⬇️ Export CSV
+            v Export CSV
           </a>
         </div>
       )}
@@ -159,7 +159,7 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
       {rows.length === 0 ? (
         <Card>
           <EmptyState
-            emoji="🔁"
+            emoji=""
             message={
               scope.role === Role.SCHOOL_ADMIN
                 ? "No transfer requests yet. Open one to move a learner to another school."
@@ -171,14 +171,14 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
         <div className="space-y-8">
           {waiting.length > 0 && (
             <Card tint="sunshine">
-              <h2 className="mb-4 text-xl font-black text-ink">✍️ Waiting for your signature ({waiting.length})</h2>
+              <h2 className="mb-4 text-xl font-black text-ink"> Waiting for your signature ({waiting.length})</h2>
               <TransferTable items={waiting} />
             </Card>
           )}
 
           {scheduledRows.length > 0 && (
             <Card tint="mint">
-              <h2 className="mb-4 text-xl font-black text-ink">🗓️ Approved · awaiting term start ({scheduledRows.length})</h2>
+              <h2 className="mb-4 text-xl font-black text-ink"> Approved - awaiting term start ({scheduledRows.length})</h2>
               <p className="mb-4 text-sm font-bold text-ink/60">
                 The learner stays at the releasing school until the boundary, then moves automatically.
               </p>
@@ -187,25 +187,25 @@ export default async function TransfersPage({ searchParams }: { searchParams: Pr
           )}
 
           <Card tint="sky">
-            <h2 className="mb-4 text-xl font-black text-ink">🕓 Open requests ({open.length})</h2>
+            <h2 className="mb-4 text-xl font-black text-ink"> Open requests ({open.length})</h2>
             {open.length === 0 ? (
-              <EmptyState emoji="✅" message="Nothing is waiting on anyone else right now." />
+              <EmptyState emoji="" message="Nothing is waiting on anyone else right now." />
             ) : (
               <TransferTable items={open} />
             )}
           </Card>
 
           <Card>
-            <h2 className="mb-4 text-xl font-black text-ink">📚 Closed requests ({closed.length})</h2>
+            <h2 className="mb-4 text-xl font-black text-ink"> Closed requests ({closed.length})</h2>
             {closed.length === 0 ? (
-              <EmptyState emoji="🗂️" message="Completed, rejected and cancelled transfers will appear here." />
+              <EmptyState emoji="" message="Completed, rejected and cancelled transfers will appear here." />
             ) : (
               <TransferTable items={closed} />
             )}
           </Card>
 
           <Alert kind="info">
-            🔒 Approvals can be collected early, but a learner only moves at the selected term or year boundary.
+             Approvals can be collected early, but a learner only moves at the selected term or year boundary.
             The old school keeps a permanent, read-only archive of the learner.
           </Alert>
         </div>

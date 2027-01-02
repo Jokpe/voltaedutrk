@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { badgesForIds, levelFor, type GameReward } from "@/lib/games";
 
-const CONFETTI = ["⭐", "🎉", "✨", "🌟", "🎈", "💫"];
+const CONFETTI = ["", "", "", "", "", ""];
 
 export function GameResultPanel({
   correct,
@@ -23,9 +23,9 @@ export function GameResultPanel({
 }) {
   const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
   const stars = percent === 100 ? 3 : percent >= 60 ? 2 : percent >= 30 ? 1 : 0;
-  const face = percent === 100 ? "🏆" : percent >= 60 ? "🌟" : "💪";
+  const face = percent === 100 ? "" : percent >= 60 ? "" : "";
   const title =
-    percent === 100 ? "Perfect round!" : percent >= 60 ? "Great playing!" : "Nice try — keep going!";
+    percent === 100 ? "Perfect round!" : percent >= 60 ? "Great playing!" : "Nice try - keep going!";
   const newBadges = reward ? badgesForIds(reward.newBadges) : [];
   const level = reward ? levelFor(reward.totalXp).current : null;
 
@@ -81,13 +81,13 @@ export function GameResultPanel({
               transition={{ delay: 0.2 + index * 0.12, type: "spring", stiffness: 300 }}
               className={index < stars ? "" : "opacity-25 grayscale"}
             >
-              ⭐
+              
             </motion.span>
           ))}
         </div>
 
         <p className="mt-3 inline-flex items-center gap-2 rounded-2xl bg-grape/10 px-4 py-2 text-lg font-black text-grape">
-          {submitting ? "💾 Saving your XP…" : reward ? `+${reward.xp} XP earned!` : "Round finished"}
+          {submitting ? " Saving your XP..." : reward ? `+${reward.xp} XP earned!` : "Round finished"}
         </p>
 
         {reward && (
@@ -98,9 +98,9 @@ export function GameResultPanel({
             className="mx-auto mt-4 grid max-w-md gap-2 text-sm font-bold text-ink/70"
           >
             <p>
-              ⭐ Total: <span className="font-black text-ink">{reward.totalXp} XP</span>
-              {level && <span> · Level {level.level} {level.title}</span>}
-              {reward.streak > 1 && <span> · 🔥 {reward.streak} day streak</span>}
+               Total: <span className="font-black text-ink">{reward.totalXp} XP</span>
+              {level && <span> - Level {level.level} {level.title}</span>}
+              {reward.streak > 1 && <span> -  {reward.streak} day streak</span>}
             </p>
 
             {newBadges.length > 0 && (
@@ -139,14 +139,14 @@ export function GameResultPanel({
               disabled={submitting}
               className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-mint px-5 py-3 text-base font-black text-white shadow-pop transition hover:-translate-y-0.5 disabled:opacity-50"
             >
-              🔁 Play again
+               Play again
             </button>
           )}
           <Link
             href="/learning/games"
             className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 text-base font-black text-white shadow-pop transition hover:-translate-y-0.5"
           >
-            🎮 Back to arcade
+             Back to arcade
           </Link>
         </div>
       </div>

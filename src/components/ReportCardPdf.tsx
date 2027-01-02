@@ -23,7 +23,7 @@ export type ReportData = {
   attendance: { present: number; absent: number; late: number; excused: number };
 };
 
-/** Generates a real, downloadable PDF in the browser — no print dialog needed. */
+/** Generates a real, downloadable PDF in the browser - no print dialog needed. */
 export function ReportCardPdf({ report }: { report: ReportData }) {
   async function download() {
     const doc = new jsPDF({ unit: "mm", format: "a4" });
@@ -139,7 +139,7 @@ export function ReportCardPdf({ report }: { report: ReportData }) {
 
   return (
     <Button type="button" tone="grape" onClick={download}>
-      📄 Download report card PDF
+       Download report card PDF
     </Button>
   );
 }

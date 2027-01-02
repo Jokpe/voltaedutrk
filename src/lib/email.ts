@@ -2,8 +2,8 @@
  * Tiny, dependency-free email sender.
  *
  * Two providers are supported:
- *   1. Resend  — set RESEND_API_KEY (and optionally MAIL_FROM).
- *   2. A custom HTTPS webhook — set EMAIL_WEBHOOK_URL (and optionally
+ *   1. Resend  - set RESEND_API_KEY (and optionally MAIL_FROM).
+ *   2. A custom HTTPS webhook - set EMAIL_WEBHOOK_URL (and optionally
  *      EMAIL_WEBHOOK_TOKEN). The webhook receives JSON:
  *      { to, from, subject, text, html }.
  *

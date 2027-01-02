@@ -76,7 +76,7 @@ export function transferStatusLabel(transfer: {
   totalStages: number;
 }): string {
   return isScheduledTransfer(transfer)
-    ? "Approved · awaiting term start"
+    ? "Approved - awaiting term start"
     : TRANSFER_STATUS_LABEL[transfer.status];
 }
 
@@ -111,7 +111,7 @@ function schoolStage(school: TransferSchool, side: ApprovalSide): Omit<StagePlan
     level: "SCHOOL",
     side,
     scopeId: school.id,
-    title: `${school.name} — Headteacher (${sidePhrase(side)})`,
+    title: `${school.name} - Headteacher (${sidePhrase(side)})`,
   };
 }
 
@@ -126,7 +126,7 @@ function areaStage(
     level,
     side,
     scopeId: id,
-    title: `${label} — ${AREA_TITLE[level]} (${sidePhrase(side)})`,
+    title: `${label} - ${AREA_TITLE[level]} (${sidePhrase(side)})`,
   };
 }
 
@@ -135,10 +135,10 @@ function areaStage(
  * then the releasing school, then every crossed supervisory level, with both
  * sides signing and the lowest common authority giving the final approval.
  *
- * Same circuit          → both schools + Circuit Admin
- * Same district         → both schools + both circuits + District Admin
- * Same region           → both schools + both circuits + both districts + Region Admin
- * Cross-region          → all of the above for both regions + Super Admin
+ * Same circuit          - both schools + Circuit Admin
+ * Same district         - both schools + both circuits + District Admin
+ * Same region           - both schools + both circuits + both districts + Region Admin
+ * Cross-region          - all of the above for both regions + Super Admin
  */
 export function buildApprovalPlan(from: TransferSchool, to: TransferSchool): StagePlan[] {
   const stages: Omit<StagePlan, "stage">[] = [schoolStage(to, "TO"), schoolStage(from, "FROM")];
@@ -184,7 +184,7 @@ export function buildApprovalPlan(from: TransferSchool, to: TransferSchool): Sta
           level: "NATIONAL",
           side: "BOTH",
           scopeId: null,
-          title: "Developer / Super Admin — final national approval",
+          title: "Developer / Super Admin - final national approval",
         }
       );
     }
@@ -289,11 +289,11 @@ export function makeAdmissionNumber(prefix: string, year: number, value: number)
 export const TRANSFER_REASON_MAX = 600;
 
 export function describeMove(from: TransferSchool, to: TransferSchool): string {
-  if (from.id === to.id) return "Same school — use the promotion tool instead.";
-  if (from.regionId !== to.regionId) return "Cross-region transfer · both regions + national approval";
-  if (from.districtId !== to.districtId) return "Cross-district transfer · both districts + region approval";
-  if (from.circuitId !== to.circuitId) return "Cross-circuit transfer · both circuits + district approval";
-  return "Same-circuit transfer · circuit supervisor approval";
+  if (from.id === to.id) return "Same school - use the promotion tool instead.";
+  if (from.regionId !== to.regionId) return "Cross-region transfer - both regions + national approval";
+  if (from.districtId !== to.districtId) return "Cross-district transfer - both districts + region approval";
+  if (from.circuitId !== to.circuitId) return "Cross-circuit transfer - both circuits + district approval";
+  return "Same-circuit transfer - circuit supervisor approval";
 }
 
 export type StoredApproval = {

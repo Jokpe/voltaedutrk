@@ -62,7 +62,7 @@ export default async function AssignmentsPage() {
   return (
     <>
       <PageHeader
-        emoji="📌"
+        emoji=""
         title="Assignments"
         subtitle={staffView ? "Set work and grade submissions." : "Your classwork and homework."}
         action={<AreaBadge compact />}
@@ -70,7 +70,7 @@ export default async function AssignmentsPage() {
 
       {staffView && classIds.length > 0 && (
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink">➕ Give an assignment</h2>
+          <h2 className="text-xl font-black text-ink">+ Give an assignment</h2>
           <form action={createAssignment} className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Title" htmlFor="assignment-title">
               <input id="assignment-title" name="title" required minLength={3} placeholder="e.g. My Family Drawing" className={inputClass} />
@@ -90,10 +90,10 @@ export default async function AssignmentsPage() {
             </Field>
             <div className="sm:col-span-2">
               <label className={labelClass} htmlFor="assignment-description">Instructions</label>
-              <textarea id="assignment-description" name="description" rows={3} className={inputClass} placeholder="Tell the learners what to do…" />
+              <textarea id="assignment-description" name="description" rows={3} className={inputClass} placeholder="Tell the learners what to do..." />
             </div>
             <div className="sm:col-span-2">
-              <Button type="submit" tone="grape" className="w-full text-lg">📌 Post assignment</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg"> Post assignment</Button>
             </div>
           </form>
         </Card>
@@ -104,7 +104,7 @@ export default async function AssignmentsPage() {
           {staffView ? "Assignments in your area" : "My assignments"} ({assignments.length})
         </h2>
         {assignments.length === 0 ? (
-          <EmptyState emoji="📌" message="No assignments yet." />
+          <EmptyState emoji="" message="No assignments yet." />
         ) : (
           <div className="space-y-4">
             {assignments.map((assignment) => (
@@ -115,9 +115,9 @@ export default async function AssignmentsPage() {
                       {assignment.subject.emoji} {assignment.title}
                     </h3>
                     <p className="mt-1 text-sm font-semibold text-ink/60">
-                      {assignment.class.name} · due {new Date(assignment.dueDate).toLocaleDateString("en-GB", {
+                      {assignment.class.name} - due {new Date(assignment.dueDate).toLocaleDateString("en-GB", {
                         day: "numeric", month: "short", year: "numeric",
-                      })} · {assignment.teacher.emoji} {assignment.teacher.name}
+                      })} - {assignment.teacher.emoji} {assignment.teacher.name}
                     </p>
                     {assignment.description && (
                       <p className="mt-3 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-ink/75">
@@ -141,11 +141,11 @@ export default async function AssignmentsPage() {
                         rows={3}
                         defaultValue={assignment.submissions[0]?.content ?? ""}
                         className={inputClass}
-                        placeholder="Write your answer here…"
+                        placeholder="Write your answer here..."
                       />
                     </Field>
                     <Button type="submit" tone="mint">
-                      {assignment.submissions.length ? "✏️ Update" : "📤 Submit"}
+                      {assignment.submissions.length ? " Update" : " Submit"}
                     </Button>
                     <input type="hidden" name="assignmentId" value={assignment.id} />
                   </form>
@@ -182,7 +182,7 @@ export default async function AssignmentsPage() {
         )}
         <p className="mt-4">
           <Alert kind="info">
-            🔒 Teachers only see assignments for classes they teach. Learners only see their own class and submissions.
+             Teachers only see assignments for classes they teach. Learners only see their own class and submissions.
           </Alert>
         </p>
       </section>

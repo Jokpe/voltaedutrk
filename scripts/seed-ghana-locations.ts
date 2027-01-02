@@ -13,8 +13,8 @@ async function main() {
   const expected = ghanaLocationTotals();
   console.log(
     `Ensuring ${expected.regions} regions, ${expected.districts} districts, ` +
-      `${expected.circuits} circuits (Circuit 1–5 per district) and ` +
-      `${expected.schools} schools (Jokpe School Complex1–5 per circuit)...`,
+      `${expected.circuits} circuits (Circuit 1-5 per district) and ` +
+      `${expected.schools} schools (Jokpe School Complex1-5 per circuit)...`,
   );
   await ensureGhanaLocations(prisma);
 

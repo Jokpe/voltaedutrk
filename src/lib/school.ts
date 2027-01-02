@@ -42,14 +42,14 @@ export function classLabel(name: string, level?: string | null): string {
   return cleanName;
 }
 
-/** KG1 → KG2 → Basic 1…6 → JHS1…3 → SHS1…3 → graduation. */
+/** KG1 - KG2 - Basic 1...6 - JHS1...3 - SHS1...3 - graduation. */
 export function nextLevel(level: string): ClassLevel | null {
   const index = CLASS_LEVELS.indexOf(level.trim() as ClassLevel);
   if (index < 0 || index === CLASS_LEVELS.length - 1) return null;
   return CLASS_LEVELS[index + 1];
 }
 
-/** Only the immediate next level is a promotion — no skipping SHS 1 → SHS 3. */
+/** Only the immediate next level is a promotion - no skipping SHS 1 - SHS 3. */
 export function isPromotion(from: string, to: string): boolean {
   return nextLevel(from.trim()) === to.trim();
 }

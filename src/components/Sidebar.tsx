@@ -56,7 +56,7 @@ export function Sidebar({
   const footer = (
     <div className="border-t-2 border-ink/10 bg-white/60 p-3">
       <div className="rounded-2xl bg-mint/20 px-3 py-2 text-center text-[11px] font-black text-ink/70">
-        📍 {area}
+         {area}
       </div>
       <div className="mt-2 flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-pop">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-sunshine text-xl">{user.emoji}</span>
@@ -69,7 +69,7 @@ export function Sidebar({
         onClick={() => signOut({ callbackUrl: "/" })}
         className="mt-2 w-full rounded-xl border-2 border-ink/10 px-3 py-2 text-xs font-black text-ink/70 transition hover:border-bubblegum hover:bg-bubblegum/10 hover:text-ink"
       >
-        🚪 Log out
+         Log out
       </button>
     </div>
   );
@@ -85,7 +85,7 @@ export function Sidebar({
           aria-label="Open menu"
           className="grid h-11 w-11 place-items-center rounded-2xl bg-sunshine text-xl shadow-pop"
         >
-          ☰
+          
         </button>
       </div>
 
@@ -100,7 +100,7 @@ export function Sidebar({
                 aria-label="Close menu"
                 className="grid h-10 w-10 place-items-center rounded-xl bg-white text-lg shadow-pop"
               >
-                ✕
+                
               </button>
             </div>
             {nav}

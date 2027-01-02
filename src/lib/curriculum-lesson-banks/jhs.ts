@@ -1,14 +1,14 @@
-/** GES NaCCA Junior High School (JHS 1–3) lesson seeds. */
+/** GES NaCCA Junior High School (JHS 1-3) lesson seeds. */
 
 import type { LessonBank } from "@/lib/curriculum-lesson-types";
 
 export const JHS_LESSONS: LessonBank = [
-  /* ── English ──────────────────────────────────────────────────────────── */
+  /* -- English ------------------------------------------------------------ */
   {
     slug: "english-oral-language",
     subject: "ENGLISH",
     title: "Debate, Discuss & Perform",
-    emoji: "🎤",
+    emoji: "",
     strand: "Oral Language, Debate & Drama",
     summary: "Argue a point with evidence, listen actively and perform a short drama.",
     objectives: ["Present a reasoned argument for or against a motion.", "Respond respectfully to another speaker's point."],
@@ -42,7 +42,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "english-vocabulary",
     subject: "ENGLISH",
     title: "Advanced Vocabulary & Comprehension",
-    emoji: "📖",
+    emoji: "",
     strand: "Vocabulary, Literary Devices & Reading",
     summary: "Interpret figurative language, infer themes and analyse an informative text.",
     objectives: ["Identify similes, metaphors and personification.", "Summarise and evaluate a short passage."],
@@ -66,9 +66,9 @@ export const JHS_LESSONS: LessonBank = [
     },
     quiz: [
       ["Which sentence is a simile?", "She ran like the wind.", "She is the wind.", "The wind whispered.", "She ran quickly.", "'Like' makes it a simile."],
-      ["'The moon was a silver coin' is a…", "Metaphor", "Simile", "Question", "Fact", "It directly calls the moon a coin without 'like' or 'as'."],
-      ["'The drums called us home' uses…", "Personification", "Alliteration", "Hyperbole", "Rhyme", "Drums cannot literally call; human action is given to them."],
-      ["Which statement is an opinion?", "Lake Volta is in Ghana.", "Kente is beautiful.", "Ghana has 16 regions.", "Water boils at 100°C at sea level.", "'Beautiful' expresses a personal judgement."],
+      ["'The moon was a silver coin' is a...", "Metaphor", "Simile", "Question", "Fact", "It directly calls the moon a coin without 'like' or 'as'."],
+      ["'The drums called us home' uses...", "Personification", "Alliteration", "Hyperbole", "Rhyme", "Drums cannot literally call; human action is given to them."],
+      ["Which statement is an opinion?", "Lake Volta is in Ghana.", "Kente is beautiful.", "Ghana has 16 regions.", "Water boils at 100 degC at sea level.", "'Beautiful' expresses a personal judgement."],
       ["What is the main purpose of a newspaper report?", "To inform readers about events", "To tell a fairy tale", "To sell sweets", "To teach multiplication", "Reports present facts about what happened."],
     ],
   },
@@ -76,7 +76,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "english-writing",
     subject: "ENGLISH",
     title: "Essays, Reports & Editing",
-    emoji: "✍️",
+    emoji: "",
     strand: "Writing, Style & Mechanics",
     summary: "Plan and write a clear essay or report, then revise for grammar and punctuation.",
     objectives: ["Write a structured essay with thesis, body and conclusion.", "Use active voice, correct tenses and punctuation."],
@@ -89,10 +89,10 @@ export const JHS_LESSONS: LessonBank = [
       {
         heading: "Revise and edit",
         body: "Revise for content and organisation; edit for grammar, spelling and punctuation. Prefer active voice: 'The students planted trees' rather than 'Trees were planted by the students'.",
-        points: ["Check subject–verb agreement: 'The boy goes', 'The boys go'.", "Use semicolons and colons correctly where appropriate."],
+        points: ["Check subject-verb agreement: 'The boy goes', 'The boys go'.", "Use semicolons and colons correctly where appropriate."],
       },
     ],
-    keyTerms: [["Thesis", "The main claim or idea of an essay."], ["Active voice", "The subject performs the action."], ["Subject–verb agreement", "Matching verb form to singular or plural subject."]],
+    keyTerms: [["Thesis", "The main claim or idea of an essay."], ["Active voice", "The subject performs the action."], ["Subject-verb agreement", "Matching verb form to singular or plural subject."]],
     activity: {
       title: "Peer editing workshop",
       materials: "A draft paragraph from each learner.",
@@ -107,58 +107,58 @@ export const JHS_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Mathematics ──────────────────────────────────────────────────────── */
+  /* -- Mathematics -------------------------------------------------------- */
   {
     slug: "maths-numbers",
     subject: "MATHS",
     title: "Number Systems, Indices & Bases",
-    emoji: "🔢",
+    emoji: "",
     strand: "Number & Numeration",
     summary: "Master indices, standard form, surds, number bases and sets.",
     objectives: ["Apply index laws and write numbers in standard form.", "Convert between base ten and other number bases."],
     notes: [
       {
         heading: "Indices and standard form",
-        body: "Index laws: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁰ = 1; a⁻ⁿ = 1/aⁿ. Standard form is A × 10ⁿ with 1 ≤ A < 10.",
-        points: ["0.00045 = 4.5 × 10⁻⁴.", "Prime factor decomposition helps find HCF and LCM."],
+        body: "Index laws: a^m x a^n = a^m^+^n; a^m / a^n = a^m^-^n; (a^m)^n = a^m^n; a^0 = 1; a^-^n = 1/a^n. Standard form is A x 10^n with 1 <= A < 10.",
+        points: ["0.00045 = 4.5 x 10^-^4.", "Prime factor decomposition helps find HCF and LCM."],
       },
       {
         heading: "Number bases and sets",
-        body: "In base 5, place values are 5², 5¹, 5⁰. So 234₅ = 2×25 + 3×5 + 4 = 69₁₀. Sets use union (∪), intersection (∩) and complements (A').",
+        body: "In base 5, place values are 5^2, 5^1, 5^0. So 234_5 = 2x25 + 3x5 + 4 = 69_1_0. Sets use union ( union ), intersection ( intersect ) and complements (A').",
         points: ["Always state the base as a subscript."],
       },
     ],
-    keyTerms: [["Index (power)", "How many times a base is multiplied by itself."], ["Standard form", "A × 10ⁿ where 1 ≤ A < 10."], ["Intersection", "Elements common to two sets."]],
+    keyTerms: [["Index (power)", "How many times a base is multiplied by itself."], ["Standard form", "A x 10^n where 1 <= A < 10."], ["Intersection", "Elements common to two sets."]],
     activity: {
       title: "Base-five exchange",
       materials: "Bottle tops grouped in 1s, 5s and 25s.",
       steps: ["Represent 38 in base ten using groups of 25, 5 and 1.", "Write the base-five numeral.", "Swap with a partner and check each other's conversion."],
     },
     quiz: [
-      ["Write 0.00072 in standard form.", "7.2 × 10⁻⁴", "72 × 10⁻⁵", "7.2 × 10⁴", "0.72 × 10⁻³", "Move the decimal four places right to get 7.2."],
-      ["Simplify 2⁴ × 2³.", "2⁷", "2¹²", "4⁷", "2¹", "Add the indices when multiplying."],
-      ["Convert 213₅ to base ten.", "58", "53", "213", "68", "(2 × 25) + (1 × 5) + 3 = 58."],
-      ["What is a⁻² in positive index form?", "1/a²", "−2a", "a²", "2/a", "A negative index means reciprocal."],
-      ["If A = {2, 4, 6} and B = {4, 6, 8}, what is A ∩ B?", "{4, 6}", "{2, 8}", "{2, 4, 6, 8}", "{2}", "Intersection keeps elements in both sets."],
+      ["Write 0.00072 in standard form.", "7.2 x 10^-^4", "72 x 10^-^5", "7.2 x 10^4", "0.72 x 10^-^3", "Move the decimal four places right to get 7.2."],
+      ["Simplify 2^4 x 2^3.", "2^7", "2^1^2", "4^7", "2^1", "Add the indices when multiplying."],
+      ["Convert 213_5 to base ten.", "58", "53", "213", "68", "(2 x 25) + (1 x 5) + 3 = 58."],
+      ["What is a^-^2 in positive index form?", "1/a^2", "-2a", "a^2", "2/a", "A negative index means reciprocal."],
+      ["If A = {2, 4, 6} and B = {4, 6, 8}, what is A  intersect  B?", "{4, 6}", "{2, 8}", "{2, 4, 6, 8}", "{2}", "Intersection keeps elements in both sets."],
     ],
   },
   {
     slug: "maths-operations",
     subject: "MATHS",
     title: "Algebra, Ratio & Probability",
-    emoji: "➕",
+    emoji: "+",
     strand: "Algebra, Operations & Probability",
     summary: "Solve equations and inequalities, work with percentages and calculate probability.",
     objectives: ["Solve linear equations and expand/factorise expressions.", "Compute simple and compound percentages and probabilities."],
     notes: [
       {
         heading: "Algebraic manipulation",
-        body: "Do the same operation to both sides of an equation. Expand brackets with the distributive law: (x + 2)(x + 3) = x² + 5x + 6. Factorising reverses expansion.",
+        body: "Do the same operation to both sides of an equation. Expand brackets with the distributive law: (x + 2)(x + 3) = x^2 + 5x + 6. Factorising reverses expansion.",
         points: ["Check your solution by substituting it back."],
       },
       {
         heading: "Ratio, percentage and probability",
-        body: "Share an amount in a ratio by adding the parts and dividing the total. Percentage change = (change ÷ original) × 100%. Probability = favourable outcomes ÷ total possible outcomes (0 ≤ P ≤ 1).",
+        body: "Share an amount in a ratio by adding the parts and dividing the total. Percentage change = (change / original) x 100%. Probability = favourable outcomes / total possible outcomes (0 <= P <= 1).",
         points: ["'At random' means every outcome is equally likely."],
       },
     ],
@@ -169,10 +169,10 @@ export const JHS_LESSONS: LessonBank = [
       steps: ["Predict the probability of landing on red.", "Spin 40 times and record results in a tally table.", "Compare experimental results with the theoretical probability."],
     },
     quiz: [
-      ["Solve 3x − 7 = 14.", "x = 7", "x = 5", "x = 9", "x = 21", "Add 7 to get 3x = 21, then divide by 3."],
-      ["Expand (x + 4)(x + 2).", "x² + 6x + 8", "x² + 8x + 6", "x² + 6x + 6", "2x² + 6x + 8", "x² + 2x + 4x + 8 = x² + 6x + 8."],
-      ["Share GH₵ 120 in the ratio 2 : 3. Larger share?", "GH₵ 72", "GH₵ 48", "GH₵ 60", "GH₵ 80", "5 parts; each part GH₵ 24; 3 × 24 = GH₵ 72."],
-      ["A GH₵ 200 item is reduced to GH₵ 170. Percentage decrease?", "15%", "30%", "17%", "85%", "30/200 × 100 = 15%."],
+      ["Solve 3x - 7 = 14.", "x = 7", "x = 5", "x = 9", "x = 21", "Add 7 to get 3x = 21, then divide by 3."],
+      ["Expand (x + 4)(x + 2).", "x^2 + 6x + 8", "x^2 + 8x + 6", "x^2 + 6x + 6", "2x^2 + 6x + 8", "x^2 + 2x + 4x + 8 = x^2 + 6x + 8."],
+      ["Share GHGHS  120 in the ratio 2 : 3. Larger share?", "GHGHS  72", "GHGHS  48", "GHGHS  60", "GHGHS  80", "5 parts; each part GHGHS  24; 3 x 24 = GHGHS  72."],
+      ["A GHGHS  200 item is reduced to GHGHS  170. Percentage decrease?", "15%", "30%", "17%", "85%", "30/200 x 100 = 15%."],
       ["A fair die is rolled. Probability of a prime number (2, 3, 5)?", "1/2", "1/3", "2/3", "1/6", "3 prime faces out of 6 = 3/6 = 1/2."],
     ],
   },
@@ -180,19 +180,19 @@ export const JHS_LESSONS: LessonBank = [
     slug: "maths-shapes-measure",
     subject: "MATHS",
     title: "Mensuration, Geometry & Statistics",
-    emoji: "📐",
+    emoji: "",
     strand: "Geometry, Mensuration & Statistics",
     summary: "Apply Pythagoras, circle and solid formulas, bearings and data analysis.",
     objectives: ["Calculate circumference, area and volume of common shapes.", "Interpret mean, median, mode and pie charts."],
     notes: [
       {
         heading: "Key formulas",
-        body: "Circle: C = 2πr, A = πr². Cylinder: V = πr²h. Pythagoras (right triangles): c² = a² + b². Sum of interior angles of an n-gon = (n − 2) × 180°.",
-        points: ["Angles at the centre = 2 × angle at the circumference (same arc).", "Bearings are measured clockwise from North and written with three digits, e.g. 045°."],
+        body: "Circle: C = 2pir, A = pir^2. Cylinder: V = pir^2h. Pythagoras (right triangles): c^2 = a^2 + b^2. Sum of interior angles of an n-gon = (n - 2) x 180 deg.",
+        points: ["Angles at the centre = 2 x angle at the circumference (same arc).", "Bearings are measured clockwise from North and written with three digits, e.g. 045 deg."],
       },
       {
         heading: "Statistics",
-        body: "Mean = total ÷ count; median = middle value after ordering; mode = most frequent value; range = highest − lowest. Pie chart sectors represent fractions of 360°.",
+        body: "Mean = total / count; median = middle value after ordering; mode = most frequent value; range = highest - lowest. Pie chart sectors represent fractions of 360 deg.",
         points: ["Check whether outliers distort the mean."],
       },
     ],
@@ -203,20 +203,20 @@ export const JHS_LESSONS: LessonBank = [
       steps: ["Record how classmates travel to school.", "Calculate angles for each sector of a pie chart.", "Draw the pie chart and write two conclusions."],
     },
     quiz: [
-      ["Find the hypotenuse of a right triangle with legs 9 cm and 12 cm.", "15 cm", "21 cm", "13 cm", "18 cm", "√(81 + 144) = √225 = 15 cm."],
-      ["Area of a circle with radius 7 cm (π = 22/7)?", "154 cm²", "44 cm²", "49 cm²", "308 cm²", "22/7 × 7 × 7 = 154 cm²."],
-      ["Sum of interior angles of a hexagon (6 sides)?", "720°", "540°", "360°", "900°", "(6 − 2) × 180 = 720°."],
-      ["Find the median of 3, 9, 4, 7, 12.", "7", "4", "9", "35", "Ordered: 3, 4, 7, 9, 12 → middle is 7."],
-      ["A bearing of 090° points…", "Due East", "Due North", "Due West", "Due South", "Bearings are clockwise from North; 90° is East."],
+      ["Find the hypotenuse of a right triangle with legs 9 cm and 12 cm.", "15 cm", "21 cm", "13 cm", "18 cm", "sqrt(81 + 144) = sqrt225 = 15 cm."],
+      ["Area of a circle with radius 7 cm (pi = 22/7)?", "154 cm^2", "44 cm^2", "49 cm^2", "308 cm^2", "22/7 x 7 x 7 = 154 cm^2."],
+      ["Sum of interior angles of a hexagon (6 sides)?", "720 deg", "540 deg", "360 deg", "900 deg", "(6 - 2) x 180 = 720 deg."],
+      ["Find the median of 3, 9, 4, 7, 12.", "7", "4", "9", "35", "Ordered: 3, 4, 7, 9, 12 - middle is 7."],
+      ["A bearing of 090 deg points...", "Due East", "Due North", "Due West", "Due South", "Bearings are clockwise from North; 90 deg is East."],
     ],
   },
 
-  /* ── Science ──────────────────────────────────────────────────────────── */
+  /* -- Science ------------------------------------------------------------ */
   {
     slug: "science-living-things",
     subject: "SCIENCE",
     title: "Cells, Systems & Reproduction",
-    emoji: "🧬",
+    emoji: "",
     strand: "Biology & Human Health",
     summary: "Study cells, body systems, plant reproduction and disease prevention.",
     objectives: ["Compare plant and animal cells.", "Explain how body systems work together and how diseases are prevented."],
@@ -250,20 +250,20 @@ export const JHS_LESSONS: LessonBank = [
     slug: "science-matter-energy",
     subject: "SCIENCE",
     title: "Atoms, Forces, Waves & Electricity",
-    emoji: "⚡",
+    emoji: "",
     strand: "Chemistry & Physics",
     summary: "Explore atomic structure, chemical reactions, forces, waves and electric circuits.",
     objectives: ["Describe atoms, elements, compounds and mixtures.", "Explain series/parallel circuits and energy transformations."],
     notes: [
       {
         heading: "Matter and chemical change",
-        body: "Atoms have protons (+) and neutrons in the nucleus, with electrons (−) orbiting. Elements contain one type of atom; compounds join elements chemically; mixtures can be separated physically (filtration, evaporation, magnetism).",
+        body: "Atoms have protons (+) and neutrons in the nucleus, with electrons (-) orbiting. Elements contain one type of atom; compounds join elements chemically; mixtures can be separated physically (filtration, evaporation, magnetism).",
         points: ["Acids have pH < 7, alkalis pH > 7, neutral pH = 7.", "Burning and rusting are chemical changes; melting is physical."],
       },
       {
         heading: "Forces, waves and circuits",
         body: "Newton's laws describe motion; friction opposes movement. Light and sound are waves; sound needs a medium, light travels through a vacuum. In series circuits current is the same everywhere; in parallel circuits each branch has its own path.",
-        points: ["Ohm's law: V = I × R.", "Energy cannot be created or destroyed, only transformed."],
+        points: ["Ohm's law: V = I x R.", "Energy cannot be created or destroyed, only transformed."],
       },
     ],
     keyTerms: [["Element", "A substance made of one kind of atom."], ["Compound", "Substances chemically joined together."], ["Voltage", "Electrical 'push' that drives current, measured in volts."]],
@@ -276,7 +276,7 @@ export const JHS_LESSONS: LessonBank = [
       ["Which particle has a negative charge?", "Electron", "Proton", "Neutron", "Nucleus", "Electrons carry a negative charge."],
       ["Which method separates sand from salt water?", "Filtration", "Magnetism", "Distillation of air", "Freezing", "Sand is insoluble and stays in the filter paper."],
       ["What is the pH of a neutral solution?", "7", "0", "14", "1", "pH 7 is neutral; below 7 acidic, above 7 alkaline."],
-      ["In a series circuit with two bulbs, if one bulb breaks…", "Both go out", "The other stays lit", "Voltage doubles", "Current stops only at the broken bulb", "A break opens the only path."],
+      ["In a series circuit with two bulbs, if one bulb breaks...", "Both go out", "The other stays lit", "Voltage doubles", "Current stops only at the broken bulb", "A break opens the only path."],
       ["Which wave can travel through empty space?", "Light", "Sound", "Water wave", "Seismic wave", "Light is an electromagnetic wave needing no medium."],
     ],
   },
@@ -284,7 +284,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "science-earth-environment",
     subject: "SCIENCE",
     title: "Earth, Climate & Sustainable Living",
-    emoji: "🌍",
+    emoji: "",
     strand: "Earth Science, Climate Change & Environment",
     summary: "Understand plate tectonics, climate, natural resources and environmental protection.",
     objectives: ["Explain weather vs climate and the greenhouse effect.", "Propose sustainable practices for school and community."],
@@ -310,7 +310,7 @@ export const JHS_LESSONS: LessonBank = [
       ["Which is a renewable energy source?", "Solar power", "Coal", "Petroleum", "Natural gas", "Sunlight is naturally replenished."],
       ["What is climate?", "Average weather over many years", "Today's temperature only", "A single rainstorm", "Wind direction right now", "Climate describes long-term patterns."],
       ["What mainly causes earthquakes?", "Movement of tectonic plates", "Heavy rain only", "Strong wind", "Planting trees", "Plate boundaries are where most quakes occur."],
-      ["Which gas is a major greenhouse gas?", "Carbon dioxide", "Oxygen", "Nitrogen", "Helium", "CO₂ traps heat in the atmosphere."],
+      ["Which gas is a major greenhouse gas?", "Carbon dioxide", "Oxygen", "Nitrogen", "Helium", "CO_2 traps heat in the atmosphere."],
       ["Why segregate waste?", "To make recycling and safe disposal easier", "To make it heavier", "To hide litter", "To increase smoke", "Sorting separates recyclables and organic waste."],
     ],
   },
@@ -318,7 +318,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "science-agric-tech",
     subject: "SCIENCE",
     title: "Agriculture, Technical Drawing & Design",
-    emoji: "🛠️",
+    emoji: "",
     strand: "Agricultural Science, Technical Drawing & Technology",
     summary: "Connect crop and animal production with technical drawing, tools and design.",
     objectives: ["Explain soil management, crop rotation and animal husbandry.", "Interpret orthographic projections and safe workshop practice."],
@@ -331,7 +331,7 @@ export const JHS_LESSONS: LessonBank = [
       {
         heading: "Technical drawing and design",
         body: "Orthographic projection shows an object from front, top and side views. First-angle projection (common in Ghanaian technical drawing) places the top view below the front view and the right-side view on the left.",
-        points: ["Use correct line types: thick continuous outlines, thin dimension lines, dashed hidden lines.", "Follow the design cycle: investigate → design → make → evaluate."],
+        points: ["Use correct line types: thick continuous outlines, thin dimension lines, dashed hidden lines.", "Follow the design cycle: investigate - design - make - evaluate."],
       },
     ],
     keyTerms: [["Legume", "A plant such as beans that fixes nitrogen in soil."], ["Orthographic projection", "Views of an object on perpendicular planes."], ["Contour ploughing", "Ploughing along the curve of a slope to reduce erosion."]],
@@ -349,12 +349,12 @@ export const JHS_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── History ──────────────────────────────────────────────────────────── */
+  /* -- History ------------------------------------------------------------ */
   {
     slug: "history-people-community",
     subject: "HISTORY",
     title: "Historical enquiry & Local Studies",
-    emoji: "🔎",
+    emoji: "",
     strand: "Historical Skills & Local History",
     summary: "Evaluate evidence, detect bias and write a supported local history account.",
     objectives: ["Assess reliability and bias in sources.", "Construct a short evidence-based account of a local topic."],
@@ -388,7 +388,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "history-ghana",
     subject: "HISTORY",
     title: "Ghana's Political History & Constitutions",
-    emoji: "🇬🇭",
+    emoji: "",
     strand: "National History, Governance & Constitutions",
     summary: "Trace political change from colonial rule to the Fourth Republic.",
     objectives: ["Sequence major constitutional milestones.", "Explain the roles of the three arms of government."],
@@ -422,7 +422,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "history-heroes-culture",
     subject: "HISTORY",
     title: "Heroes, Resistance & Cultural Identity",
-    emoji: "🏛️",
+    emoji: "",
     strand: "Resistance History, Heroes & National Culture",
     summary: "Examine anti-colonial resistance, national heroes and the role of culture in identity.",
     objectives: ["Compare contributions of Ghanaian heroes and heroines.", "Discuss how cultural symbols express national identity."],
@@ -453,12 +453,12 @@ export const JHS_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Social Studies ───────────────────────────────────────────────────── */
+  /* -- Social Studies ----------------------------------------------------- */
   {
     slug: "social-my-environment",
     subject: "SOCIAL_STUDIES",
     title: "Economy, Work & Sustainable Development",
-    emoji: "🏫",
+    emoji: "",
     strand: "Economics, Production & Development",
     summary: "Examine Ghana's sectors, trade, employment and responsible use of resources.",
     objectives: ["Distinguish primary, secondary and tertiary economic activities.", "Explain how communities balance development and conservation."],
@@ -492,14 +492,14 @@ export const JHS_LESSONS: LessonBank = [
     slug: "social-ghana-map",
     subject: "SOCIAL_STUDIES",
     title: "Regional Geography & Map Interpretation",
-    emoji: "🗺️",
+    emoji: "",
     strand: "Location, Map Scale & Ghana's Regions",
     summary: "Interpret topographic symbols, scale and grid references across Ghana's 16 regions.",
     objectives: ["Calculate real distances using a map scale.", "Locate all 16 regions and describe their relative positions."],
     notes: [
       {
         heading: "Scale and grid references",
-        body: "A linear scale (e.g. 0—10—20 km) converts map centimetres to real kilometres. A four-figure grid reference (e.g. 24 37) identifies a square; six-figure references pinpoint smaller areas.",
+        body: "A linear scale (e.g. 0-10-20 km) converts map centimetres to real kilometres. A four-figure grid reference (e.g. 24 37) identifies a square; six-figure references pinpoint smaller areas.",
         points: ["North is usually at the top; bearings use three digits from North clockwise."],
       },
       {
@@ -526,7 +526,7 @@ export const JHS_LESSONS: LessonBank = [
     slug: "social-citizenship-safety",
     subject: "SOCIAL_STUDIES",
     title: "Human Rights, Law & Civic Participation",
-    emoji: "⚖️",
+    emoji: "",
     strand: "Citizenship, Human Rights & Governance",
     summary: "Explore the 1992 Constitution, rights and duties, and active citizenship.",
     objectives: ["Explain fundamental rights and the limits that protect others.", "Describe peaceful, lawful ways to participate in community life."],
@@ -557,12 +557,12 @@ export const JHS_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Computing ────────────────────────────────────────────────────────── */
+  /* -- Computing ---------------------------------------------------------- */
   {
     slug: "computing-tools",
     subject: "COMPUTING",
     title: "Systems, Networks & Data",
-    emoji: "💻",
+    emoji: "",
     strand: "ICT Systems, Networking & Data Management",
     summary: "Understand hardware/software, networks, the internet and responsible data handling.",
     objectives: ["Describe LAN, WAN and internet basics.", "Organise and protect data with appropriate tools."],
@@ -570,7 +570,7 @@ export const JHS_LESSONS: LessonBank = [
       {
         heading: "Hardware, software and networks",
         body: "System software (operating system) manages hardware; application software helps users complete tasks. A LAN connects devices in one area (e.g. a school lab); a WAN connects across large distances; the internet is a global network of networks.",
-        points: ["A router connects a local network to the internet.", "Cloud storage keeps copies on remote servers — protect access with strong credentials."],
+        points: ["A router connects a local network to the internet.", "Cloud storage keeps copies on remote servers - protect access with strong credentials."],
       },
       {
         heading: "Data and privacy",
@@ -578,7 +578,7 @@ export const JHS_LESSONS: LessonBank = [
         points: ["Verify online information before sharing or citing it."],
       },
     ],
-    keyTerms: [["LAN", "Local Area Network — devices in a small area."], ["Router", "Device that forwards data between networks."], ["Operating system", "System software that manages a computer."]],
+    keyTerms: [["LAN", "Local Area Network - devices in a small area."], ["Router", "Device that forwards data between networks."], ["Operating system", "System software that manages a computer."]],
     activity: {
       title: "Diagram a school network",
       materials: "Paper and markers.",
@@ -589,14 +589,14 @@ export const JHS_LESSONS: LessonBank = [
       ["What does LAN stand for?", "Local Area Network", "Long Area Network", "Learning App Network", "Large Access Node", "A LAN links devices within a limited area."],
       ["Which device connects a school network to the internet?", "Router", "Keyboard", "Printer", "Monitor", "A router forwards data between networks."],
       ["Which data practice respects privacy?", "Collect only necessary data and keep it secure", "Share everyone's phone numbers publicly", "Guess passwords", "Post private photos without asking", "Data minimisation and consent protect people."],
-      ["Before citing an online fact, you should…", "Check the source's reliability", "Copy the first result blindly", "Change the numbers", "Skip the reference", "Verification prevents spreading misinformation."],
+      ["Before citing an online fact, you should...", "Check the source's reliability", "Copy the first result blindly", "Change the numbers", "Skip the reference", "Verification prevents spreading misinformation."],
     ],
   },
   {
     slug: "computing-safety",
     subject: "COMPUTING",
     title: "Cybersecurity, Ethics & Digital Life",
-    emoji: "🔐",
+    emoji: "",
     strand: "Cybersecurity, Ethics & Digital Citizenship",
     summary: "Protect accounts and devices, respect intellectual property and manage your online reputation.",
     objectives: ["Identify common cyber threats and safe defences.", "Explain copyright, plagiarism and respectful online conduct."],
@@ -621,7 +621,7 @@ export const JHS_LESSONS: LessonBank = [
     quiz: [
       ["Which is the best defence against many malware infections?", "Keep software updated and avoid unknown downloads", "Turn off all updates", "Use the same password everywhere", "Click every pop-up", "Updates patch security holes."],
       ["What is plagiarism?", "Presenting another person's work without credit", "Quoting with a citation", "Writing your own essay", "Taking notes in class", "Giving credit avoids plagiarism."],
-      ["Multi-factor authentication adds security by…", "Requiring a second proof of identity", "Making passwords shorter", "Removing all passwords", "Slowing the internet only", "It combines something you know with something you have or are."],
+      ["Multi-factor authentication adds security by...", "Requiring a second proof of identity", "Making passwords shorter", "Removing all passwords", "Slowing the internet only", "It combines something you know with something you have or are."],
       ["What should you do if you receive an intimate or private image of someone?", "Do not forward it; tell a trusted adult", "Share it with friends", "Post it online", "Keep it to tease them", "Sharing private images harms people and may be illegal."],
       ["Which action protects your work if a device fails?", "Keeping regular backups", "Deleting all files", "Ignoring saves", "Sharing your password", "Backups allow recovery after loss or damage."],
     ],
@@ -630,14 +630,14 @@ export const JHS_LESSONS: LessonBank = [
     slug: "computing-solving",
     subject: "COMPUTING",
     title: "Algorithms, Data Structures & Programming",
-    emoji: "🧩",
+    emoji: "",
     strand: "Computational Thinking & Programming Fundamentals",
     summary: "Design algorithms with variables, loops and conditions, and reason about efficiency.",
     objectives: ["Trace and write algorithms using sequence, selection and iteration.", "Explain variables, arrays and simple sorting."],
     notes: [
       {
         heading: "Building blocks of programs",
-        body: "Variables store named values; arrays/lists hold ordered collections; conditions (IF…ELSE) choose paths; loops (FOR/WHILE) repeat steps. Every loop needs a clear stop condition.",
+        body: "Variables store named values; arrays/lists hold ordered collections; conditions (IF...ELSE) choose paths; loops (FOR/WHILE) repeat steps. Every loop needs a clear stop condition.",
         points: ["Use meaningful names like 'totalScore' instead of 'x'."],
       },
       {
@@ -649,7 +649,7 @@ export const JHS_LESSONS: LessonBank = [
     keyTerms: [["Variable", "A named storage location for a value."], ["Array", "An ordered collection of items."], ["Algorithm efficiency", "Using minimal time or steps for a task."]],
     activity: {
       title: "Bubble sort by hand",
-      materials: "Number cards 1–6 shuffled.",
+      materials: "Number cards 1-6 shuffled.",
       steps: ["Compare adjacent cards and swap if out of order.", "Repeat passes until no swaps are needed.", "Count how many comparisons were made."],
     },
     quiz: [

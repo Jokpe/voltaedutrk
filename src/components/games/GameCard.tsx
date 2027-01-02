@@ -51,7 +51,7 @@ export function GameCard({
             {emoji ?? meta.emoji}
           </motion.span>
           <span className="rounded-full border-2 border-ink/10 bg-white/80 px-3 py-1 text-[11px] font-black text-ink/70">
-            {limits.total} {game === "MEMORY_MATHS" || game === "CLASS_MEMORY" ? "pairs" : "rounds"} · {limits.maxXp} XP
+            {limits.total} {game === "MEMORY_MATHS" || game === "CLASS_MEMORY" ? "pairs" : "rounds"} - {limits.maxXp} XP
           </span>
         </div>
 
@@ -71,7 +71,7 @@ export function GameCard({
         <span
           className={`mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 ${meta.solid} ${meta.onSolid} px-4 py-2 text-base font-black shadow-pop transition group-hover:-translate-y-0.5`}
         >
-          Play now <span aria-hidden>▶</span>
+          Play now <span aria-hidden>-</span>
         </span>
       </Link>
     </motion.div>

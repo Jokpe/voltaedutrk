@@ -121,34 +121,34 @@ export default async function DashboardPage() {
 
   const learnerStats: Stat[] = [
     {
-      emoji: "⭐",
+      emoji: "",
       label: "Average mark",
-      value: average._avg.value === null ? "—" : `${average._avg.value.toFixed(1)}%`,
+      value: average._avg.value === null ? "-" : `${average._avg.value.toFixed(1)}%`,
     },
-    { emoji: "📝", label: "Results recorded", value: scoreCount },
-    { emoji: "📚", label: "Resources for you", value: resourceCount },
-    { emoji: "✅", label: "Attendance entries", value: attendanceCount },
-    { emoji: "📣", label: "Announcements", value: announcementCount },
+    { emoji: "", label: "Results recorded", value: scoreCount },
+    { emoji: "", label: "Resources for you", value: resourceCount },
+    { emoji: "", label: "Attendance entries", value: attendanceCount },
+    { emoji: "", label: "Announcements", value: announcementCount },
   ];
 
   const placeStat: Stat =
     scope.role === Role.SUPER_ADMIN
-      ? { emoji: "🌍", label: "Regions", value: regionCount }
+      ? { emoji: "", label: "Regions", value: regionCount }
       : scope.role === Role.REGION_ADMIN
-        ? { emoji: "🏙️", label: "Districts here", value: districtCount }
+        ? { emoji: "", label: "Districts here", value: districtCount }
         : scope.role === Role.DISTRICT_ADMIN
-          ? { emoji: "🧭", label: "Circuits here", value: circuitCount }
+          ? { emoji: "", label: "Circuits here", value: circuitCount }
           : scope.role === Role.CIRCUIT_ADMIN
-            ? { emoji: "🏫", label: "Schools here", value: schoolCount }
-            : { emoji: "🎒", label: "My classes", value: classCount };
+            ? { emoji: "", label: "Schools here", value: schoolCount }
+            : { emoji: "", label: "My classes", value: classCount };
 
   const staffStats: Stat[] = [
     placeStat,
-    { emoji: "👥", label: "People in scope", value: peopleCount },
-    { emoji: "📝", label: "Scores recorded", value: scoreCount },
-    { emoji: "📌", label: "Assignments", value: assignmentCount },
-    { emoji: "📚", label: "Resources", value: resourceCount },
-    { emoji: "📣", label: "Announcements", value: announcementCount },
+    { emoji: "", label: "People in scope", value: peopleCount },
+    { emoji: "", label: "Scores recorded", value: scoreCount },
+    { emoji: "", label: "Assignments", value: assignmentCount },
+    { emoji: "", label: "Resources", value: resourceCount },
+    { emoji: "", label: "Announcements", value: announcementCount },
   ];
 
   const stats = (isLearner ? learnerStats : staffStats).slice(0, 6);
@@ -158,14 +158,14 @@ export default async function DashboardPage() {
     .slice(0, 6);
 
   const chain = [
-    { role: Role.SUPER_ADMIN, label: "GES HQ", emoji: "🏛️", tone: "bg-grape text-white" },
-    { role: Role.REGION_ADMIN, label: areaChain[0]?.label ?? "Region", emoji: "🌍", tone: "bg-tangerine text-white" },
-    { role: Role.DISTRICT_ADMIN, label: areaChain[1]?.label ?? "District", emoji: "🏙️", tone: "bg-bubblegum text-white" },
-    { role: Role.CIRCUIT_ADMIN, label: areaChain[2]?.label ?? "Circuit", emoji: "🧭", tone: "bg-sky text-ink" },
-    { role: Role.SCHOOL_ADMIN, label: areaChain[3]?.label ?? "School", emoji: "🏫", tone: "bg-mint text-white" },
-    { role: Role.TEACHER, label: "Teachers", emoji: "👩‍🏫", tone: "bg-sunshine text-ink" },
-    { role: Role.STUDENT, label: "Learners", emoji: "🧒", tone: "bg-bubblegum text-white" },
-    { role: Role.PARENT, label: "Families", emoji: "👨‍👩‍👧", tone: "bg-grape text-white" },
+    { role: Role.SUPER_ADMIN, label: "GES HQ", emoji: "", tone: "bg-grape text-white" },
+    { role: Role.REGION_ADMIN, label: areaChain[0]?.label ?? "Region", emoji: "", tone: "bg-tangerine text-white" },
+    { role: Role.DISTRICT_ADMIN, label: areaChain[1]?.label ?? "District", emoji: "", tone: "bg-bubblegum text-white" },
+    { role: Role.CIRCUIT_ADMIN, label: areaChain[2]?.label ?? "Circuit", emoji: "", tone: "bg-sky text-ink" },
+    { role: Role.SCHOOL_ADMIN, label: areaChain[3]?.label ?? "School", emoji: "", tone: "bg-mint text-white" },
+    { role: Role.TEACHER, label: "Teachers", emoji: "", tone: "bg-sunshine text-ink" },
+    { role: Role.STUDENT, label: "Learners", emoji: "", tone: "bg-bubblegum text-white" },
+    { role: Role.PARENT, label: "Families", emoji: "", tone: "bg-grape text-white" },
   ];
 
   return (
@@ -173,15 +173,15 @@ export default async function DashboardPage() {
       <PageHeader
         emoji={scope.emoji}
         title={`Welcome back, ${scope.name}!`}
-        subtitle={`${ROLE_LABEL[scope.role]} · ${areaLabel}`}
+        subtitle={`${ROLE_LABEL[scope.role]} - ${areaLabel}`}
         action={<AreaBadge compact />}
       />
 
       <Card tint="sunshine" className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-extrabold text-ink/60">📍 Your area in the GES chain</p>
-            <p className="mt-1 text-lg font-black text-ink">{areaChain.map((node) => node.label).join(" › ") || "All regions"}</p>
+            <p className="text-sm font-extrabold text-ink/60"> Your area in the GES chain</p>
+            <p className="mt-1 text-lg font-black text-ink">{areaChain.map((node) => node.label).join(" / ") || "All regions"}</p>
           </div>
           <span className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink">
             {subjectCount} subjects available
@@ -194,24 +194,24 @@ export default async function DashboardPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <span className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl bg-white text-4xl shadow-pop animate-float" aria-hidden>
-                🦉
+                
               </span>
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.18em] text-white/80">The Jokpe Arcade</p>
                 <h2 className="text-xl font-black sm:text-2xl">Ready to play, {firstName}?</h2>
                 <p className="text-sm font-bold text-white/80">
-                  Daily Quiz · Maths Memory · Spelling Bee · Science Trivia
+                  Daily Quiz - Maths Memory - Spelling Bee - Science Trivia
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black">⭐ {gameProfile?.xp ?? 0} XP</span>
-              <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black">🔥 {gameProfile?.streak ?? 0} day streak</span>
+              <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black"> {gameProfile?.xp ?? 0} XP</span>
+              <span className="rounded-full bg-white/20 px-3 py-1.5 text-xs font-black"> {gameProfile?.streak ?? 0} day streak</span>
               <LinkButton
                 href={scope.subscriptionActive ? "/learning/games" : "/subscribe?reason=feature"}
                 tone="sunshine"
               >
-                {scope.subscriptionActive ? "🎮 Enter the arcade" : "📱 Unlock with Student Pass"}
+                {scope.subscriptionActive ? " Enter the arcade" : " Unlock with Student Pass"}
               </LinkButton>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default async function DashboardPage() {
         <Card tint="grape" className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-4xl animate-wiggle">🔗</span>
+              <span className="text-4xl animate-wiggle"></span>
               <div>
                 <p className="text-lg font-black text-ink">Grow the family tree</p>
                 <p className="text-sm font-semibold text-ink/70">
@@ -231,7 +231,7 @@ export default async function DashboardPage() {
               </div>
             </div>
             <LinkButton href="/invites" tone="sunshine">
-              🔗 Invite {INVITE_EMOJI[nextInviteRole]} {INVITE_LABEL[nextInviteRole]}
+               Invite {INVITE_EMOJI[nextInviteRole]} {INVITE_LABEL[nextInviteRole]}
             </LinkButton>
           </div>
         </Card>
@@ -244,7 +244,7 @@ export default async function DashboardPage() {
       </div>
 
       <section className="mt-9">
-        <h2 className="mb-4 text-xl font-black text-ink sm:text-2xl">🚀 Quick links</h2>
+        <h2 className="mb-4 text-xl font-black text-ink sm:text-2xl"> Quick links</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {quickLinks.map((item, index) => (
             <LinkButton
@@ -265,14 +265,14 @@ export default async function DashboardPage() {
       <section className="mt-9 grid gap-6 lg:grid-cols-2">
         <Card tint="sky">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-black text-ink">📣 Latest announcements</h2>
+            <h2 className="text-xl font-black text-ink"> Latest announcements</h2>
             <LinkButton href="/announcements" tone="white" className="text-sm">
-              See all →
+              See all -
             </LinkButton>
           </div>
           {announcements.length === 0 ? (
             <div className="mt-4">
-              <EmptyState emoji="📭" message="No announcements for your area yet." />
+              <EmptyState emoji="" message="No announcements for your area yet." />
             </div>
           ) : (
             <ul className="mt-5 space-y-3">
@@ -286,7 +286,7 @@ export default async function DashboardPage() {
                       <p className="font-black text-ink">{item.title}</p>
                       <p className="text-sm font-semibold text-ink/70">{item.body}</p>
                       <p className="mt-1 text-xs font-bold text-ink/50">
-                        {item.author.emoji} {item.author.name} ·{" "}
+                        {item.author.emoji} {item.author.name} -{" "}
                         {new Date(item.createdAt).toLocaleDateString("en-GB", {
                           day: "numeric",
                           month: "short",
@@ -304,14 +304,14 @@ export default async function DashboardPage() {
         {isLearner ? (
           <Card tint="mint">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-black text-ink">🏆 My results</h2>
+              <h2 className="text-xl font-black text-ink"> My results</h2>
               <LinkButton href="/learning/results" tone="white" className="text-sm">
-                Full report →
+                Full report -
               </LinkButton>
             </div>
             {recentScores.length === 0 ? (
               <div className="mt-4">
-                <EmptyState emoji="📊" message="No results have been published yet." />
+                <EmptyState emoji="" message="No results have been published yet." />
               </div>
             ) : (
               <ul className="mt-5 space-y-3">
@@ -329,24 +329,24 @@ export default async function DashboardPage() {
               </ul>
             )}
             <p className="mt-4 text-sm font-bold text-ink/60">
-              🇬🇭 19 GES curriculum lessons for your class + {resourceCount} shared resources are ready.
+               19 GES curriculum lessons for your class + {resourceCount} shared resources are ready.
             </p>
           </Card>
         ) : (
           <Card tint="sunshine">
-            <h2 className="text-xl font-black text-ink">💡 Today&apos;s focus</h2>
+            <h2 className="text-xl font-black text-ink"> Today&apos;s focus</h2>
             <p className="mt-3 font-semibold text-ink/75">
               You are viewing <strong>{areaLabel}</strong> as <strong>{ROLE_LABEL[scope.role]}</strong>. Every
               number here comes from that area only.
             </p>
             <ul className="mt-4 space-y-2 text-sm font-bold text-ink/70">
-              <li>✅ Keep attendance and scores up to date.</li>
-              <li>📣 Share news with your community.</li>
-              <li>👥 Invite the right people with the People page.</li>
+              <li> Keep attendance and scores up to date.</li>
+              <li> Share news with your community.</li>
+              <li> Invite the right people with the People page.</li>
             </ul>
             <div className="mt-5">
               <LinkButton href="/learning/resources" tone="ink">
-                📚 Open resources
+                 Open resources
               </LinkButton>
             </div>
           </Card>
@@ -355,16 +355,16 @@ export default async function DashboardPage() {
 
       <section className="mt-9">
         <Card tint="white">
-          <h2 className="text-xl font-black text-ink">🇬🇭 The Jokpe EduTrk family chain</h2>
+          <h2 className="text-xl font-black text-ink"> The Jokpe EduTrk family chain</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
-            Here is where you sit in the GES structure — your level is highlighted!
+            Here is where you sit in the GES structure - your level is highlighted!
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {chain.map((node, index) => {
               const active = node.role === scope.role;
               return (
                 <div key={node.role} className="flex items-center gap-2">
-                  {index > 0 && <span aria-hidden className="font-black text-ink/30">→</span>}
+                  {index > 0 && <span aria-hidden className="font-black text-ink/30">-</span>}
                   <span
                     className={`max-w-[16rem] truncate rounded-2xl border-[3px] border-ink/10 px-3 py-2 text-xs font-extrabold sm:text-sm ${node.tone} ${
                       active ? "ring-4 ring-ink ring-offset-2" : "opacity-70"
@@ -374,7 +374,7 @@ export default async function DashboardPage() {
                       {node.emoji}
                     </span>
                     {node.label}
-                    {active && <span aria-hidden> ✨</span>}
+                    {active && <span aria-hidden> </span>}
                   </span>
                 </div>
               );

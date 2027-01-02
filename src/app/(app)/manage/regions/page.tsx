@@ -20,10 +20,10 @@ export default async function RegionsPage() {
 
   return (
     <>
-      <PageHeader emoji="🌍" title="Regions" subtitle="The biggest branches of the Jokpe EduTrk family tree." action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Regions" subtitle="The biggest branches of the Jokpe EduTrk family tree." action={<AreaBadge compact />} />
 
       <Card tint="sunshine">
-        <h2 className="text-xl font-black text-ink">➕ Add a region</h2>
+        <h2 className="text-xl font-black text-ink">+ Add a region</h2>
         <p className="mt-1 text-sm font-semibold text-ink/60">Only the developer can create regions.</p>
         <form action={createRegion} className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Region name" htmlFor="region-name">
@@ -34,10 +34,10 @@ export default async function RegionsPage() {
           </Field>
           <label className="flex items-center gap-3 rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3 text-sm font-extrabold text-ink sm:col-span-2">
             <input type="checkbox" name="pending" value="1" className="h-5 w-5 accent-grape" />
-            ⏳ Queue for approval in the Control Room (people cannot sign in yet)
+             Queue for approval in the Control Room (people cannot sign in yet)
           </label>
           <div className="sm:col-span-2">
-            <Button type="submit" tone="grape" className="w-full text-lg">🌍 Create region</Button>
+            <Button type="submit" tone="grape" className="w-full text-lg"> Create region</Button>
           </div>
         </form>
       </Card>
@@ -45,7 +45,7 @@ export default async function RegionsPage() {
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-black text-ink">All regions ({regions.length})</h2>
         {regions.length === 0 ? (
-          <EmptyState emoji="🗺️" message="No regions yet. Add the first one above!" />
+          <EmptyState emoji="" message="No regions yet. Add the first one above!" />
         ) : (
           <Table>
             <thead>
@@ -61,7 +61,7 @@ export default async function RegionsPage() {
             <tbody>
               {regions.map((region) => (
                 <tr key={region.id}>
-                  <td className={tdClass}><span className="font-black">🌍 {region.name}</span></td>
+                  <td className={tdClass}><span className="font-black"> {region.name}</span></td>
                   <td className={tdClass}><span className="rounded-full bg-sky/25 px-3 py-1 text-xs font-extrabold">{region.code}</span></td>
                   <td className={tdClass}>
                     <span className={`rounded-full px-3 py-1 text-xs font-black ${
@@ -75,9 +75,7 @@ export default async function RegionsPage() {
                   <td className={tdClass}>{region._count.users}</td>
                   <td className={tdClass}>
                     <form action={deleteRegion}>
-                      <Button type="submit" name="id" value={region.id} tone="white" disabled={region._count.districts > 0} title="Remove its districts first" ariaLabel={`Delete region ${region.name}`}>
-                        🗑️
-                      </Button>
+                      <Button type="submit" name="id" value={region.id} tone="white" disabled={region._count.districts > 0} title="Remove its districts first" ariaLabel={`Delete region ${region.name}`}>Delete</Button>
                     </form>
                   </td>
                 </tr>
@@ -85,7 +83,7 @@ export default async function RegionsPage() {
             </tbody>
           </Table>
         )}
-        <div className="mt-3"><Alert kind="info">🔒 A region can only be deleted when it has no districts inside it.</Alert></div>
+        <div className="mt-3"><Alert kind="info"> A region can only be deleted when it has no districts inside it.</Alert></div>
       </section>
     </>
   );

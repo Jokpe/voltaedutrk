@@ -52,7 +52,7 @@ async function get(path, auth = false) {
 const checks = [];
 function check(name, ok, detail = "") {
   checks.push({ name, ok, detail });
-  console.log(`${ok ? "OK  " : "FAIL"} ${name}${detail ? ` — ${detail}` : ""}`);
+  console.log(`${ok ? "OK " : "FAIL"} ${name}${detail ? ` - ${detail}` : ""}`);
 }
 
 const loginPage = await get("/login");

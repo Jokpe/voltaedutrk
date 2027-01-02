@@ -47,7 +47,7 @@ export function AutoRefresh({ seconds = 60 }: { seconds?: number }) {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" />
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
       </span>
-      Live · refresh in {left}s
+      Live - refresh in {left}s
     </button>
   );
 }

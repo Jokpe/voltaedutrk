@@ -20,7 +20,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader emoji="😊" title="My profile" subtitle={`${ROLE_LABEL[scope.role]} · ${areaLabel}`} action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="My profile" subtitle={`${ROLE_LABEL[scope.role]} - ${areaLabel}`} action={<AreaBadge compact />} />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         <Card tint="sunshine">
@@ -33,23 +33,23 @@ export default async function ProfilePage() {
             <div className="mt-3"><RoleBadge role={scope.role} /></div>
           </div>
           <div className="mt-6">
-            <p className="text-sm font-extrabold text-ink/60">📍 Your place in the chain</p>
+            <p className="text-sm font-extrabold text-ink/60"> Your place in the chain</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {chain.length ? chain.map((node) => (
                 <span key={node.id} className="rounded-full border-2 border-ink/10 bg-white px-3 py-1.5 text-xs font-black text-ink">
                   {node.emoji} {node.label}
                 </span>
-              )) : <span className="rounded-full bg-grape/10 px-3 py-1.5 text-xs font-black text-grape">🌐 National</span>}
+              )) : <span className="rounded-full bg-grape/10 px-3 py-1.5 text-xs font-black text-grape"> National</span>}
             </div>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <StatCard emoji="👥" label="People in scope" value={peopleCount} index={0} />
-            <StatCard emoji="🎒" label="Classes in scope" value={classCount} index={1} />
+            <StatCard emoji="" label="People in scope" value={peopleCount} index={0} />
+            <StatCard emoji="" label="Classes in scope" value={classCount} index={1} />
           </div>
         </Card>
 
         <Card tint="white">
-          <h2 className="text-xl font-black text-ink">✏️ Edit my details</h2>
+          <h2 className="text-xl font-black text-ink"> Edit my details</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">Your role, school and area are managed by an administrator above you.</p>
           <form action={updateProfile} className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Display name" htmlFor="profile-name">
@@ -62,7 +62,7 @@ export default async function ProfilePage() {
               <input id="profile-phone" name="phone" defaultValue={user?.phone ?? ""} placeholder="0XX XXX XXXX" className={inputClass} />
             </Field>
             <div className="sm:col-span-2">
-              <Button type="submit" tone="grape" className="w-full text-lg">💾 Save my details</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg"> Save my details</Button>
             </div>
           </form>
           {user?.lastLoginAt && (

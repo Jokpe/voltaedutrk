@@ -24,14 +24,14 @@ export const ROLE_LABEL: Record<Role, string> = {
 };
 
 export const ROLE_EMOJI: Record<Role, string> = {
-  SUPER_ADMIN: "👑",
-  REGION_ADMIN: "🌍",
-  DISTRICT_ADMIN: "🏙️",
-  CIRCUIT_ADMIN: "🧭",
-  SCHOOL_ADMIN: "🏫",
-  TEACHER: "👩‍🏫",
-  STUDENT: "🧒",
-  PARENT: "👨‍👩‍👧",
+  SUPER_ADMIN: "",
+  REGION_ADMIN: "",
+  DISTRICT_ADMIN: "",
+  CIRCUIT_ADMIN: "",
+  SCHOOL_ADMIN: "",
+  TEACHER: "",
+  STUDENT: "",
+  PARENT: "",
 };
 
 export const ROLE_COLOR: Record<Role, string> = {
@@ -73,7 +73,7 @@ export function isAdminRole(role: Role): boolean {
   return ROLE_LEVEL[role] <= ROLE_LEVEL.SCHOOL_ADMIN;
 }
 
-/** Roles this actor is allowed to create — never their own or a higher role. */
+/** Roles this actor is allowed to create - never their own or a higher role. */
 export function assignableRoles(actorRole: Role): Role[] {
   return EDITABLE_ROLES.filter((role) => canManage(actorRole, role));
 }

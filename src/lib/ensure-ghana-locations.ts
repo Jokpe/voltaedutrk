@@ -5,8 +5,8 @@
  * rows so the selected IDs can be saved on the Student user. This module
  * ensures the GES location tree exists on demand:
  *   - 16 regions and 261 districts (clean display names, no GPS initials)
- *   - `Circuit 1`–`Circuit 5` per district
- *   - `Jokpe School Complex1`–`Jokpe School Complex5` per circuit
+ *   - `Circuit 1`-`Circuit 5` per district
+ *   - `Jokpe School Complex1`-`Jokpe School Complex5` per circuit
  *   - the 14 standard class levels per school (created on demand)
  *
  * Safe to call from concurrent requests and CLI scripts: every generated row
@@ -34,12 +34,12 @@ export function locationCode(prefix: string, parts: readonly string[], n: number
   return `${prefix}-${clean}-${fingerprint}-${n}`;
 }
 
-/** `Circuit 1` … `Circuit 5` — no initials. */
+/** `Circuit 1` ... `Circuit 5` - no initials. */
 export function circuitNames(): string[] {
   return Array.from({ length: CIRCUITS_PER_DISTRICT }, (_, index) => `Circuit ${index + 1}`);
 }
 
-/** `Jokpe School Complex1` … `Jokpe School Complex5`. */
+/** `Jokpe School Complex1` ... `Jokpe School Complex5`. */
 export function schoolNames(): string[] {
   return Array.from({ length: SCHOOLS_PER_CIRCUIT }, (_, index) => `Jokpe School Complex${index + 1}`);
 }
@@ -248,7 +248,7 @@ async function seedLocations(db: PrismaClient): Promise<void> {
     );
   }
 
-  // Retire unused Circuit 6–40 rows from the old layout before ensuring the 5.
+  // Retire unused Circuit 6-40 rows from the old layout before ensuring the 5.
   await pruneExtraCircuits(db);
 
   // Reload districts once so every district (canonical or legacy) gets 5 circuits.

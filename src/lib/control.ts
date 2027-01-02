@@ -102,5 +102,5 @@ export function activitySummary(row: RegionActivity): string {
   if (row.gamePlays) parts.push(count(row.gamePlays, "arcade round", "arcade rounds"));
   if (row.recentScores) parts.push(count(row.recentScores, "mark updated", "marks updated"));
   if (row.recentAttendance) parts.push(count(row.recentAttendance, "attendance entry", "attendance entries"));
-  return parts.length ? parts.join(" · ") : "No activity in the last 30 days yet.";
+  return parts.length ? parts.join(" - ") : "No activity in the last 30 days yet.";
 }

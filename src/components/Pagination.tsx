@@ -26,12 +26,12 @@ export function Pagination({
     <nav className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Pages">
       {page > 1 && (
         <Link className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink" href={href(page - 1)}>
-          ← Previous
+          - Previous
         </Link>
       )}
       {pages.map((target, index) => (
         <span key={target} className="flex items-center gap-2">
-          {index > 0 && target - pages[index - 1] > 1 && <span aria-hidden="true">…</span>}
+          {index > 0 && target - pages[index - 1] > 1 && <span aria-hidden="true">...</span>}
           <Link
             href={href(target)}
             aria-current={target === page ? "page" : undefined}
@@ -45,7 +45,7 @@ export function Pagination({
       ))}
       {page < totalPages && (
         <Link className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink" href={href(page + 1)}>
-          Next →
+          Next -
         </Link>
       )}
     </nav>

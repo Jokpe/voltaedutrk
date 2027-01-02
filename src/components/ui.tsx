@@ -114,7 +114,7 @@ export function RoleBadge({ role }: { role: Role }) {
   );
 }
 
-export function EmptyState({ emoji = "🔎", message }: { emoji?: string; message: string }) {
+export function EmptyState({ emoji = "", message }: { emoji?: string; message: string }) {
   return (
     <div className="grid place-items-center gap-2 rounded-3xl border-4 border-dashed border-ink/15 bg-white/60 px-6 py-12 text-center">
       <span className="animate-float text-5xl">{emoji}</span>

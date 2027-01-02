@@ -55,7 +55,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
   return (
     <>
       <PageHeader
-        emoji="🚀"
+        emoji=""
         title="Developer Resource Hub"
         subtitle="Publish once. Every school, every phone, instantly."
         action={<AreaBadge compact />}
@@ -64,20 +64,20 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
       <Card tint="grape">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-black text-ink">🌍 Your power: publish to ALL schools</h2>
+            <h2 className="text-xl font-black text-ink"> Your power: publish to ALL schools</h2>
             <p className="mt-1 text-sm font-semibold text-ink/65">
               Upload audio, video, PDFs and photos, or build a quiz. Learners see it in
               &ldquo;New Resources For You&rdquo; filtered by their class band.
             </p>
           </div>
           <LinkButton href="/manage/resources/quiz" tone="sunshine" className="shrink-0">
-            🧠 Build a quiz
+             Build a quiz
           </LinkButton>
         </div>
       </Card>
 
       <Card className="mt-6" tint="white">
-        <h2 className="text-xl font-black text-ink">⬆️ Publish a resource</h2>
+        <h2 className="text-xl font-black text-ink">^ Publish a resource</h2>
         <p className="mt-1 text-sm font-semibold text-ink/60">
           Choose a class band so the right learners see it first. Leave the band empty to share
           with every class.
@@ -92,7 +92,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
               minLength={3}
               maxLength={160}
               className={inputClass}
-              placeholder="e.g. The Water Cycle — fun video lesson"
+              placeholder="e.g. The Water Cycle - fun video lesson"
             />
           </Field>
 
@@ -108,10 +108,10 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
 
           <Field label="Class band" htmlFor="dev-band">
             <select id="dev-band" name="band" className={inputClass} defaultValue="">
-              <option value="">🌍 All classes</option>
+              <option value=""> All classes</option>
               {CLASS_BANDS.map((band) => (
                 <option key={band} value={band}>
-                  {CLASS_BAND_META[band].emoji} {CLASS_BAND_META[band].label} —{" "}
+                  {CLASS_BAND_META[band].emoji} {CLASS_BAND_META[band].label} -{" "}
                   {CLASS_BAND_META[band].description}
                 </option>
               ))}
@@ -120,7 +120,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
 
           <Field label="Subject" htmlFor="dev-subject">
             <select id="dev-subject" name="subjectId" className={inputClass} defaultValue="">
-              <option value="">— no subject —</option>
+              <option value="">- no subject -</option>
               {subjects.map((subject) => (
                 <option key={subject.id} value={subject.id}>
                   {subject.emoji} {subject.name}
@@ -135,7 +135,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
               name="emoji"
               maxLength={8}
               className={inputClass}
-              placeholder="📚"
+              placeholder=""
             />
           </Field>
 
@@ -148,7 +148,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
               className={inputClass}
             />
             <p className="mt-2 text-xs font-bold text-ink/50">
-              MP3/WAV up to 25 MB · MP4/WEBM up to 120 MB · PDF up to 25 MB · photos up to 10 MB.
+              MP3/WAV up to 25 MB - MP4/WEBM up to 120 MB - PDF up to 25 MB - photos up to 10 MB.
             </p>
           </Field>
 
@@ -158,7 +158,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
               name="url"
               type="url"
               className={inputClass}
-              placeholder="https://…"
+              placeholder="https://..."
             />
           </Field>
 
@@ -175,7 +175,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
 
           <div className="sm:col-span-2">
             <Button type="submit" tone="grape" className="w-full text-lg">
-              🚀 Publish to every school
+               Publish to every school
             </Button>
           </div>
         </form>
@@ -183,7 +183,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
 
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-ink">📚 Published resources</h2>
+          <h2 className="text-xl font-black text-ink"> Published resources</h2>
           <span className="rounded-full bg-mint/20 px-3 py-1 text-xs font-black text-ink">
             Live for every school
           </span>
@@ -191,7 +191,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
         <SearchForm basePath="/manage/resources" placeholder="Search resources" />
 
         {resources.length === 0 ? (
-          <EmptyState emoji="🚀" message="Nothing published yet. Upload your first resource above!" />
+          <EmptyState emoji="" message="Nothing published yet. Upload your first resource above!" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {resources.map((resource) => {
@@ -202,7 +202,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
                   <div className="flex items-start justify-between gap-2">
                     <span className="text-4xl">{resource.emoji}</span>
                     <span className="rounded-full bg-grape/10 px-2.5 py-1 text-xs font-black text-grape">
-                      {kind?.emoji ?? "📚"} {kind?.label ?? resource.kind}
+                      {kind?.emoji ?? ""} {kind?.label ?? resource.kind}
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-black text-ink">{resource.title}</h3>
@@ -215,7 +215,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
                         {band.emoji} {band.label}
                       </span>
                     ) : (
-                      <span className="rounded-full bg-mint/20 px-2.5 py-1">🌍 All classes</span>
+                      <span className="rounded-full bg-mint/20 px-2.5 py-1"> All classes</span>
                     )}
                     {resource.subject && (
                       <span className="rounded-full bg-sky/20 px-2.5 py-1">
@@ -229,9 +229,9 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
                     ) : null}
                   </div>
                   <p className="mt-3 text-xs font-bold text-ink/45">
-                    ❤️ {resource._count.likes} · 💬 {resource._count.comments}
+                     {resource._count.likes} -  {resource._count.comments}
                     {resource.kind === "QUIZ"
-                      ? ` · 🧠 ${resource._count.quizQuestions} questions`
+                      ? ` -  ${resource._count.quizQuestions} questions`
                       : ""}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -242,13 +242,13 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
                         rel="noreferrer"
                         className="rounded-2xl border-2 border-ink/10 bg-white px-3 py-2 text-sm font-black text-grape transition hover:bg-cream"
                       >
-                        👀 Preview
+                         Preview
                       </a>
                     )}
                     <form action={deleteDeveloperResource}>
                       <input type="hidden" name="id" value={resource.id} />
                       <Button type="submit" tone="white" ariaLabel={`Remove resource ${resource.title}`} className="min-h-10 px-3 py-2 text-sm">
-                        🗑️ Remove
+                         Remove
                       </Button>
                     </form>
                   </div>
@@ -262,7 +262,7 @@ export default async function DeveloperResourcesPage({ searchParams }: { searchP
 
       <div className="mt-6">
         <Alert kind="info">
-          🌍 Developer resources are national: they appear for every school. Likes, comments and
+           Developer resources are national: they appear for every school. Likes, comments and
           quiz play are stored per learner, and learner names are only shown to signed-in users.
         </Alert>
       </div>

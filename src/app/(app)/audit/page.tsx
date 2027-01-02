@@ -38,11 +38,11 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHeader emoji="🛡️" title="Audit log" subtitle="Every privileged change leaves a trace." action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Audit log" subtitle="Every privileged change leaves a trace." action={<AreaBadge compact />} />
       <SearchForm basePath="/audit" placeholder="Search action, person or summary" />
       <Card tint="white" className="p-0 sm:p-0">
         {logs.length === 0 ? (
-          <div className="p-6"><EmptyState emoji="🛡️" message="No changes recorded yet." /></div>
+          <div className="p-6"><EmptyState emoji="" message="No changes recorded yet." /></div>
         ) : (
           <Table>
             <thead>
@@ -57,7 +57,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               {logs.map((log) => (
                 <tr key={log.id}>
                   <td className={tdClass}>{new Date(log.createdAt).toLocaleString("en-GB")}</td>
-                  <td className={tdClass}>{log.actor?.emoji ?? "🤖"} {log.actorName}</td>
+                  <td className={tdClass}>{log.actor?.emoji ?? ""} {log.actorName}</td>
                   <td className={tdClass}>
                     <span className="rounded-full bg-grape/10 px-3 py-1 text-xs font-black text-grape">{log.action}</span>
                   </td>

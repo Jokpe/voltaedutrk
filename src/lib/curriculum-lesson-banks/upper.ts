@@ -1,14 +1,14 @@
-/** GES NaCCA Upper Primary (Basic 4–6) lesson seeds. */
+/** GES NaCCA Upper Primary (Basic 4-6) lesson seeds. */
 
 import type { LessonBank } from "@/lib/curriculum-lesson-types";
 
 export const UPPER_PRIMARY_LESSONS: LessonBank = [
-  /* ── English ──────────────────────────────────────────────────────────── */
+  /* -- English ------------------------------------------------------------ */
   {
     slug: "english-oral-language",
     subject: "ENGLISH",
     title: "Speak & Present with Confidence",
-    emoji: "🎤",
+    emoji: "",
     strand: "Oral Language & Presentation Skills",
     summary: "Summarise a story, ask thoughtful questions and give a short talk.",
     objectives: ["Retell the main points of a short text in order.", "Speak clearly with volume and eye contact."],
@@ -16,7 +16,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Organise your talk",
         body: "A good short presentation has a beginning (topic), a middle (3 clear points) and an ending (summary or opinion).",
-        points: ["Use signposts: 'First…', 'Next…', 'Finally…'.", "Pronounce each word clearly and pause between points."],
+        points: ["Use signposts: 'First...', 'Next...', 'Finally...'.", "Pronounce each word clearly and pause between points."],
       },
       {
         heading: "Listening and questions",
@@ -34,7 +34,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       ["Which word signals the last point in a talk?", "Finally", "Suddenly", "Yesterday", "Maybe", "'Finally' introduces the closing point."],
       ["Which is an open question?", "How can we keep our school clean?", "Is it raining?", "Are you ready?", "Is this a book?", "'How' questions invite a fuller answer."],
       ["What belongs in the middle of a short talk?", "Your main points", "Only your greeting", "A long list of names", "Only the title", "The middle develops the topic."],
-      ["Good presentation voice is…", "Clear and loud enough to hear", "Very quiet", "Very fast", "Mumbling", "Clarity helps the audience follow."],
+      ["Good presentation voice is...", "Clear and loud enough to hear", "Very quiet", "Very fast", "Mumbling", "Clarity helps the audience follow."],
       ["What is a summary?", "The main points in a few sentences", "Copying every word", "A new ending", "A list of spelling words", "A summary keeps only the key ideas."],
     ],
   },
@@ -42,7 +42,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "english-vocabulary",
     subject: "ENGLISH",
     title: "Vocabulary & Reading Skills",
-    emoji: "📖",
+    emoji: "",
     strand: "Vocabulary, Grammar & Reading Comprehension",
     summary: "Use context clues, synonyms and antonyms, and read for detail and inference.",
     objectives: ["Work out word meanings from context.", "Answer literal and inferential questions from a passage."],
@@ -76,20 +76,20 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "english-writing",
     subject: "ENGLISH",
     title: "Paragraphs & Letters",
-    emoji: "✏️",
+    emoji: "",
     strand: "Grammar, Punctuation & Composition",
     summary: "Write organised paragraphs, use tenses consistently and draft a friendly letter.",
     objectives: ["Write a paragraph with a topic sentence and supporting details.", "Use commas, apostrophes and tenses accurately."],
     notes: [
       {
         heading: "Building a paragraph",
-        body: "A paragraph is about one main idea. Start with a topic sentence, add 3–4 supporting sentences, and finish with a closing sentence.",
+        body: "A paragraph is about one main idea. Start with a topic sentence, add 3-4 supporting sentences, and finish with a closing sentence.",
         points: ["Indent or leave a space before a new paragraph.", "Keep all sentences in the same tense unless time changes."],
       },
       {
         heading: "Friendly letter format",
-        body: "Include your address and the date, a greeting (Dear…), the body, a closing (Yours sincerely / With love) and your name.",
-        points: ["Use a comma after a greeting: 'Dear Akos,'.", "Apostrophes show missing letters: do not → don't; ownership: Kofi's book."],
+        body: "Include your address and the date, a greeting (Dear...), the body, a closing (Yours sincerely / With love) and your name.",
+        points: ["Use a comma after a greeting: 'Dear Akos,'.", "Apostrophes show missing letters: do not - don't; ownership: Kofi's book."],
       },
     ],
     keyTerms: [["Topic sentence", "The sentence that states the paragraph's main idea."], ["Apostrophe", "Mark (') for missing letters or ownership."], ["Comma", "Mark (,) separating items or phrases."]],
@@ -107,12 +107,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Mathematics ──────────────────────────────────────────────────────── */
+  /* -- Mathematics -------------------------------------------------------- */
   {
     slug: "maths-numbers",
     subject: "MATHS",
     title: "Factors, Multiples & Place Value",
-    emoji: "🔢",
+    emoji: "",
     strand: "Number & Numeration",
     summary: "Work with large numbers, factors, multiples, HCF, LCM and estimation.",
     objectives: ["Find factors, multiples, HCF and LCM.", "Round and estimate with large numbers."],
@@ -120,12 +120,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Factors and multiples",
         body: "A factor divides a number exactly. A multiple is the result of multiplying a number by a whole number. The HCF is the greatest shared factor; the LCM is the smallest shared multiple.",
-        points: ["Factors of 12: 1, 2, 3, 4, 6, 12.", "Multiples of 5: 5, 10, 15, 20…"],
+        points: ["Factors of 12: 1, 2, 3, 4, 6, 12.", "Multiples of 5: 5, 10, 15, 20..."],
       },
       {
         heading: "Large numbers and estimates",
         body: "Read numbers up to 1 000 000 in groups of three. Round to the nearest 1 000 before estimating sums.",
-        points: ["48 320 ≈ 48 000 to the nearest thousand.", "Estimating checks whether an exact answer is sensible."],
+        points: ["48 320 ~= 48 000 to the nearest thousand.", "Estimating checks whether an exact answer is sensible."],
       },
     ],
     keyTerms: [["Factor", "A number that divides another exactly."], ["HCF", "Highest Common Factor."], ["LCM", "Lowest Common Multiple."]],
@@ -146,7 +146,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "maths-operations",
     subject: "MATHS",
     title: "Fractions, Decimals & Percentages",
-    emoji: "🍰",
+    emoji: "",
     strand: "Operations, Fractions, Decimals & Percentages",
     summary: "Compute with fractions, decimals, ratios, percentages and money.",
     objectives: ["Add, subtract and simplify fractions.", "Solve percentage, ratio and discount problems."],
@@ -159,40 +159,40 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Percentages and ratios",
         body: "Percent means 'out of 100'. Find 10% by dividing by 10, then build other percentages. A ratio compares two quantities in the same unit.",
-        points: ["15% of GH₵ 200 = 10% (20) + 5% (10) = GH₵ 30.", "Simplify 12 : 18 by dividing both by 6 → 2 : 3."],
+        points: ["15% of GHGHS  200 = 10% (20) + 5% (10) = GHGHS  30.", "Simplify 12 : 18 by dividing both by 6 - 2 : 3."],
       },
     ],
     keyTerms: [["Equivalent fractions", "Different fractions with the same value."], ["Percentage", "A fraction expressed out of 100."], ["Ratio", "A comparison of two quantities."]],
     activity: {
       title: "Market discount challenge",
       materials: "Price tags and play money.",
-      steps: ["Pick an item priced between GH₵ 40 and GH₵ 200.", "Calculate a 10% and 20% discount.", "Work out the final price and explain your method."],
+      steps: ["Pick an item priced between GHGHS  40 and GHGHS  200.", "Calculate a 10% and 20% discount.", "Work out the final price and explain your method."],
     },
     quiz: [
       ["Simplify 18/24 to its lowest terms.", "3/4", "2/3", "6/8", "9/12", "Divide top and bottom by 6."],
       ["1/2 + 1/4 = ?", "3/4", "2/6", "1/6", "2/4", "1/2 = 2/4, so 2/4 + 1/4 = 3/4."],
       ["Write 0.65 as a percentage.", "65%", "6.5%", "0.65%", "650%", "Multiply by 100: 0.65 = 65/100."],
       ["Simplify the ratio 15 : 25.", "3 : 5", "5 : 3", "1 : 2", "15 : 5", "Divide both parts by 5."],
-      ["Find 20% of GH₵ 150.", "GH₵ 30", "GH₵ 20", "GH₵ 15", "GH₵ 75", "20% is one fifth: 150 ÷ 5 = 30."],
+      ["Find 20% of GHGHS  150.", "GHGHS  30", "GHGHS  20", "GHGHS  15", "GHGHS  75", "20% is one fifth: 150 / 5 = 30."],
     ],
   },
   {
     slug: "maths-shapes-measure",
     subject: "MATHS",
     title: "Geometry, Area & Data",
-    emoji: "📐",
+    emoji: "",
     strand: "Geometry, Measurement & Data Handling",
     summary: "Calculate perimeter, area and volume, and interpret charts and averages.",
     objectives: ["Find perimeter and area of triangles, rectangles and circles.", "Read bar charts and calculate the mean."],
     notes: [
       {
         heading: "Perimeter, area and volume",
-        body: "Perimeter is the distance around; area is the surface covered (square units); volume is space occupied (cubic units). Rectangle area = L × W; triangle area = ½ × b × h; cuboid volume = L × W × H.",
-        points: ["Angles in a triangle total 180°; in a quadrilateral, 360°.", "Use π = 22/7 for circle work when instructed."],
+        body: "Perimeter is the distance around; area is the surface covered (square units); volume is space occupied (cubic units). Rectangle area = L x W; triangle area = 1/2 x b x h; cuboid volume = L x W x H.",
+        points: ["Angles in a triangle total 180 deg; in a quadrilateral, 360 deg.", "Use pi = 22/7 for circle work when instructed."],
       },
       {
         heading: "Data and averages",
-        body: "A bar chart compares categories; a line graph shows changes over time. Mean = total of values ÷ number of values.",
+        body: "A bar chart compares categories; a line graph shows changes over time. Mean = total of values / number of values.",
         points: ["Always label axes and give a title."],
       },
     ],
@@ -203,20 +203,20 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       steps: ["Measure your classroom length and width.", "Calculate floor area and perimeter.", "Draw a scaled plan showing desks and doors."],
     },
     quiz: [
-      ["Area of a rectangle 12 m by 5 m?", "60 m²", "34 m²", "17 m²", "60 m", "Area = 12 × 5 = 60 square metres."],
-      ["Area of a triangle with base 10 cm and height 6 cm?", "30 cm²", "60 cm²", "16 cm²", "32 cm²", "½ × 10 × 6 = 30 cm²."],
-      ["Volume of a box 4 cm × 3 cm × 5 cm?", "60 cm³", "12 cm³", "47 cm³", "20 cm³", "4 × 3 × 5 = 60 cubic centimetres."],
-      ["Sum of angles in a triangle?", "180°", "90°", "270°", "360°", "Triangle angles always total 180°."],
-      ["Mean of 8, 10, 12 and 14?", "11", "10", "12", "44", "(8 + 10 + 12 + 14) ÷ 4 = 44 ÷ 4 = 11."],
+      ["Area of a rectangle 12 m by 5 m?", "60 m^2", "34 m^2", "17 m^2", "60 m", "Area = 12 x 5 = 60 square metres."],
+      ["Area of a triangle with base 10 cm and height 6 cm?", "30 cm^2", "60 cm^2", "16 cm^2", "32 cm^2", "1/2 x 10 x 6 = 30 cm^2."],
+      ["Volume of a box 4 cm x 3 cm x 5 cm?", "60 cm^3", "12 cm^3", "47 cm^3", "20 cm^3", "4 x 3 x 5 = 60 cubic centimetres."],
+      ["Sum of angles in a triangle?", "180 deg", "90 deg", "270 deg", "360 deg", "Triangle angles always total 180 deg."],
+      ["Mean of 8, 10, 12 and 14?", "11", "10", "12", "44", "(8 + 10 + 12 + 14) / 4 = 44 / 4 = 11."],
     ],
   },
 
-  /* ── Science (incl. Agric & Technical) ────────────────────────────────── */
+  /* -- Science (incl. Agric & Technical) ---------------------------------- */
   {
     slug: "science-living-things",
     subject: "SCIENCE",
     title: "Living Systems & Nutrition",
-    emoji: "🌱",
+    emoji: "",
     strand: "Biology, Health & Nutrition",
     summary: "Study plant reproduction, the human body systems and balanced nutrition.",
     objectives: ["Describe pollination and seed dispersal.", "Explain the roles of major body systems."],
@@ -224,7 +224,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Plants and food chains",
         body: "Flowers are pollinated by insects, wind or birds, then form fruits and seeds. Seeds are dispersed by wind, water, animals or explosion. Producers (plants) start food chains; consumers eat plants or other animals.",
-        points: ["Example: grass → goat → human."],
+        points: ["Example: grass - goat - human."],
       },
       {
         heading: "Our body systems",
@@ -240,7 +240,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     },
     quiz: [
       ["Which agent can carry pollen from one flower to another?", "Bee", "Stone", "Chair", "Ruler", "Bees carry pollen while collecting nectar."],
-      ["In 'grass → goat → human', what is the grass?", "Producer", "Predator", "Decomposer", "Consumer", "Green plants produce their own food."],
+      ["In 'grass - goat - human', what is the grass?", "Producer", "Predator", "Decomposer", "Consumer", "Green plants produce their own food."],
       ["Which system pumps blood around the body?", "Circulatory system", "Digestive system", "Skeletal system", "Respiratory system", "The heart and blood vessels form the circulatory system."],
       ["Which organ takes oxygen into the body?", "Lungs", "Stomach", "Liver", "Kidneys", "The lungs exchange oxygen and carbon dioxide."],
       ["How are coconut seeds often dispersed?", "By water", "By explosion only", "By magnets", "By birds' nests only", "Coconuts float and travel across water."],
@@ -250,7 +250,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-matter-energy",
     subject: "SCIENCE",
     title: "Matter, Forces & Electricity",
-    emoji: "⚡",
+    emoji: "",
     strand: "Chemistry, Physics & Energy",
     summary: "Investigate states of matter, simple circuits, magnets and energy changes.",
     objectives: ["Explain changes between solid, liquid and gas.", "Build a simple safe circuit and identify conductors."],
@@ -258,12 +258,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "States of matter",
         body: "Solids keep their shape; liquids take the shape of their container; gases fill all available space. Heating melts solids and evaporates liquids; cooling condenses gases and freezes liquids.",
-        points: ["Water boils at 100°C and freezes at 0°C at sea level."],
+        points: ["Water boils at 100 degC and freezes at 0 degC at sea level."],
       },
       {
         heading: "Electricity and forces",
         body: "A complete circuit needs a source (cell/battery), wires and a load (bulb), with a switch to control it. Metals are good conductors; rubber and plastic are insulators.",
-        points: ["Use only low-voltage classroom batteries — never touch mains sockets."],
+        points: ["Use only low-voltage classroom batteries - never touch mains sockets."],
       },
     ],
     keyTerms: [["Conductor", "A material that lets electricity or heat pass."], ["Insulator", "A material that blocks electricity or heat."], ["Circuit", "A complete closed path for electric current."]],
@@ -284,7 +284,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-earth-environment",
     subject: "SCIENCE",
     title: "Weather, Space & Conservation",
-    emoji: "🌍",
+    emoji: "",
     strand: "Earth Science, Space & Environmental Care",
     summary: "Learn about climate, the solar system, soil conservation and waste management.",
     objectives: ["Explain the water cycle and soil conservation.", "Name planets and describe Earth's day and night."],
@@ -318,7 +318,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-agric-tech",
     subject: "SCIENCE",
     title: "Agriculture & Technical Skills",
-    emoji: "🛠️",
+    emoji: "",
     strand: "Agriculture, Technical Drawing & Applied Science",
     summary: "Explore crop production, soil care, farm tools and basic technical drawing.",
     objectives: ["Name stages of crop production and soil improvement.", "Draw simple technical lines and safe workshop practices."],
@@ -349,12 +349,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── History ──────────────────────────────────────────────────────────── */
+  /* -- History ------------------------------------------------------------ */
   {
     slug: "history-people-community",
     subject: "HISTORY",
     title: "Local History & Sources",
-    emoji: "🏛️",
+    emoji: "",
     strand: "Local History & Historical Sources",
     summary: "Use primary and secondary sources to investigate your community's past.",
     objectives: ["Distinguish primary from secondary sources.", "Write a short account using gathered evidence."],
@@ -388,7 +388,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "history-ghana",
     subject: "HISTORY",
     title: "The Road to Independence & Beyond",
-    emoji: "🇬🇭",
+    emoji: "",
     strand: "National History & Governance",
     summary: "Trace the independence movement and Ghana's republics and constitutions.",
     objectives: ["Sequence key events leading to independence.", "Explain the role of the 1957 and 1960 milestones."],
@@ -422,7 +422,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "history-heroes-culture",
     subject: "HISTORY",
     title: "Cultural Heritage & National Identity",
-    emoji: "🥁",
+    emoji: "",
     strand: "Ghanaian Cultures, Festivals & Heritage",
     summary: "Compare Ghanaian festivals, arts and traditional institutions across regions.",
     objectives: ["Match festivals to their communities and purposes.", "Explain why cultural heritage should be preserved."],
@@ -453,12 +453,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Social Studies ───────────────────────────────────────────────────── */
+  /* -- Social Studies ----------------------------------------------------- */
   {
     slug: "social-my-environment",
     subject: "SOCIAL_STUDIES",
     title: "Ghana's Resources & Development",
-    emoji: "🏫",
+    emoji: "",
     strand: "Resources, Production & Community Development",
     summary: "Examine how natural resources, work and infrastructure improve community life.",
     objectives: ["Link natural resources to industries and jobs.", "Suggest practical local improvements."],
@@ -492,7 +492,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "social-ghana-map",
     subject: "SOCIAL_STUDIES",
     title: "Map Skills & Ghana's 16 Regions",
-    emoji: "🗺️",
+    emoji: "",
     strand: "Location, Scale & Regional Geography",
     summary: "Read a map scale, grid references and locate the 16 regions and major rivers.",
     objectives: ["Use simple grid references and a map scale.", "Locate major rivers, Lake Volta and regional capitals."],
@@ -515,7 +515,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       steps: ["Find the grid reference of Accra, Ho, Kumasi and Tamale.", "Locate Lake Volta and the Volta River.", "Describe which direction Kumasi is from Accra."],
     },
     quiz: [
-      ["If 1 cm on a map = 20 km, how far is 3 cm?", "60 km", "6 km", "30 km", "23 km", "3 × 20 = 60 km."],
+      ["If 1 cm on a map = 20 km, how far is 3 cm?", "60 km", "6 km", "30 km", "23 km", "3 x 20 = 60 km."],
       ["Which feature lies in the south-east of Ghana?", "Lake Volta", "Upper West Region", "Savannah Region", "Pra River only", "Lake Volta is mainly in the south-east."],
       ["What does a grid reference like 'C3' give?", "A precise location on a map", "The price of food", "The date of independence", "The name of a river", "Letters and numbers identify squares on a map."],
       ["Which river flows through Ghana into the Gulf of Guinea?", "Volta River", "Nile River", "Congo River", "Zambezi River", "The Volta drains into the Gulf of Guinea."],
@@ -526,7 +526,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "social-citizenship-safety",
     subject: "SOCIAL_STUDIES",
     title: "Democracy, Rights & Responsibilities",
-    emoji: "⚖️",
+    emoji: "",
     strand: "Citizenship, Governance & Human Rights",
     summary: "Understand the rule of law, elections, fundamental rights and civic duties.",
     objectives: ["Name fundamental human rights protected by Ghana's Constitution.", "Describe peaceful ways to resolve disagreements."],
@@ -539,7 +539,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Peaceful participation",
         body: "Citizens elect representatives, discuss issues respectfully and report wrongdoing through proper channels. Bullying, violence and cheating weaken democracy.",
-        points: ["Listen to differing views and use 'I think… because…' in debates."],
+        points: ["Listen to differing views and use 'I think... because...' in debates."],
       },
     ],
     keyTerms: [["Rule of law", "Everyone is accountable to the law."], ["Fundamental rights", "Basic freedoms protected by the Constitution."], ["Civic duty", "A responsibility of a good citizen."]],
@@ -557,12 +557,12 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Computing ────────────────────────────────────────────────────────── */
+  /* -- Computing ---------------------------------------------------------- */
   {
     slug: "computing-tools",
     subject: "COMPUTING",
     title: "Computer Systems & File Management",
-    emoji: "💻",
+    emoji: "",
     strand: "ICT Systems & Productivity Tools",
     summary: "Organise files and folders and use word processing and spreadsheets safely.",
     objectives: ["Create a clear folder and file naming structure.", "Use basic spreadsheet cells and formulas."],
@@ -596,14 +596,14 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "computing-safety",
     subject: "COMPUTING",
     title: "Cybersecurity & Digital Footprint",
-    emoji: "🔐",
+    emoji: "",
     strand: "Cybersecurity, Privacy & Responsible Use",
     summary: "Build strong passphrases, spot scams and understand your digital footprint.",
     objectives: ["Create a strong, private passphrase pattern.", "Identify phishing signs and safe responses."],
     notes: [
       {
         heading: "Strong authentication",
-        body: "Use long passphrases with 3–4 unrelated words, numbers or symbols; never reuse the same password for school and games. Enable two-factor authentication where an adult has set it up.",
+        body: "Use long passphrases with 3-4 unrelated words, numbers or symbols; never reuse the same password for school and games. Enable two-factor authentication where an adult has set it up.",
         points: ["Do not share passwords, even with friends.", "Log out on shared or library computers."],
       },
       {
@@ -620,7 +620,7 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     },
     quiz: [
       ["Which is the strongest passphrase?", "Mango-River-42-Bicycle", "123456", "password", "Ama2015", "Long, unusual phrases are harder to guess."],
-      ["A message says 'Your account closes in 5 minutes! Send your code now.' You should…", "Stop and ask a trusted adult", "Send the code quickly", "Forward it to everyone", "Click the first link", "Urgency and code requests are classic phishing signs."],
+      ["A message says 'Your account closes in 5 minutes! Send your code now.' You should...", "Stop and ask a trusted adult", "Send the code quickly", "Forward it to everyone", "Click the first link", "Urgency and code requests are classic phishing signs."],
       ["What is a digital footprint?", "The online trail of your posts and activity", "A shoe size chart", "A type of printer", "A computer screen", "Online actions can leave lasting records."],
       ["Why avoid reusing one password everywhere?", "One leak could open all your accounts", "It uses too much data", "It makes screens slower", "It is against colour rules", "Unique passwords limit damage from a breach."],
       ["What should you do on a shared computer after finishing?", "Log out and close the browser", "Leave your account open", "Save your password in the browser", "Share the keyboard", "Logging out protects your account."],
@@ -630,14 +630,14 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
     slug: "computing-solving",
     subject: "COMPUTING",
     title: "Algorithms, Loops & Simple Code",
-    emoji: "🧩",
+    emoji: "",
     strand: "Computational Thinking & Programming",
     summary: "Design algorithms with loops and conditions, and trace simple block code.",
     objectives: ["Represent repeated steps with a loop.", "Predict the output of a simple conditional algorithm."],
     notes: [
       {
         heading: "Sequence, selection, repetition",
-        body: "Every program uses sequence (ordered steps), selection (IF…ELSE decisions) and repetition (loops). Flowcharts draw these with boxes and diamonds.",
+        body: "Every program uses sequence (ordered steps), selection (IF...ELSE decisions) and repetition (loops). Flowcharts draw these with boxes and diamonds.",
         points: ["IF it rains THEN take an umbrella ELSE wear a hat.", "REPEAT 5 TIMES: step forward."],
       },
       {
@@ -646,18 +646,18 @@ export const UPPER_PRIMARY_LESSONS: LessonBank = [
         points: ["Test with small, simple inputs first."],
       },
     ],
-    keyTerms: [["Selection", "Choosing a path with IF…ELSE."], ["Iteration", "Repeating steps with a loop."], ["Trace", "Follow code step by step to check it."]],
+    keyTerms: [["Selection", "Choosing a path with IF...ELSE."], ["Iteration", "Repeating steps with a loop."], ["Trace", "Follow code step by step to check it."]],
     activity: {
       title: "Robot delivery algorithm",
       materials: "Grid floor tape and a 'robot' partner.",
-      steps: ["Write instructions to move a parcel to a marked square using loops.", "Add an IF…ELSE rule for an obstacle.", "Trace and debug a partner's algorithm."],
+      steps: ["Write instructions to move a parcel to a marked square using loops.", "Add an IF...ELSE rule for an obstacle.", "Trace and debug a partner's algorithm."],
     },
     quiz: [
       ["Which structure repeats instructions?", "A loop", "A variable only", "A comment", "A file name", "Loops handle repetition."],
-      ["Which is a selection statement?", "IF score >= 50 THEN pass ELSE fail", "REPEAT 3 TIMES", "PRINT 'Hi'", "SET x = 2", "IF…ELSE chooses between paths."],
+      ["Which is a selection statement?", "IF score >= 50 THEN pass ELSE fail", "REPEAT 3 TIMES", "PRINT 'Hi'", "SET x = 2", "IF...ELSE chooses between paths."],
       ["What is the output of: SET x = 4; REPEAT 3 TIMES: x = x + 2; PRINT x?", "10", "6", "8", "12", "Start 4; add 2 three times: 6, 8, 10."],
       ["What does tracing a program mean?", "Following each step to see what happens", "Drawing a picture of a computer", "Deleting all variables", "Making the screen bigger", "Tracing predicts the output before running."],
-      ["A loop never stops because the condition is always true. This is…", "An infinite loop", "A correct loop", "A spelling error", "A backup", "The stop condition must eventually become false."],
+      ["A loop never stops because the condition is always true. This is...", "An infinite loop", "A correct loop", "A spelling error", "A backup", "The stop condition must eventually become false."],
     ],
   },
 ];

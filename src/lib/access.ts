@@ -56,7 +56,7 @@ export const PATH_RULES: { prefix: string; roles: RoleKey[] }[] = [
   { prefix: "/manage/subjects", roles: ADMINS },
   // The Developer Resource Hub publishes to every school at once.
   { prefix: "/manage/resources", roles: ["SUPER_ADMIN"] },
-  // School Admin workspace — a school never has a schoolId of another school.
+  // School Admin workspace - a school never has a schoolId of another school.
   { prefix: "/school", roles: ["SCHOOL_ADMIN"] },
   // One click from an admin's dashboard to their own auto-generated public site.
   {

@@ -174,8 +174,8 @@ for (const [label, input, expected] of cases) {
   passed++;
 }
 
-console.log(`✅ RBAC evaluator: ${passed}/${cases.length} checks passed`);
-console.log("   Cross-district / cross-region / cross-school requests are blocked with HTTP 403.");
+console.log(` RBAC evaluator: ${passed}/${cases.length} checks passed`);
+console.log(" Cross-district / cross-region / cross-school requests are blocked with HTTP 403.");
 
 // PROMPT 3 pure school rules (promotion ladder + 30/70 weighting).
 assert.equal(CLASS_LEVELS[0], "KG 1");
@@ -195,7 +195,7 @@ assert.equal(weightedTotal(0, 100), 70);
 assert.equal(weightedTotal(60, 80), 74);
 assert.equal(gradeComment(85), "Excellent");
 assert.equal(gradeComment(45), "Keep going");
-console.log("✅ School rules: 17/17 checks passed (KG1 → SHS3 ladder, 30/70 totals, comments).");
+console.log(" School rules: 17/17 checks passed (KG1 - SHS3 ladder, 30/70 totals, comments).");
 
 // Transfer matrix: every crossed boundary adds both sides, then the lowest
 // common authority gives the final signature.
@@ -302,7 +302,7 @@ const scheduled = { status: TransferStatus.PENDING, currentStage: 3, totalStages
 assert.equal(isScheduledTransfer(scheduled), true, "All signatures in = scheduled, not moved.");
 assert.equal(
   transferStatusLabel(scheduled),
-  "Approved · awaiting term start",
+  "Approved - awaiting term start",
   "A fully-approved request is labelled as awaiting the term boundary."
 );
 assert.equal(
@@ -319,7 +319,7 @@ assert.equal(
   transferStatusLabel({ status: TransferStatus.PENDING, currentStage: 2, totalStages: 3 }),
   "Waiting for approval"
 );
-console.log("✅ Transfer rules: 29/29 checks passed (matrix, no double-signing, boundaries, scheduling, fresh IDs).");
+console.log(" Transfer rules: 29/29 checks passed (matrix, no double-signing, boundaries, scheduling, fresh IDs).");
 
 // Invite-chain rules (the pure helpers used by the invite actions).
 assert.equal(invitePath("REGION_ADMIN", "ABC123"), "/join/region/ABC123");
@@ -339,7 +339,7 @@ assert.equal(effectiveStatus("PENDING", future, now), "PENDING");
 assert.equal(effectiveStatus("PENDING", past, now), "EXPIRED");
 assert.equal(effectiveStatus("DEACTIVATED", future, now), "DEACTIVATED");
 assert.equal(effectiveStatus("ACCEPTED", past, now), "ACCEPTED");
-console.log("✅ Invite helpers: 12/12 checks passed (chain, path, 7-day expiry, deactivation).");
+console.log(" Invite helpers: 12/12 checks passed (chain, path, 7-day expiry, deactivation).");
 
 // PROMPT 4 pure website helpers: slugs, public URLs and child-safe names.
 assert.equal(slugify("Volta Region"), "volta-region");
@@ -363,7 +363,7 @@ assert.equal(isHexColor("#7c5cff"), true);
 assert.equal(isHexColor("#2EC4A6"), true);
 assert.equal(isHexColor("purple"), false);
 assert.ok(defaultAbout(SiteLevel.SCHOOL, "Jokpe Model School").includes("Jokpe Model School"));
-console.log("✅ Website helpers: 18/18 checks passed (slugs, public URLs, child-safe names, colours).");
+console.log(" Website helpers: 18/18 checks passed (slugs, public URLs, child-safe names, colours).");
 
 // PROMPT 5 pure resource helpers: class bands, upload rules and labels.
 assert.equal(RESOURCE_KINDS.length, 6);
@@ -426,7 +426,7 @@ assert.equal(unlockedAvatars(0).length, 1);
 assert.equal(unlockedAvatars(90).length, 3);
 assert.equal(AVATARS.length, 9);
 assert.equal(isAvatar(AVATARS[2].emoji), true);
-assert.equal(isAvatar("💩"), false);
+assert.equal(isAvatar(""), false);
 
 const beginnerStats = {
   xp: 0, streak: 0, plays: 1, perfectGames: 0,
@@ -522,8 +522,8 @@ for (const band of GAME_BANDS) {
     }
   }
 }
-console.log("✅ Arcade helpers: checks passed (XP caps, levels, avatars, badges, daily sets).");
-console.log(`✅ Curriculum games: ${generatedRounds} band × game rounds validated (Maths, Science, English).`);
+console.log(" Arcade helpers: checks passed (XP caps, levels, avatars, badges, daily sets).");
+console.log(` Curriculum games: ${generatedRounds} band x game rounds validated (Maths, Science, English).`);
 
 // GES Standard-Based Curriculum learning resources (KG 1 -> JHS 3, 19 lessons per class).
 assert.equal(BASIC_LEVELS.length, 11);
@@ -595,8 +595,8 @@ assert.equal(curriculumLevelForClassLevel("JHS 3 B"), "JHS 3");
 assert.equal(curriculumLevelForClassLevel("KG 2"), "KG 2");
 assert.equal(curriculumLevelForClassLevel("SHS 1"), "JHS 3");
 assert.equal(curriculumLevelForClassLevel(null), "Basic 1");
-console.log(`✅ GES curriculum resources: ${reviewedResources} class-level lessons validated (11 classes × 19 topics).`);
-console.log("✅ Resource helpers: 17/17 checks passed (class bands, upload types, sizes).");
+console.log(` GES curriculum resources: ${reviewedResources} class-level lessons validated (11 classes x 19 topics).`);
+console.log(" Resource helpers: 17/17 checks passed (class bands, upload types, sizes).");
 
 // PROMPT 7 pure Control Room helpers: activity ranking, area status, compact tiles.
 const quietRegion = {
@@ -635,9 +635,9 @@ assert.equal(percentOf(50, 100), 50);
 assert.equal(percentOf(150, 100), 100);
 assert.equal(percentOf(10, 0), 0);
 assert.equal(activitySummary(quietRegion), "1 active person");
-assert.equal(activitySummary(busyRegion), "2 active people · 3 arcade rounds · 1 mark updated · 4 attendance entries");
+assert.equal(activitySummary(busyRegion), "2 active people - 3 arcade rounds - 1 mark updated - 4 attendance entries");
 assert.equal(activitySummary({ ...quietRegion, activeUsers: 0 }), "No activity in the last 30 days yet.");
-console.log("✅ Control Room helpers: 23/23 checks passed (rankings, status, tiles, summaries).");
+console.log(" Control Room helpers: 23/23 checks passed (rankings, status, tiles, summaries).");
 
 // Direct mobile-money helpers: numbers, masking, 30-day window, status mapping.
 assert.equal(normalizeGhanaPhone("024 123 4567"), "233241234567");
@@ -657,7 +657,7 @@ assert.equal(mapProviderStatus("SUCCESSFUL"), "SUCCESSFUL");
 assert.equal(mapProviderStatus("completed"), "SUCCESSFUL");
 assert.equal(mapProviderStatus("FAILED"), "FAILED");
 assert.equal(mapProviderStatus("pending"), "PENDING");
-console.log("✅ Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
+console.log(" Mobile-money helpers: 14/14 checks passed (Ghana MSISDN, masking, 30-day window, status mapping).");
 
 // Developer subscription switches: global ON/OFF + per-student override precedence.
 assert.equal(globalSubscriptionMode(null), "NORMAL");
@@ -684,7 +684,7 @@ assert.equal(canPurchasePass({ globalMode: "ALL_OFF" }).allowed, false);
 assert.equal(canPurchasePass({ globalMode: "ALL_ON" }).allowed, false);
 assert.equal(canPurchasePass({ globalMode: "ALL_ON", override: "FORCE_OFF" }).allowed, false);
 assert.equal(canPurchasePass({ globalMode: "ALL_OFF", override: "FORCE_ON" }).allowed, false);
-console.log("✅ Subscription switches: 15/15 checks passed (global ON/OFF, per-student precedence, suspension, payment guard).");
+console.log(" Subscription switches: 15/15 checks passed (global ON/OFF, per-student precedence, suspension, payment guard).");
 
 // Ghana locations: display names only, 5 numbered circuits/district,
 // 5 Jokpe School Complex schools/circuit, collision-free codes.
@@ -728,5 +728,5 @@ assert.notEqual(
   locationCode("SCH", ["dst-id", "circuit-1", "Jokpe School Complex1"], 1),
   locationCode("SCH", ["dst-id", "circuit-2", "Jokpe School Complex1"], 1),
 );
-console.log(`✅ Ghana locations: 16 regions, ${ghanaLocationTotals().districts} districts, 5 circuits/district, 5 Jokpe School Complex schools/circuit, clean names & unique codes.`);
+console.log(` Ghana locations: 16 regions, ${ghanaLocationTotals().districts} districts, 5 circuits/district, 5 Jokpe School Complex schools/circuit, clean names & unique codes.`);
 

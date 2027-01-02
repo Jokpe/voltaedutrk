@@ -58,7 +58,7 @@ export function ResetPasswordForm({
     return (
       <div className="mt-6 space-y-4">
         <Alert kind="success">
-          <span className="text-2xl" aria-hidden>✅</span>
+          <span className="text-2xl" aria-hidden></span>
           <p className="mt-2">
             Your password has been changed. Every other device was signed out of your account.
           </p>
@@ -74,7 +74,7 @@ export function ResetPasswordForm({
           href="/login"
           className="inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 font-extrabold text-white shadow-pop"
         >
-          🔑 Go to sign in
+           Go to sign in
         </Link>
       </div>
     );
@@ -83,7 +83,7 @@ export function ResetPasswordForm({
   return (
     <form onSubmit={submit} className="mt-6 space-y-4">
       <div className="rounded-2xl border-2 border-ink/10 bg-sky/15 px-4 py-3 text-sm font-bold text-ink/70">
-        👋 Hello <strong>{name}</strong>. Choose a new password for <strong>{email}</strong>.
+         Hello <strong>{name}</strong>. Choose a new password for <strong>{email}</strong>.
       </div>
 
       <Field label="New password (8+ characters)" htmlFor="reset-password">
@@ -95,7 +95,7 @@ export function ResetPasswordForm({
           minLength={8}
           maxLength={128}
           autoComplete="new-password"
-          placeholder="Make it something only you know 🔐"
+          placeholder="Make it something only you know "
           className={inputClass}
         />
       </Field>
@@ -114,10 +114,10 @@ export function ResetPasswordForm({
         />
       </Field>
 
-      {error && <Alert kind="error">🚫 {error}</Alert>}
+      {error && <Alert kind="error"> {error}</Alert>}
 
       <Button type="submit" tone="grape" className="w-full text-lg" disabled={pending}>
-        {pending ? "Saving…" : "🔐 Save new password"}
+        {pending ? "Saving..." : " Save new password"}
       </Button>
 
       <p className="text-center text-xs font-bold text-ink/50">

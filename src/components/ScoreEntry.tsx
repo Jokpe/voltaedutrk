@@ -30,7 +30,7 @@ export function ScoreEntry({
 }) {
   const [cw, setCw] = useState(classwork === null ? "" : String(classwork));
   const [ex, setEx] = useState(exam === null ? "" : String(exam));
-  // A single mark cannot form a weighted total — both are required.
+  // A single mark cannot form a weighted total - both are required.
   const hasMarks = cw !== "" && ex !== "";
   const preview = hasMarks ? weightedTotal(Number(cw), Number(ex)) : 0;
 
@@ -74,10 +74,10 @@ export function ScoreEntry({
         }`}
         title="Total = classwork x 30% + exam x 70%"
       >
-        {hasMarks ? `${preview}%` : "–"}
+        {hasMarks ? `${preview}%` : "-"}
       </span>
       <Button type="submit" tone="mint" className="min-h-10 px-3 py-2 text-xs">
-        💾 Save
+         Save
       </Button>
     </form>
   );

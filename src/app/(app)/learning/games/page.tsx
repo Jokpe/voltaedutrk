@@ -15,7 +15,7 @@ import { requireActiveSubscription, requireScope } from "@/lib/scope";
 
 export const dynamic = "force-dynamic";
 
-const RANK_MEDALS = ["🥇", "🥈", "🥉"];
+const RANK_MEDALS = ["", "", ""];
 const DEFAULT_LEVEL = "Basic 1";
 
 export default async function GamesPage({
@@ -56,9 +56,9 @@ export default async function GamesPage({
   return (
     <>
       <PageHeader
-        emoji="🎮"
+        emoji=""
         title="The Jokpe Arcade"
-        subtitle="Play, practise and grow your XP — learning should feel like a game!"
+        subtitle="Play, practise and grow your XP - learning should feel like a game!"
         action={<AreaBadge compact />}
       />
 
@@ -72,7 +72,7 @@ export default async function GamesPage({
                 Your class-level games
               </p>
               <h2 className="mt-1 text-xl font-black text-ink">
-                {bandMeta.emoji} {bandMeta.label} · {activeLevel}
+                {bandMeta.emoji} {bandMeta.label} - {activeLevel}
               </h2>
               <p className="mt-1 text-sm font-semibold text-ink/60">
                 {bandMeta.description} {CURRICULUM_GAMES.length} games in Mathematics, Science and English, plus the {GAME_TYPES.length} classics below.
@@ -122,14 +122,14 @@ export default async function GamesPage({
 
       <section className="mt-8">
         <div className="mb-4">
-          <h2 className="text-xl font-black text-ink sm:text-2xl">🕹️ Arcade classics</h2>
+          <h2 className="text-xl font-black text-ink sm:text-2xl"> Arcade classics</h2>
           <p className="text-sm font-bold text-ink/55">Four quick favourites. Every round earns XP!</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {GAME_TYPES.map((game, index) => {
             const note =
               game === "DAILY_QUIZ" && todayPlay
-                ? `Finished today: ${todayPlay.correct}/${todayPlay.total} · +${todayPlay.points} XP`
+                ? `Finished today: ${todayPlay.correct}/${todayPlay.total} - +${todayPlay.points} XP`
                 : undefined;
             return <GameCard key={game} game={game as GameTypeKey} index={index} note={note} />;
           })}
@@ -139,7 +139,7 @@ export default async function GamesPage({
       <section className="mt-8 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
         <Card tint="sunshine">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-black text-ink">🏅 Badge shelf</h2>
+            <h2 className="text-xl font-black text-ink"> Badge shelf</h2>
             <span className="rounded-full bg-white px-3 py-1 text-xs font-black text-ink/60">
               {earned.size}/{BADGES.length}
             </span>
@@ -161,7 +161,7 @@ export default async function GamesPage({
                   }`}
                 >
                   <span className={`text-3xl ${has ? "animate-float" : "grayscale"}`} aria-hidden>
-                    {has ? badge.emoji : "🔒"}
+                    {has ? badge.emoji : ""}
                   </span>
                   <p className="mt-1 text-xs font-black leading-tight text-ink">{badge.label}</p>
                   <p className="mt-0.5 text-[10px] font-bold leading-tight text-ink/50">{badge.description}</p>
@@ -174,13 +174,13 @@ export default async function GamesPage({
         <div className="space-y-5">
           <Card tint="sky">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-black text-ink">⚡ Top XP learners</h2>
-              <span className="text-2xl" aria-hidden>🏆</span>
+              <h2 className="text-xl font-black text-ink"> Top XP learners</h2>
+              <span className="text-2xl" aria-hidden></span>
             </div>
             <p className="mt-1 text-xs font-bold text-ink/55">Only first names are shown on the leaderboard.</p>
             <div className="mt-3 space-y-2">
               {boards.top.length === 0 ? (
-                <EmptyState emoji="🌱" message="No games played in your area yet. Be the first champion!" />
+                <EmptyState emoji="" message="No games played in your area yet. Be the first champion!" />
               ) : (
                 boards.top.map((learner) => (
                   <div
@@ -201,7 +201,7 @@ export default async function GamesPage({
                         {learner.userId === scope.id && <span className="ml-1 text-[10px] text-grape">(you)</span>}
                       </p>
                       <p className="truncate text-[11px] font-bold text-ink/50">
-                        {learner.className ?? "Learner"} · 🔥 {learner.streak}
+                        {learner.className ?? "Learner"} -  {learner.streak}
                       </p>
                     </div>
                     <span className="rounded-full bg-grape/10 px-2.5 py-1 text-xs font-black text-grape">
@@ -215,13 +215,13 @@ export default async function GamesPage({
 
           <Card tint="mint">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-black text-ink">☀️ Today&apos;s quiz stars</h2>
-              <span className="text-2xl" aria-hidden>🌟</span>
+              <h2 className="text-xl font-black text-ink"> Today&apos;s quiz stars</h2>
+              <span className="text-2xl" aria-hidden></span>
             </div>
             <p className="mt-1 text-xs font-bold text-ink/55">Best Daily Quiz score from today.</p>
             <div className="mt-3 space-y-2">
               {boards.daily.length === 0 ? (
-                <EmptyState emoji="☀️" message="The Daily Quiz is waiting for its first star today!" />
+                <EmptyState emoji="" message="The Daily Quiz is waiting for its first star today!" />
               ) : (
                 boards.daily.map((learner) => (
                   <div
@@ -254,13 +254,13 @@ export default async function GamesPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-3 text-xl font-black text-ink">✨ Did you know?</h2>
+        <h2 className="mb-3 text-xl font-black text-ink"> Did you know?</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { emoji: "🌊", title: "Lake Volta", text: "One of the world's largest artificial lakes is right here in the Volta Region!" },
-            { emoji: "⛰️", title: "Mount Afadja", text: "Ghana's highest mountain stands tall in the Volta Region." },
-            { emoji: "🎶", title: "Ewe rhythms", text: "The Volta Region is famous for its drums and dances." },
-            { emoji: "🍲", title: "Fufu & soup", text: "A favourite meal shared by families across Ghana." },
+            { emoji: "", title: "Lake Volta", text: "One of the world's largest artificial lakes is right here in the Volta Region!" },
+            { emoji: "", title: "Mount Afadja", text: "Ghana's highest mountain stands tall in the Volta Region." },
+            { emoji: "", title: "Ewe rhythms", text: "The Volta Region is famous for its drums and dances." },
+            { emoji: "", title: "Fufu & soup", text: "A favourite meal shared by families across Ghana." },
           ].map((fact) => (
             <div key={fact.title} className="rounded-3xl border-[3px] border-ink/10 bg-white p-4 text-center shadow-soft">
               <span className="text-3xl" aria-hidden>{fact.emoji}</span>
@@ -272,7 +272,7 @@ export default async function GamesPage({
       </section>
 
       <p className="mt-6 text-center text-sm font-bold text-ink/50">
-        🎉 Arcade XP is just for fun — it never changes your official school results.
+         Arcade XP is just for fun - it never changes your official school results.
       </p>
     </>
   );

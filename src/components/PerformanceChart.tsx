@@ -11,7 +11,7 @@ const BARS = [
   "bg-tangerine",
 ];
 
-/** A friendly, responsive bar chart — no chart library, no client JavaScript. */
+/** A friendly, responsive bar chart - no chart library, no client JavaScript. */
 export function PerformanceChart({
   title,
   rows,
@@ -28,7 +28,7 @@ export function PerformanceChart({
   return (
     <Card tint="sky">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-black text-ink">📈 {title}</h2>
+        <h2 className="text-xl font-black text-ink"> {title}</h2>
         {average !== null && (
           <span className="rounded-full bg-grape px-4 py-1.5 text-sm font-black text-white">
             Class average {average.toFixed(1)}%
@@ -38,7 +38,7 @@ export function PerformanceChart({
 
       {rows.length === 0 ? (
         <div className="mt-5">
-          <EmptyState emoji="📊" message={emptyMessage} />
+          <EmptyState emoji="" message={emptyMessage} />
         </div>
       ) : (
         <div className="mt-6 space-y-4">
@@ -47,7 +47,7 @@ export function PerformanceChart({
               <div className="mb-1.5 flex items-center justify-between gap-3 text-sm font-black text-ink">
                 <span className="truncate">{row.label}</span>
                 <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-xs text-grape">
-                  {Math.round(row.value)}%{row.detail ? ` · ${row.detail}` : ""}
+                  {Math.round(row.value)}%{row.detail ? ` - ${row.detail}` : ""}
                 </span>
               </div>
               <div className="h-6 overflow-hidden rounded-full border-2 border-ink/10 bg-white/70">

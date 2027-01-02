@@ -37,20 +37,20 @@ export function ForgotPasswordForm() {
     return (
       <div className="mt-6 space-y-4">
         <Alert kind="success">
-          <span className="text-2xl" aria-hidden>📬</span>
+          <span className="text-2xl" aria-hidden></span>
           <p className="mt-2">{result.message}</p>
         </Alert>
 
         {!result.emailConfigured && (
           <div className="rounded-2xl border-2 border-ink/10 bg-sunshine/15 px-4 py-3 text-sm font-bold text-ink/70">
-            💡 A headteacher, circuit, district or region admin can create a one-time link for you
+             A headteacher, circuit, district or region admin can create a one-time link for you
             from the <strong>People</strong> page. The link works once and expires after 45 minutes.
           </div>
         )}
 
         {result.emailConfigured && !result.delivered && (
           <div className="rounded-2xl border-2 border-ink/10 bg-sky/15 px-4 py-3 text-sm font-bold text-ink/70">
-            💡 No email? Ask your school administrator to create a one-time reset link for you.
+             No email? Ask your school administrator to create a one-time reset link for you.
           </div>
         )}
 
@@ -59,7 +59,7 @@ export function ForgotPasswordForm() {
             href="/login"
             className="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 font-extrabold text-white shadow-pop"
           >
-            ← Back to sign in
+            - Back to sign in
           </Link>
           <button
             type="button"
@@ -95,10 +95,10 @@ export function ForgotPasswordForm() {
         address has an account.
       </p>
 
-      {error && <Alert kind="error">🚫 {error}</Alert>}
+      {error && <Alert kind="error"> {error}</Alert>}
 
       <Button type="submit" tone="grape" className="w-full text-lg" disabled={pending}>
-        {pending ? "Checking…" : "📧 Send reset link"}
+        {pending ? "Checking..." : " Send reset link"}
       </Button>
 
       <p className="text-center text-xs font-bold text-ink/50">

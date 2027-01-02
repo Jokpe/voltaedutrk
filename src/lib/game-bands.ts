@@ -20,32 +20,32 @@ export const GAME_BAND_META: Record<
 > = {
   KG: {
     label: "Kindergarten",
-    emoji: "🧸",
+    emoji: "",
     description: "Counting, shapes, sounds, first words and the world around us.",
     levels: GAME_BAND_LEVELS.KG,
   },
   LOWER_PRIMARY: {
     label: "Lower Primary",
-    emoji: "✏️",
-    description: "Basic 1–3 numeracy, plants and animals, phonics and simple grammar.",
+    emoji: "",
+    description: "Basic 1-3 numeracy, plants and animals, phonics and simple grammar.",
     levels: GAME_BAND_LEVELS.LOWER_PRIMARY,
   },
   UPPER_PRIMARY: {
     label: "Upper Primary",
-    emoji: "📗",
-    description: "Basic 4–6 fractions, measurement, agriculture, energy and sentence skills.",
+    emoji: "",
+    description: "Basic 4-6 fractions, measurement, agriculture, energy and sentence skills.",
     levels: GAME_BAND_LEVELS.UPPER_PRIMARY,
   },
   JHS: {
     label: "Junior High",
-    emoji: "📘",
-    description: "JHS 1–3 algebra, ratios, electricity, environment and comprehension.",
+    emoji: "",
+    description: "JHS 1-3 algebra, ratios, electricity, environment and comprehension.",
     levels: GAME_BAND_LEVELS.JHS,
   },
   SHS: {
     label: "Senior High",
-    emoji: "🎓",
-    description: "SHS 1–3 advanced practice in Maths, Science and English.",
+    emoji: "",
+    description: "SHS 1-3 advanced practice in Maths, Science and English.",
     levels: GAME_BAND_LEVELS.SHS,
   },
 };

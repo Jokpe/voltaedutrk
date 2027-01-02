@@ -43,22 +43,22 @@ export default async function SchoolPage() {
   return (
     <>
       <PageHeader
-        emoji="🏫"
+        emoji=""
         title="School desk"
-        subtitle={`${school?.name ?? "My school"} · ${areaLabel}`}
+        subtitle={`${school?.name ?? "My school"} - ${areaLabel}`}
         action={<AreaBadge compact />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard emoji="👩‍🏫" label="Teachers" value={teachers.length} index={0} />
-        <StatCard emoji="🧒" label="Learners" value={students.length} index={1} />
-        <StatCard emoji="🎒" label="Classes" value={classes.length} index={2} />
-        <StatCard emoji="📚" label="Subject assignments" value={assignments} index={3} />
+        <StatCard emoji="" label="Teachers" value={teachers.length} index={0} />
+        <StatCard emoji="" label="Learners" value={students.length} index={1} />
+        <StatCard emoji="" label="Classes" value={classes.length} index={2} />
+        <StatCard emoji="" label="Subject assignments" value={assignments} index={3} />
       </div>
 
       <section className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink">👩‍🏫 Add a teacher</h2>
+          <h2 className="text-xl font-black text-ink"> Add a teacher</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">They join this school automatically and can be assigned to classes.</p>
           <form action={createUser} className="mt-5 grid gap-4 sm:grid-cols-2">
             <input type="hidden" name="role" value={Role.TEACHER} />
@@ -72,7 +72,7 @@ export default async function SchoolPage() {
               <input id="teacher-password" name="password" type="text" required minLength={8} defaultValue="Volta123!" className={inputClass} />
             </Field>
             <Field label="Emoji avatar" htmlFor="teacher-emoji">
-              <input id="teacher-emoji" name="emoji" defaultValue="👩‍🏫" maxLength={8} className={inputClass} />
+              <input id="teacher-emoji" name="emoji" defaultValue="" maxLength={8} className={inputClass} />
             </Field>
             <div className="sm:col-span-2">
               <p className="mb-1.5 text-sm font-extrabold text-ink/80">Classes they teach</p>
@@ -86,13 +86,13 @@ export default async function SchoolPage() {
               </div>
             </div>
             <div className="sm:col-span-2">
-              <Button type="submit" tone="grape" className="w-full text-lg">👩‍🏫 Add teacher</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg"> Add teacher</Button>
             </div>
           </form>
         </Card>
 
         <Card tint="mint">
-          <h2 className="text-xl font-black text-ink">🧒 Add a learner</h2>
+          <h2 className="text-xl font-black text-ink"> Add a learner</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">Learners are placed in a class and enrolled automatically.</p>
           <form action={createUser} className="mt-5 grid gap-4 sm:grid-cols-2">
             <input type="hidden" name="role" value={Role.STUDENT} />
@@ -105,44 +105,44 @@ export default async function SchoolPage() {
             <Field label="Temporary password" htmlFor="student-password">
               <input id="student-password" name="password" type="text" required minLength={8} defaultValue="Volta123!" className={inputClass} />
             </Field>
-            <Field label="Class 🎒" htmlFor="student-class">
+            <Field label="Class " htmlFor="student-class">
               <select id="student-class" name="classId" required className={inputClass}>
-                <option value="">Choose a class…</option>
+                <option value="">Choose a class...</option>
                 {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
               </select>
             </Field>
             <div className="sm:col-span-2">
-              <Button type="submit" tone="grape" className="w-full text-lg">🧒 Add learner</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg"> Add learner</Button>
             </div>
           </form>
         </Card>
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-4 text-xl font-black text-ink sm:text-2xl">🚀 School tools</h2>
+        <h2 className="mb-4 text-xl font-black text-ink sm:text-2xl"> School tools</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <LinkButton href="/manage/classes" tone="sky" className="h-full flex-col gap-1 py-5 text-center">
-            <span className="text-3xl">🎒</span><span className="text-sm">Create classes</span>
+            <span className="text-3xl"></span><span className="text-sm">Create classes</span>
           </LinkButton>
           <LinkButton href="/school/subjects" tone="grape" className="h-full flex-col gap-1 py-5 text-center">
-            <span className="text-3xl">📚</span><span className="text-sm">Assign subjects</span>
+            <span className="text-3xl"></span><span className="text-sm">Assign subjects</span>
           </LinkButton>
           <LinkButton href="/school/promote" tone="sunshine" className="h-full flex-col gap-1 py-5 text-center">
-            <span className="text-3xl">🎓</span><span className="text-sm">Promote learners</span>
+            <span className="text-3xl"></span><span className="text-sm">Promote learners</span>
           </LinkButton>
           <LinkButton href="/school/timetable" tone="mint" className="h-full flex-col gap-1 py-5 text-center">
-            <span className="text-3xl">🗓️</span><span className="text-sm">Build timetable</span>
+            <span className="text-3xl"></span><span className="text-sm">Build timetable</span>
           </LinkButton>
           <LinkButton href="/school/site" tone="bubblegum" className="h-full flex-col gap-1 py-5 text-center">
-            <span className="text-3xl">🌐</span><span className="text-sm">My public website</span>
+            <span className="text-3xl"></span><span className="text-sm">My public website</span>
           </LinkButton>
         </div>
       </section>
 
       <section className="mt-9">
-        <h2 className="mb-4 text-xl font-black text-ink">👩‍🏫 Teachers ({teachers.length})</h2>
+        <h2 className="mb-4 text-xl font-black text-ink"> Teachers ({teachers.length})</h2>
         {teachers.length === 0 ? (
-          <EmptyState emoji="👩‍🏫" message="No teachers yet. Add one above." />
+          <EmptyState emoji="" message="No teachers yet. Add one above." />
         ) : (
           <Table>
             <thead><tr><th className={thClass}>Teacher</th><th className={thClass}>Email</th><th className={thClass}>Classes</th><th className={thClass}>Status</th></tr></thead>
@@ -152,7 +152,7 @@ export default async function SchoolPage() {
                   <td className={tdClass}><span className="text-lg">{teacher.emoji}</span> <span className="font-black">{teacher.name}</span></td>
                   <td className={tdClass}><span className="text-xs font-bold text-ink/60">{teacher.email}</span></td>
                   <td className={tdClass}>{teacher.teacherClasses.length}</td>
-                  <td className={tdClass}>{teacher.active ? "✅ Active" : "⛔ Suspended"}</td>
+                  <td className={tdClass}>{teacher.active ? " Active" : " Suspended"}</td>
                 </tr>
               ))}
             </tbody>
@@ -161,9 +161,9 @@ export default async function SchoolPage() {
       </section>
 
       <section className="mt-9">
-        <h2 className="mb-4 text-xl font-black text-ink">🧒 Learners ({students.length})</h2>
+        <h2 className="mb-4 text-xl font-black text-ink"> Learners ({students.length})</h2>
         {students.length === 0 ? (
-          <EmptyState emoji="🧒" message="No learners yet. Add one above." />
+          <EmptyState emoji="" message="No learners yet. Add one above." />
         ) : (
           <Table>
             <thead><tr><th className={thClass}>Learner</th><th className={thClass}>Email</th><th className={thClass}>Class</th></tr></thead>
@@ -172,13 +172,13 @@ export default async function SchoolPage() {
                 <tr key={student.id}>
                   <td className={tdClass}><span className="text-lg">{student.emoji}</span> <span className="font-black">{student.name}</span></td>
                   <td className={tdClass}><span className="text-xs font-bold text-ink/60">{student.email}</span></td>
-                  <td className={tdClass}>{student.class?.name ?? "—"}</td>
+                  <td className={tdClass}>{student.class?.name ?? "-"}</td>
                 </tr>
               ))}
             </tbody>
           </Table>
         )}
-        <div className="mt-4"><Alert kind="info">🔒 Every list on this page is filtered by your schoolId. No other school can appear here.</Alert></div>
+        <div className="mt-4"><Alert kind="info"> Every list on this page is filtered by your schoolId. No other school can appear here.</Alert></div>
       </section>
     </>
   );

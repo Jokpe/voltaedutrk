@@ -97,9 +97,9 @@ export function resetEmail(name: string, url: string) {
     url,
     "",
     `The link expires in ${RESET_TOKEN_TTL_MINUTES} minutes and can only be used once.`,
-    "If you did not ask for this, you can ignore this message — your password has not changed.",
+    "If you did not ask for this, you can ignore this message - your password has not changed.",
     "",
-    "Jokpe EduTrk · Learn Together, Beyond Your School",
+    "Jokpe EduTrk - Learn Together, Beyond Your School",
   ].join("\n");
 
   const html = `<!doctype html>
@@ -114,8 +114,8 @@ export function resetEmail(name: string, url: string) {
         <a href="${safeUrl}" style="display:inline-block;background:#7c5cff;color:#fff;text-decoration:none;font-weight:900;padding:14px 22px;border-radius:16px;border:3px solid #20244a">Choose a new password</a>
       </p>
       <p style="font-size:14px;line-height:1.6">This link expires in ${RESET_TOKEN_TTL_MINUTES} minutes and can only be used once.</p>
-      <p style="font-size:14px;line-height:1.6">If you did not ask for this, ignore this message — your password has not changed.</p>
-      <p style="margin-top:24px;font-size:12px;font-weight:800;color:#7c5cff">Jokpe EduTrk · Learn Together, Beyond Your School 🇬🇭</p>
+      <p style="font-size:14px;line-height:1.6">If you did not ask for this, ignore this message - your password has not changed.</p>
+      <p style="margin-top:24px;font-size:12px;font-weight:800;color:#7c5cff">Jokpe EduTrk - Learn Together, Beyond Your School </p>
     </div>
   </body>
 </html>`;

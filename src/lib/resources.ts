@@ -22,7 +22,7 @@ export type ResourceKindMeta = {
 export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   AUDIO: {
     label: "Audio",
-    emoji: "🎧",
+    emoji: "",
     accept: "audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/x-m4a,audio/aac",
     mime: [
       "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/ogg",
@@ -33,7 +33,7 @@ export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   },
   VIDEO: {
     label: "Video",
-    emoji: "🎬",
+    emoji: "",
     accept: "video/mp4,video/webm,video/quicktime",
     mime: ["video/mp4", "video/webm", "video/quicktime"],
     maxBytes: 120 * MB,
@@ -41,7 +41,7 @@ export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   },
   PDF: {
     label: "PDF",
-    emoji: "📄",
+    emoji: "",
     accept: "application/pdf",
     mime: ["application/pdf"],
     maxBytes: 25 * MB,
@@ -49,7 +49,7 @@ export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   },
   PHOTO: {
     label: "Photo",
-    emoji: "🖼️",
+    emoji: "",
     accept: "image/png,image/jpeg,image/webp,image/gif",
     mime: ["image/png", "image/jpeg", "image/webp", "image/gif"],
     maxBytes: 10 * MB,
@@ -57,7 +57,7 @@ export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   },
   QUIZ: {
     label: "Quiz",
-    emoji: "🧠",
+    emoji: "",
     accept: "",
     mime: [],
     maxBytes: 0,
@@ -65,7 +65,7 @@ export const RESOURCE_KIND_META: Record<ResourceKindKey, ResourceKindMeta> = {
   },
   LINK: {
     label: "Link",
-    emoji: "🔗",
+    emoji: "",
     accept: "",
     mime: [],
     maxBytes: 0,
@@ -80,10 +80,10 @@ export const CLASS_BAND_META: Record<
   ClassBandKey,
   { label: string; emoji: string; description: string }
 > = {
-  KG: { label: "KG", emoji: "🧸", description: "Kindergarten · KG 1–2" },
-  PRIMARY: { label: "Primary", emoji: "✏️", description: "Primary · Basic 1–6" },
-  JHS: { label: "JHS", emoji: "📗", description: "Junior High · JHS 1–3" },
-  SHS: { label: "SHS", emoji: "🎓", description: "Senior High · SHS 1–3" },
+  KG: { label: "KG", emoji: "", description: "Kindergarten - KG 1-2" },
+  PRIMARY: { label: "Primary", emoji: "", description: "Primary - Basic 1-6" },
+  JHS: { label: "JHS", emoji: "", description: "Junior High - JHS 1-3" },
+  SHS: { label: "SHS", emoji: "", description: "Senior High - SHS 1-3" },
 };
 
 export function isResourceKind(value: string): value is ResourceKindKey {
@@ -94,7 +94,7 @@ export function isClassBand(value: string): value is ClassBandKey {
   return (CLASS_BANDS as readonly string[]).includes(value);
 }
 
-/** "KG 1" → KG, "Basic 3" → PRIMARY, "JHS 2" → JHS, "SHS 1" → SHS. */
+/** "KG 1" - KG, "Basic 3" - PRIMARY, "JHS 2" - JHS, "SHS 1" - SHS. */
 export function bandFromClassLevel(level: string): ClassBandKey | null {
   const value = level.trim().toUpperCase();
   if (value.startsWith("KG")) return "KG";
@@ -106,7 +106,7 @@ export function bandFromClassLevel(level: string): ClassBandKey | null {
 
 /** Human-friendly file size for the developer hub. */
 export function formatBytes(bytes: number | null | undefined): string {
-  if (!bytes || bytes <= 0) return "—";
+  if (!bytes || bytes <= 0) return "-";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < MB) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / MB).toFixed(1)} MB`;

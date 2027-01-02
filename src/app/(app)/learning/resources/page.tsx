@@ -168,11 +168,11 @@ export default async function ResourcesPage({
   return (
     <>
       <PageHeader
-        emoji="📚"
+        emoji=""
         title={heading}
         subtitle={
           activeBand
-            ? `Showing ${CLASS_BAND_META[activeBand].label} resources first — search and explore below.`
+            ? `Showing ${CLASS_BAND_META[activeBand].label} resources first - search and explore below.`
             : "Audio, video, PDFs, photos and quizzes for every learner."
         }
         action={<AreaBadge compact />}
@@ -183,10 +183,10 @@ export default async function ResourcesPage({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-wide text-ink/55">
-                🇬🇭 GES Standard-Based Curriculum · Basic School
+                 GES Standard-Based Curriculum - Basic School
               </p>
               <h2 className="mt-1 text-xl font-black text-ink sm:text-2xl">
-                {gesBandMeta.emoji} {gesLevel} · {gesBandMeta.label} learning resources
+                {gesBandMeta.emoji} {gesLevel} - {gesBandMeta.label} learning resources
               </h2>
               <p className="mt-1 text-sm font-semibold text-ink/60">
                 {gesBandMeta.description} {RESOURCES_PER_LEVEL} lessons with activities,
@@ -205,7 +205,7 @@ export default async function ResourcesPage({
                   : "border-2 border-ink/10 bg-white text-ink/70 hover:bg-cream"
               }`}
             >
-              🌍 All subjects ({RESOURCES_PER_LEVEL})
+               All subjects ({RESOURCES_PER_LEVEL})
             </Link>
             {RESOURCE_SUBJECTS.map((subject) => {
               const meta = RESOURCE_SUBJECT_META[subject];
@@ -229,15 +229,15 @@ export default async function ResourcesPage({
 
         <div className="mb-3 mt-7 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-black text-ink">
-            {learnerView ? "📖 Your GES lessons" : "📖 GES curriculum lessons"} ({gesResources.length})
+            {learnerView ? " Your GES lessons" : " GES curriculum lessons"} ({gesResources.length})
           </h2>
           <span className="rounded-full bg-mint/25 px-3 py-1 text-xs font-black text-ink">
-            ✅ Free core learning · no Student Pass needed
+             Free core learning - no Student Pass needed
           </span>
         </div>
 
         {gesResources.length === 0 ? (
-          <EmptyState emoji="📖" message="Choose another subject or class level to see GES lessons." />
+          <EmptyState emoji="" message="Choose another subject or class level to see GES lessons." />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {gesResources.map((resource) => (
@@ -248,7 +248,7 @@ export default async function ResourcesPage({
 
         <p className="mt-4">
           <Alert kind="info">
-            🇬🇭 {CURRICULUM_RESOURCE_COUNT} GES-aligned resources cover KG 1 → JHS 3 across English,
+             {CURRICULUM_RESOURCE_COUNT} GES-aligned resources cover KG 1 - JHS 3 across English,
             Mathematics, Science (including Agric and Technical Drawing), History, Social Studies and
             Computing. Every lesson works offline and includes a practice quiz and a downloadable handout.
             Religious studies is not offered.
@@ -259,7 +259,7 @@ export default async function ResourcesPage({
       <section className="mt-10">
         <div className="mb-4">
           <h2 className="text-xl font-black text-ink sm:text-2xl">
-            {learnerView ? "📥 Shared resources from your school" : "📚 School & teacher resources"}
+            {learnerView ? " Shared resources from your school" : " School & teacher resources"}
           </h2>
           <p className="text-sm font-bold text-ink/55">
             Audio, video, PDFs, photos, links and quizzes shared by your teachers and school.
@@ -268,7 +268,7 @@ export default async function ResourcesPage({
 
       {staffView && (
         <Card tint="mint">
-          <h2 className="text-xl font-black text-ink">➕ Share a resource with your class</h2>
+          <h2 className="text-xl font-black text-ink">+ Share a resource with your class</h2>
           <form action={createResource} className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Title" htmlFor="resource-title">
               <input
@@ -286,7 +286,7 @@ export default async function ResourcesPage({
                 name="url"
                 type="url"
                 required
-                placeholder="https://…"
+                placeholder="https://..."
                 className={inputClass}
               />
             </Field>
@@ -294,14 +294,14 @@ export default async function ResourcesPage({
               <input
                 id="resource-emoji"
                 name="emoji"
-                defaultValue="📚"
+                defaultValue=""
                 maxLength={8}
                 className={inputClass}
               />
             </Field>
             <Field label="Class (optional)" htmlFor="resource-class">
               <select id="resource-class" name="classId" className={inputClass}>
-                <option value="">— school / national —</option>
+                <option value="">- school / national -</option>
                 {classes.map((item) => (
                   <option key={item.id} value={item.id}>
                     {item.name}
@@ -326,7 +326,7 @@ export default async function ResourcesPage({
             </div>
             <div className="sm:col-span-2">
               <Button type="submit" tone="grape" className="w-full text-lg">
-                📚 Share resource
+                 Share resource
               </Button>
             </div>
           </form>
@@ -334,7 +334,7 @@ export default async function ResourcesPage({
       )}
 
       <Card tint="white">
-        <h2 className="text-xl font-black text-ink">🔎 Search shared resources</h2>
+        <h2 className="text-xl font-black text-ink"> Search shared resources</h2>
         <form method="get" className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <input type="hidden" name="level" value={gesLevel} />
           <Field label="Search" htmlFor="resource-search">
@@ -342,7 +342,7 @@ export default async function ResourcesPage({
               id="resource-search"
               name="q"
               defaultValue={query}
-              placeholder="Title or words…"
+              placeholder="Title or words..."
               className={inputClass}
             />
           </Field>
@@ -363,7 +363,7 @@ export default async function ResourcesPage({
               defaultValue={activeBand ?? (hasBandParam ? "ALL" : "")}
               className={inputClass}
             >
-              <option value="ALL">🌍 All classes</option>
+              <option value="ALL"> All classes</option>
               {CLASS_BANDS.map((band) => (
                 <option key={band} value={band}>
                   {CLASS_BAND_META[band].emoji} {CLASS_BAND_META[band].label}
@@ -383,14 +383,14 @@ export default async function ResourcesPage({
           </Field>
           <div className="flex items-end gap-2">
             <Button type="submit" tone="grape" className="flex-1">
-              🔎 Search
+               Search
             </Button>
           </div>
         </form>
         {(query || activeKind || hasBandParam || subjectId) && (
           <div className="mt-3">
             <LinkButton href="/learning/resources" tone="white" className="min-h-10 px-4 py-2 text-sm">
-              ✨ Clear filters
+               Clear filters
             </LinkButton>
           </div>
         )}
@@ -399,7 +399,7 @@ export default async function ResourcesPage({
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-black text-ink">
-            {learnerView ? "📥 New Resources For You" : "📚 Resources for you"} ({resources.length})
+            {learnerView ? " New Resources For You" : " Resources for you"} ({resources.length})
           </h2>
           {activeBand && (
             <span className="rounded-full bg-sunshine/40 px-3 py-1 text-xs font-black text-ink">
@@ -410,7 +410,7 @@ export default async function ResourcesPage({
 
         {resources.length === 0 ? (
           <EmptyState
-            emoji="📚"
+            emoji=""
             message="No resources match this search yet. Try clearing the filters or checking another class band."
           />
         ) : (
@@ -423,8 +423,8 @@ export default async function ResourcesPage({
 
         <p className="mt-4">
           <Alert kind="info">
-            🔒 Shared resources are filtered to your school, class (or your children&apos;s classes) and
-            national developer resources. Tap ❤️ to like and 💬 to encourage the teacher.
+             Shared resources are filtered to your school, class (or your children&apos;s classes) and
+            national developer resources. Tap  to like and  to encourage the teacher.
           </Alert>
         </p>
       </section>

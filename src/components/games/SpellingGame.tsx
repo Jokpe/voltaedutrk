@@ -124,7 +124,7 @@ export function SpellingGame({
     <section className="rounded-blob border-[3px] border-ink/10 bg-mint/15 p-4 shadow-soft sm:p-7">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-black text-ink/60">Word {index + 1} of {total}</p>
-        <p className="rounded-full bg-sunshine px-3 py-1 text-xs font-black text-ink">🐝 {correct} correct</p>
+        <p className="rounded-full bg-sunshine px-3 py-1 text-xs font-black text-ink"> {correct} correct</p>
       </div>
 
       <div className="mt-3 h-3 overflow-hidden rounded-full bg-ink/10">
@@ -148,7 +148,7 @@ export function SpellingGame({
             <span className="text-5xl" aria-hidden>{round.emoji}</span>
             <p className="mt-2 text-xs font-black uppercase tracking-wider text-mint">Clue</p>
             <p className="mt-1 text-lg font-black leading-snug text-ink">{round.clue}</p>
-            <p className="mt-2 text-xs font-bold text-ink/55">{round.word.length} letters · starts with “{round.word[0]}”</p>
+            <p className="mt-2 text-xs font-bold text-ink/55">{round.word.length} letters - starts with {round.word[0]}</p>
           </div>
 
           <div className="mt-4 flex justify-center gap-1.5">
@@ -165,7 +165,7 @@ export function SpellingGame({
                         : "border-dashed border-ink/20 bg-white text-ink/30"
                 }`}
               >
-                {picked[slotIndex] !== undefined ? round.letters[picked[slotIndex]] : "•"}
+                {picked[slotIndex] !== undefined ? round.letters[picked[slotIndex]] : "-"}
               </span>
             ))}
           </div>
@@ -201,9 +201,9 @@ export function SpellingGame({
               }`}
             >
               {checked ? (
-                <>🎉 Yes! “{round.word}” is correct!</>
+                <> Yes! {round.word} is correct!</>
               ) : (
-                <>💪 Close! The word is “{round.word}”. You used “{attempt}”.</>
+                <> Close! The word is {round.word}. You used {attempt}.</>
               )}
             </motion.div>
           ) : (
@@ -214,7 +214,7 @@ export function SpellingGame({
                 disabled={picked.length === 0}
                 className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink shadow-pop transition hover:-translate-y-0.5 disabled:opacity-40"
               >
-                ⌫ Undo
+                 Undo
               </button>
               <button
                 type="button"
@@ -222,7 +222,7 @@ export function SpellingGame({
                 disabled={picked.length !== round.word.length}
                 className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-mint px-5 py-2 text-base font-black text-white shadow-pop transition hover:-translate-y-0.5 disabled:opacity-40"
               >
-                ✅ Check word
+                 Check word
               </button>
             </div>
           )}
@@ -230,7 +230,7 @@ export function SpellingGame({
       </AnimatePresence>
 
       <p className="mt-4 text-center text-xs font-bold text-ink/45">
-        🐝 Tap the letters in the right order. Every word is a new adventure!
+         Tap the letters in the right order. Every word is a new adventure!
       </p>
     </section>
   );

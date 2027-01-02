@@ -31,7 +31,7 @@ async function uniqueSlug(base: string): Promise<string> {
 
 /**
  * Called the moment a Region / District / Circuit / School is created, and by
- * the seed for existing rows. Safe to call twice — it never overwrites edits.
+ * the seed for existing rows. Safe to call twice - it never overwrites edits.
  */
 export async function ensureSiteContent(level: SiteLevel, areaId: string, name: string) {
   const where = areaWhere(level, areaId);
@@ -44,7 +44,7 @@ export async function ensureSiteContent(level: SiteLevel, areaId: string, name: 
       ...where,
       slug: await uniqueSlug(baseSlug(name, level)),
       about: defaultAbout(level, name),
-      tagline: level === SiteLevel.SCHOOL ? "Learn · Play · Grow" : `Welcome to ${name}`,
+      tagline: level === SiteLevel.SCHOOL ? "Learn - Play - Grow" : `Welcome to ${name}`,
     },
   });
 }

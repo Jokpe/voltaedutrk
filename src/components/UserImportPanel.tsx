@@ -28,7 +28,7 @@ export function UserImportPanel() {
     <section className="mt-10 rounded-3xl border-[3px] border-ink/10 bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-black text-ink">📥 Import accounts from CSV</h2>
+          <h2 className="text-xl font-black text-ink"> Import accounts from CSV</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             Dry run first. Nothing is created until you review the rows and commit.
           </p>
@@ -38,7 +38,7 @@ export function UserImportPanel() {
           download="jokpe-edutrk-users-template.csv"
           className="rounded-2xl border-[3px] border-ink/10 bg-cream px-4 py-2 text-sm font-black text-ink"
         >
-          ⬇️ Template
+          v Template
         </a>
       </div>
 
@@ -126,7 +126,7 @@ export function UserImportPanel() {
             disabled={pending || csv.trim() === ""}
             className="rounded-2xl border-[3px] border-ink/10 bg-sunshine px-5 py-2 text-sm font-black text-ink disabled:opacity-50"
           >
-            {pending ? "Working…" : "1. Dry run"}
+            {pending ? "Working..." : "1. Dry run"}
           </button>
           <button
             type="submit"

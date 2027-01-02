@@ -143,28 +143,28 @@ export function formatCurriculumHandout(resource: CurriculumResource): string {
   const subject = RESOURCE_SUBJECT_META[resource.subject];
   const lines: string[] = [
     "============================================================",
-    "JOKPE EDUTRK · GES STANDARD-BASED CURRICULUM (BASIC SCHOOL)",
+    "JOKPE EDUTRK - GES STANDARD-BASED CURRICULUM (BASIC SCHOOL)",
     "============================================================",
     `${resource.emoji} ${resource.title}`,
     `Class: ${resource.level} (${BASIC_BAND_META[resource.band].label})`,
-    `Subject: ${subject.label} · GES Strand: ${resource.strand}`,
+    `Subject: ${subject.label} - GES Strand: ${resource.strand}`,
     "",
     `Summary: ${resource.summary}`,
     "",
     "LEARNING OBJECTIVES",
-    ...resource.objectives.map((item) => `  - ${item}`),
+    ...resource.objectives.map((item) => ` - ${item}`),
     "",
     "LESSON NOTES",
   ];
 
   for (const note of resource.notes) {
     lines.push("", note.heading, note.body);
-    if (note.points?.length) lines.push(...note.points.map((point) => `  • ${point}`));
+    if (note.points?.length) lines.push(...note.points.map((point) => ` - ${point}`));
   }
 
   lines.push("", "KEY TERMS");
   for (const [term, meaning] of resource.keyTerms) {
-    lines.push(`  ${term}: ${meaning}`);
+    lines.push(` ${term}: ${meaning}`);
   }
 
   lines.push(
@@ -172,7 +172,7 @@ export function formatCurriculumHandout(resource: CurriculumResource): string {
     "HANDS-ON ACTIVITY",
     `${resource.activity.title}`,
     `Materials: ${resource.activity.materials}`,
-    ...resource.activity.steps.map((step, index) => `  ${index + 1}. ${step}`),
+    ...resource.activity.steps.map((step, index) => ` ${index + 1}. ${step}`),
     "",
     "PRACTICE QUIZ",
   );
@@ -180,7 +180,7 @@ export function formatCurriculumHandout(resource: CurriculumResource): string {
   resource.questions.forEach((question, index) => {
     lines.push(`${index + 1}. ${question.prompt}`);
     question.options.forEach((option, optionIndex) => {
-      lines.push(`   ${LETTERS[optionIndex]}. ${option}`);
+      lines.push(` ${LETTERS[optionIndex]}. ${option}`);
     });
   });
 
@@ -189,14 +189,14 @@ export function formatCurriculumHandout(resource: CurriculumResource): string {
     const letter = LETTERS[question.answerIndex];
     lines.push(
       `${index + 1}. ${letter}. ${question.options[question.answerIndex]}`,
-      `   ${question.explanation}`,
+      ` ${question.explanation}`,
     );
   });
 
   lines.push(
     "",
     "------------------------------------------------------------",
-    "Free core learning resource · Jokpe EduTrk · Ghana",
+    "Free core learning resource - Jokpe EduTrk - Ghana",
     "Practice more games in The Jokpe Arcade (Student Pass).",
   );
   return lines.join("\n");

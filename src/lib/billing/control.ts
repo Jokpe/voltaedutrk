@@ -23,11 +23,11 @@ export function globalSubscriptionMode(forceEnabled: boolean | null | undefined)
 
 /**
  * Precedence (highest first):
- * 1. Area suspension — a suspended area has no access to anything.
- * 2. Per-student developer override — lets the developer exempt one learner
+ * 1. Area suspension - a suspended area has no access to anything.
+ * 2. Per-student developer override - lets the developer exempt one learner
  *    from either a global ALL_ON or ALL_OFF switch.
- * 3. Global developer switch — ON / OFF for every student.
- * 4. Paid 30-day pass — normal billing mode.
+ * 3. Global developer switch - ON / OFF for every student.
+ * 4. Paid 30-day pass - normal billing mode.
  */
 export function resolveSubscriptionAccess(input: {
   globalMode: GlobalSubscriptionMode;

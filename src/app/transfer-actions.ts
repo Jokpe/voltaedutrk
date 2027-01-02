@@ -226,7 +226,7 @@ export async function requestTransfer(formData: FormData) {
   if (!student || student.role !== Role.STUDENT)
     throw new Error("That learner could not be found.");
   if (student.schoolId !== scope.schoolId)
-    throw new Error("🚫 You can only transfer learners from your own school.");
+    throw new Error(" You can only transfer learners from your own school.");
   if (!student.classId || !student.class)
     throw new Error("This learner has no current class. Add them to a class first.");
   if (student.schoolId === toSchoolId)
@@ -304,7 +304,7 @@ export async function requestTransfer(formData: FormData) {
   await audit(
     scope,
     "TRANSFER_REQUESTED",
-    `Transfer requested: ${student.name}, ${fromSchool.name} → ${toSchool.name} (${toClass.name}), effective ${effectiveDate.toISOString().slice(0, 10)}`
+    `Transfer requested: ${student.name}, ${fromSchool.name} - ${toSchool.name} (${toClass.name}), effective ${effectiveDate.toISOString().slice(0, 10)}`
   );
   refreshTransfers();
   redirect(`/transfers/${request.id}`);
@@ -344,7 +344,7 @@ export async function decideTransfer(formData: FormData) {
   if (
     !canDecide(plan, transfer.currentStage, decidedApproverIds(transfer.approvals), actor)
   ) {
-    throw new Error("🚫 It is not your turn to decide this transfer, or you have already signed it.");
+    throw new Error(" It is not your turn to decide this transfer, or you have already signed it.");
   }
 
   const stage = plan[transfer.currentStage];
@@ -378,7 +378,7 @@ export async function decideTransfer(formData: FormData) {
           actorId: scope.id,
           actorName: scope.name,
           action: "TRANSFER_REJECTED",
-          summary: `Transfer rejected at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}${comment ? ` — ${comment}` : ""}`,
+          summary: `Transfer rejected at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} - ${transfer.toSchoolName}${comment ? ` - ${comment}` : ""}`,
         },
       });
       await notifyTransfer(
@@ -433,7 +433,7 @@ export async function decideTransfer(formData: FormData) {
           actorId: scope.id,
           actorName: scope.name,
           action: "TRANSFER_APPROVED",
-          summary: `Transfer approved at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}`,
+          summary: `Transfer approved at ${stage.title}: ${transfer.studentName}, ${transfer.fromSchoolName} - ${transfer.toSchoolName}`,
         },
       });
       await notifyTransfer(
@@ -486,7 +486,7 @@ export async function decideTransfer(formData: FormData) {
             actorId: scope.id,
             actorName: scope.name,
             action: "TRANSFER_SCHEDULED",
-            summary: `Transfer fully approved: ${fresh.studentName}, ${fresh.fromSchoolName} → ${fresh.toSchoolName}. Scheduled for ${fresh.effectiveDate.toISOString().slice(0, 10)}.`,
+            summary: `Transfer fully approved: ${fresh.studentName}, ${fresh.fromSchoolName} - ${fresh.toSchoolName}. Scheduled for ${fresh.effectiveDate.toISOString().slice(0, 10)}.`,
           },
         });
         await notifyTransfer(
@@ -538,7 +538,7 @@ export async function cancelTransfer(formData: FormData) {
         actorId: scope.id,
         actorName: scope.name,
         action: "TRANSFER_CANCELLED",
-        summary: `Transfer cancelled: ${transfer.studentName}, ${transfer.fromSchoolName} → ${transfer.toSchoolName}${reason ? ` — ${reason}` : ""}`,
+        summary: `Transfer cancelled: ${transfer.studentName}, ${transfer.fromSchoolName} - ${transfer.toSchoolName}${reason ? ` - ${reason}` : ""}`,
       },
     });
     await notifyTransfer(

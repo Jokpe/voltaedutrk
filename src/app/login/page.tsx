@@ -15,18 +15,18 @@ const SHOW_DEMO_ACCOUNTS =
   process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS === "true";
 
 const LEARNER_DEMOS: DemoAccount[] = [
-  { label: "🧒 Student", email: "student1@jokpe-edu.gov.gh", note: "Learner account" },
-  { label: "👨‍👩‍👧 Parent", email: "parent1@jokpe-edu.gov.gh", note: "Parent / guardian" },
+  { label: " Student", email: "student1@jokpe-edu.gov.gh", note: "Learner account" },
+  { label: " Parent", email: "parent1@jokpe-edu.gov.gh", note: "Parent / guardian" },
 ];
 
 const STAFF_DEMOS: DemoAccount[] = [
-  { label: "👩‍🏫 Teacher", email: "teacher1@jokpe-edu.gov.gh" },
-  { label: "🏫 Headteacher", email: "school@jokpe-edu.gov.gh" },
-  { label: "🧭 Circuit Admin", email: "circuit@jokpe-edu.gov.gh" },
-  { label: "🏙️ District Admin", email: "district@jokpe-edu.gov.gh" },
-  { label: "🌍 Region Admin", email: "region@jokpe-edu.gov.gh" },
-  { label: "🌍 Other Region (test)", email: "accra-region@jokpe-edu.gov.gh" },
-  { label: "👑 Super Admin", email: "super@jokpe-edu.gov.gh" },
+  { label: " Teacher", email: "teacher1@jokpe-edu.gov.gh" },
+  { label: " Headteacher", email: "school@jokpe-edu.gov.gh" },
+  { label: " Circuit Admin", email: "circuit@jokpe-edu.gov.gh" },
+  { label: " District Admin", email: "district@jokpe-edu.gov.gh" },
+  { label: " Region Admin", email: "region@jokpe-edu.gov.gh" },
+  { label: " Other Region (test)", email: "accra-region@jokpe-edu.gov.gh" },
+  { label: " Super Admin", email: "super@jokpe-edu.gov.gh" },
 ];
 
 function LoginContent() {
@@ -103,7 +103,7 @@ function LoginContent() {
       <div className="mt-8 grid flex-1 items-start gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <Card tint="sky">
           <BrandLogo variant="tagline" className="mb-5 h-auto w-full max-w-[300px]" />
-          <span className="text-5xl animate-wiggle">👋</span>
+          <span className="text-5xl animate-wiggle"></span>
           <h1 className="mt-4 text-4xl font-black text-ink">Welcome back!</h1>
           <p className="mt-3 max-w-md text-base font-semibold leading-relaxed text-ink/70">
             Sign in with the account given to you by your school or GES office.
@@ -111,13 +111,13 @@ function LoginContent() {
           </p>
           <div className="mt-6 space-y-3">
             <div className="rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
-              <p className="text-sm font-extrabold text-ink">🔒 Your own account only</p>
+              <p className="text-sm font-extrabold text-ink"> Your own account only</p>
               <p className="mt-1 text-xs font-bold text-ink/60">
                 Do not use another person&apos;s account. If you need access, ask your school or administrator.
               </p>
             </div>
             <div className="rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
-              <p className="text-sm font-extrabold text-ink">🧭 One sign-in, the right dashboard</p>
+              <p className="text-sm font-extrabold text-ink"> One sign-in, the right dashboard</p>
               <p className="mt-1 text-xs font-bold text-ink/60">
                 After you sign in, Jokpe EduTrk takes you to the dashboard for your role automatically.
               </p>
@@ -126,14 +126,14 @@ function LoginContent() {
         </Card>
 
         <Card tint="white">
-          <h2 className="text-2xl font-black text-ink">🔑 Sign in</h2>
+          <h2 className="text-2xl font-black text-ink"> Sign in</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             Enter your school email and password.
           </p>
 
           {sessionExpired && (
             <div className="mt-4 rounded-2xl border-2 border-sunshine bg-sunshine/20 px-4 py-3 text-sm font-bold text-ink">
-              🔐 Your password was changed, so older sessions were signed out. Please sign in with
+               Your password was changed, so older sessions were signed out. Please sign in with
               your new password.
             </div>
           )}
@@ -194,7 +194,7 @@ function LoginContent() {
               </p>
             )}
             <Button type="submit" tone="grape" className="w-full text-lg" disabled={busy}>
-              {busy ? "Opening the door…" : "🚀 Sign in"}
+              {busy ? "Opening the door..." : " Sign in"}
             </Button>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1 text-xs font-extrabold">
               <Link
@@ -268,8 +268,8 @@ function LoginContent() {
                     aria-expanded={showStaffDemo}
                     aria-controls="staff-demo-access"
                   >
-                    <span>🔒 Staff &amp; admin demos (authorized testers)</span>
-                    <span aria-hidden="true">{showStaffDemo ? "▲" : "▼"}</span>
+                    <span> Staff &amp; admin demos (authorized testers)</span>
+                    <span aria-hidden="true">{showStaffDemo ? "^" : "v"}</span>
                   </button>
 
                   {showStaffDemo && (
@@ -312,7 +312,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <main className="grid min-h-screen place-items-center px-4">
-          <p className="font-black text-ink/60">Loading sign in…</p>
+          <p className="font-black text-ink/60">Loading sign in...</p>
         </main>
       }
     >

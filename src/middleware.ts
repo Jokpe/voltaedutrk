@@ -12,7 +12,7 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-/** A real HTTP 403 with a friendly, on-brand page — not a silent redirect. */
+/** A real HTTP 403 with a friendly, on-brand page - not a silent redirect. */
 function forbidden(reason: string): NextResponse {
   const safeReason = escapeHtml(reason);
   const html = `<!doctype html>
@@ -20,7 +20,7 @@ function forbidden(reason: string): NextResponse {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Access blocked · JOKPE EDUTRK</title>
+  <title>Access blocked - JOKPE EDUTRK</title>
   <style>
     * { box-sizing: border-box; }
     body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
@@ -43,12 +43,12 @@ function forbidden(reason: string): NextResponse {
 <body>
   <main class="card">
     <img class="logo" src="/brand/jokpe-logo-print.png" alt="Jokpe EduTrk" width="720" height="480" />
-    <div class="emoji" aria-hidden="true">🚫</div>
-    <h1>403 · Area blocked!</h1>
+    <div class="emoji" aria-hidden="true"></div>
+    <h1>403 - Area blocked!</h1>
     <p>That data belongs to a different part of the GES family tree.<br />You can only open your own area.</p>
     <p><code>${safeReason}</code></p>
-    <a href="/dashboard">← Back to my dashboard</a>
-    <div class="brand">JOKPE EDUTRK · Learn Together, Beyond Your School 🇬🇭</div>
+    <a href="/dashboard">- Back to my dashboard</a>
+    <div class="brand">JOKPE EDUTRK - Learn Together, Beyond Your School </div>
   </main>
 </body>
 </html>`;

@@ -2,10 +2,10 @@ import type { SiteLevel } from "@prisma/client";
 
 /** The four kinds of automatically generated public website. */
 export const SITE_LEVELS: { level: SiteLevel; prefix: string; label: string; emoji: string }[] = [
-  { level: "REGION", prefix: "r", label: "Region", emoji: "🌍" },
-  { level: "DISTRICT", prefix: "d", label: "District", emoji: "🏙️" },
-  { level: "CIRCUIT", prefix: "c", label: "Circuit", emoji: "🧭" },
-  { level: "SCHOOL", prefix: "s", label: "School", emoji: "🏫" },
+  { level: "REGION", prefix: "r", label: "Region", emoji: "" },
+  { level: "DISTRICT", prefix: "d", label: "District", emoji: "" },
+  { level: "CIRCUIT", prefix: "c", label: "Circuit", emoji: "" },
+  { level: "SCHOOL", prefix: "s", label: "School", emoji: "" },
 ];
 
 export const SITE_PREFIX: Record<SiteLevel, string> = {
@@ -23,10 +23,10 @@ export const SITE_LABEL: Record<SiteLevel, string> = {
 };
 
 export const SITE_EMOJI: Record<SiteLevel, string> = {
-  REGION: "🌍",
-  DISTRICT: "🏙️",
-  CIRCUIT: "🧭",
-  SCHOOL: "🏫",
+  REGION: "",
+  DISTRICT: "",
+  CIRCUIT: "",
+  SCHOOL: "",
 };
 
 /** Turns "Kumasi Metropolitan District" into "kumasi-metropolitan". */
@@ -67,7 +67,7 @@ export function siteHref(level: SiteLevel, slug: string): string {
 
 /**
  * Child safety: public leaderboards show only a first name plus one initial.
- * "Fafali Sodzi" → "Fafali S." and "Emefa Dziwornu" → "Emefa D."
+ * "Fafali Sodzi" - "Fafali S." and "Emefa Dziwornu" - "Emefa D."
  */
 export function shortName(fullName: string): string {
   const words = fullName

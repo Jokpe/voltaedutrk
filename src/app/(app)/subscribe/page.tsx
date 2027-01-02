@@ -62,29 +62,29 @@ export default async function SubscribePage({
   return (
     <>
       <PageHeader
-        emoji="📱"
+        emoji=""
         title="30-Day Student Pass"
         subtitle="Pay directly from your MTN, Telecel or AirtelTigo wallet. No card needed."
         action={
           <Link href="/learning/games" className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-ink/60 shadow-pop">
-            ← Back to Arcade
+            - Back to Arcade
           </Link>
         }
       />
 
       {reason === "feature" && !active && !developerControlled && (
         <Alert kind="info">
-          The Arcade is a paid extra. Core classes, results and attendance stay free — subscribe only if you want the games.
+          The Arcade is a paid extra. Core classes, results and attendance stay free - subscribe only if you want the games.
         </Alert>
       )}
       {developerControlled && active && (
         <Alert kind="success">
-          {SUBSCRIPTION_SOURCE_LABEL[source]} — your Student Pass is switched ON. Enjoy the Arcade; no payment is needed.
+          {SUBSCRIPTION_SOURCE_LABEL[source]} - your Student Pass is switched ON. Enjoy the Arcade; no payment is needed.
         </Alert>
       )}
       {developerControlled && !active && (
         <Alert kind="info">
-          {SUBSCRIPTION_SOURCE_LABEL[source]} — the developer has turned subscriptions off. Core classes, results
+          {SUBSCRIPTION_SOURCE_LABEL[source]} - the developer has turned subscriptions off. Core classes, results
           and attendance remain free.
         </Alert>
       )}
@@ -101,12 +101,12 @@ export default async function SubscribePage({
         <Card tint="grape">
           <h2 className="text-2xl font-black text-ink">One month, one payment</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
-            GHS {price === null ? "—" : pesewasToGhs(price)} for 30 days from the moment your payment is confirmed.
+            GHS {price === null ? "-" : pesewasToGhs(price)} for 30 days from the moment your payment is confirmed.
           </p>
           {developerControlled ? (
             <div className="mt-5">
               <EmptyState
-                emoji="🔧"
+                emoji=""
                 message={
                   active
                     ? "Your Student Pass is managed by the developer. No payment is needed."
@@ -118,13 +118,13 @@ export default async function SubscribePage({
                   href={active ? "/learning/games" : "/dashboard"}
                   className="inline-block rounded-full bg-white px-4 py-2 text-sm font-black text-ink shadow-pop"
                 >
-                  {active ? "🎮 Enter the Arcade →" : "← Back to dashboard"}
+                  {active ? " Enter the Arcade -" : "- Back to dashboard"}
                 </Link>
               </div>
             </div>
           ) : options.length === 0 ? (
             <div className="mt-5">
-              <EmptyState emoji="📲" message="No mobile-money network is configured yet. Ask the administrator to add wallet credentials." />
+              <EmptyState emoji="" message="No mobile-money network is configured yet. Ask the administrator to add wallet credentials." />
             </div>
           ) : (
             <form action={startPayment} className="mt-5 grid gap-4">
@@ -172,7 +172,7 @@ export default async function SubscribePage({
             <ol className="mt-3 grid gap-3 text-sm font-semibold text-ink/70">
               <li>1. Choose your network and enter your Ghana wallet number.</li>
               <li>2. Approve the payment prompt on your phone within 15 minutes.</li>
-              <li>3. Your 30-day pass starts automatically — no code to enter.</li>
+              <li>3. Your 30-day pass starts automatically - no code to enter.</li>
             </ol>
           </Card>
 
@@ -185,7 +185,7 @@ export default async function SubscribePage({
                 {payments.map((payment) => (
                   <li key={payment.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <div className="min-w-0">
-                      <p className="truncate font-black text-ink">{networkLabel(payment.network)} · {maskedPhone(payment.phone)}</p>
+                      <p className="truncate font-black text-ink">{networkLabel(payment.network)} - {maskedPhone(payment.phone)}</p>
                       <p className="text-xs font-semibold text-ink/50">{payment.reference}</p>
                     </div>
                     <span className="shrink-0 rounded-full bg-ink/5 px-2.5 py-1 text-xs font-black text-ink/70">

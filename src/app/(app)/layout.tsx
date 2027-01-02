@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="flex min-h-screen">
       <Sidebar
         items={navForRole(scope.role)}
-        user={{ name: scope.name, emoji: scope.emoji ?? "🙂", roleLabel: ROLE_LABEL[scope.role] }}
+        user={{ name: scope.name, emoji: scope.emoji ?? "", roleLabel: ROLE_LABEL[scope.role] }}
         area={area}
       />
       <main className="min-w-0 flex-1 px-4 pb-12 pt-20 sm:px-7 sm:pt-10 lg:px-10">

@@ -1,14 +1,14 @@
-/** GES NaCCA Kindergarten (KG 1–2) learning-area lesson seeds. */
+/** GES NaCCA Kindergarten (KG 1-2) learning-area lesson seeds. */
 
 import type { LessonBank } from "@/lib/curriculum-lesson-types";
 
 export const KG_LESSONS: LessonBank = [
-  /* ── English: Language & Literacy ─────────────────────────────────────── */
+  /* -- English: Language & Literacy --------------------------------------- */
   {
     slug: "english-oral-language",
     subject: "ENGLISH",
     title: "Talk, Sing & Listen",
-    emoji: "🗣️",
+    emoji: "",
     strand: "Oral Language & Phonemic Awareness",
     summary: "Listen to sounds, say words clearly and join in songs and rhymes.",
     objectives: ["Hear and repeat the sounds at the start of words.", "Speak in full sentences about familiar things."],
@@ -33,7 +33,7 @@ export const KG_LESSONS: LessonBank = [
     quiz: [
       ["Which word starts with the /b/ sound?", "Ball", "Sun", "Mango", "Fish", "'Ball' begins with /b/."],
       ["Which word rhymes with 'cat'?", "Hat", "Dog", "Cup", "Pen", "'Hat' and 'cat' both end with -at."],
-      ["How many claps (syllables) are in 'ba-na-na'?", "3", "1", "2", "4", "Say it slowly: ba – na – na."],
+      ["How many claps (syllables) are in 'ba-na-na'?", "3", "1", "2", "4", "Say it slowly: ba - na - na."],
       ["What do we use to hear sounds?", "Ears", "Feet", "Hands", "Eyes", "Our ears help us listen."],
       ["Which is a complete sentence?", "I am Kofi.", "Kofi", "Am", "I", "'I am Kofi.' tells a whole idea."],
     ],
@@ -42,7 +42,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "english-vocabulary",
     subject: "ENGLISH",
     title: "Words Around Me",
-    emoji: "📚",
+    emoji: "",
     strand: "Vocabulary & Shared Reading",
     summary: "Name everyday objects, actions and colours, and enjoy short picture stories.",
     objectives: ["Name at least five objects in the classroom.", "Answer simple questions about a short story."],
@@ -76,7 +76,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "english-writing",
     subject: "ENGLISH",
     title: "My First Letters",
-    emoji: "✍️",
+    emoji: "",
     strand: "Pre-Writing & Letter Formation",
     summary: "Trace big letters, hold a pencil safely and begin writing your own name.",
     objectives: ["Hold a pencil correctly and trace simple strokes.", "Recognise the letters in your own name."],
@@ -107,12 +107,12 @@ export const KG_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Mathematics: Numeracy ────────────────────────────────────────────── */
+  /* -- Mathematics: Numeracy ---------------------------------------------- */
   {
     slug: "maths-numbers",
     subject: "MATHS",
     title: "Counting 1 to 10",
-    emoji: "🔢",
+    emoji: "",
     strand: "Number Sense & Numeration",
     summary: "Count objects carefully, match numbers and compare more and less.",
     objectives: ["Count up to 10 objects accurately.", "Say which group has more or fewer."],
@@ -137,7 +137,7 @@ export const KG_LESSONS: LessonBank = [
     quiz: [
       ["What number comes after 5?", "6", "4", "7", "3", "We count 5, then 6."],
       ["Which number is the smallest?", "1", "9", "5", "3", "1 is the first counting number."],
-      ["Count: 🍎 🍎 🍎 🍎. How many apples?", "4", "3", "5", "2", "Touch each apple: 1, 2, 3, 4."],
+      ["Count:    . How many apples?", "4", "3", "5", "2", "Touch each apple: 1, 2, 3, 4."],
       ["Which group has more?", "7 stones", "3 stones", "2 stones", "5 stones", "7 is greater than 5, 3 and 2."],
       ["What number shows no objects at all?", "0", "1", "2", "10", "Zero means none."],
     ],
@@ -146,7 +146,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "maths-operations",
     subject: "MATHS",
     title: "Add & Take Away",
-    emoji: "➕",
+    emoji: "+",
     strand: "Operations (Addition & Subtraction)",
     summary: "Put groups together to add and take some away to subtract within 10.",
     objectives: ["Add two small groups and find the total.", "Take away objects and find what remains."],
@@ -157,9 +157,9 @@ export const KG_LESSONS: LessonBank = [
         points: ["2 mangoes + 3 mangoes = 5 mangoes.", "Count all the objects after joining them."],
       },
       {
-        heading: "Taking away (−)",
-        body: "Subtraction means removing some from a group. The minus sign (−) tells us to take away.",
-        points: ["5 cups − 2 cups = 3 cups.", "Count how many are left."],
+        heading: "Taking away (-)",
+        body: "Subtraction means removing some from a group. The minus sign (-) tells us to take away.",
+        points: ["5 cups - 2 cups = 3 cups.", "Count how many are left."],
       },
     ],
     keyTerms: [["Add", "Put groups together."], ["Take away", "Remove some from a group."], ["Total", "How many altogether."]],
@@ -170,9 +170,9 @@ export const KG_LESSONS: LessonBank = [
     },
     quiz: [
       ["2 + 2 = ?", "4", "3", "5", "1", "Two and two make four."],
-      ["5 − 1 = ?", "4", "6", "3", "5", "Take one away from 5 to get 4."],
+      ["5 - 1 = ?", "4", "6", "3", "5", "Take one away from 5 to get 4."],
       ["Ama has 3 sweets and gets 2 more. How many now?", "5", "4", "6", "1", "3 + 2 = 5."],
-      ["There are 4 chairs; 2 are taken out. How many remain?", "2", "6", "3", "1", "4 − 2 = 2."],
+      ["There are 4 chairs; 2 are taken out. How many remain?", "2", "6", "3", "1", "4 - 2 = 2."],
       ["What is 0 + 6?", "6", "0", "7", "5", "Adding zero leaves the number unchanged."],
     ],
   },
@@ -180,7 +180,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "maths-shapes-measure",
     subject: "MATHS",
     title: "Shapes & Patterns",
-    emoji: "📐",
+    emoji: "",
     strand: "Geometry, Patterns & Measurement",
     summary: "Recognise flat shapes, make repeating patterns and compare lengths.",
     objectives: ["Name circle, square and triangle.", "Continue a simple repeating pattern."],
@@ -193,7 +193,7 @@ export const KG_LESSONS: LessonBank = [
       {
         heading: "Patterns and lengths",
         body: "A pattern repeats in the same order. We can compare length using hand spans or a ruler.",
-        points: ["Red, blue, red, blue…", "A longer ribbon reaches further than a short one."],
+        points: ["Red, blue, red, blue...", "A longer ribbon reaches further than a short one."],
       },
     ],
     keyTerms: [["Side", "A straight or curved edge of a shape."], ["Corner", "Where two sides meet."], ["Pattern", "Something that repeats in order."]],
@@ -205,18 +205,18 @@ export const KG_LESSONS: LessonBank = [
     quiz: [
       ["Which shape has 3 sides?", "Triangle", "Circle", "Square", "Rectangle", "Tri- means three sides."],
       ["Which shape has no corners?", "Circle", "Square", "Triangle", "Rectangle", "A circle is all curved."],
-      ["What comes next: 🔴 🔵 🔴 🔵 🔴 ?", "🔵", "🔴", "🟡", "🟢", "The colours alternate red and blue."],
+      ["What comes next: red blue red blue red ?", "Blue", "Red", "Yellow", "Green", "The colours alternate red and blue."],
       ["Which shape has 4 equal sides?", "Square", "Triangle", "Circle", "Oval", "All four sides of a square are equal."],
       ["What can we use to measure a pencil's length?", "Ruler", "Spoon", "Plate", "Cup", "A ruler shows centimetres."],
     ],
   },
 
-  /* ── Science / Environmental Studies ──────────────────────────────────── */
+  /* -- Science / Environmental Studies ------------------------------------ */
   {
     slug: "science-living-things",
     subject: "SCIENCE",
     title: "Plants & Animals",
-    emoji: "🌱",
+    emoji: "",
     strand: "Living Things in Our Environment",
     summary: "Explore plants, animals and what they need to grow and stay healthy.",
     objectives: ["Name parts of a plant and common animals.", "State what living things need."],
@@ -250,7 +250,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "science-matter-energy",
     subject: "SCIENCE",
     title: "My Senses & Materials",
-    emoji: "👀",
+    emoji: "",
     strand: "Senses, Everyday Materials & Weather",
     summary: "Use your five senses safely and sort materials by how they feel and look.",
     objectives: ["Match each sense to the body part used.", "Describe everyday materials using simple words."],
@@ -284,7 +284,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "science-earth-environment",
     subject: "SCIENCE",
     title: "My Family & Environment",
-    emoji: "🏡",
+    emoji: "",
     strand: "Environment, Health & Safety",
     summary: "Care for our home, school and surroundings, and practise healthy habits.",
     objectives: ["Name ways to keep the environment clean.", "Practise simple hygiene and safety habits."],
@@ -311,7 +311,7 @@ export const KG_LESSONS: LessonBank = [
       ["When should we wash our hands with soap?", "Before eating", "Only at night", "Never", "Only after playing", "Wash before eating and after the toilet."],
       ["How should we save water?", "Turn off the tap after use", "Leave the tap running", "Throw water away", "Waste water", "Closing the tap saves water."],
       ["Which keeps our teeth healthy?", "Brushing twice daily", "Eating sweets all day", "Not drinking water", "Never brushing", "Brushing removes germs and food bits."],
-      ["A broken bottle on the ground is…", "Dangerous", "A toy", "Safe to kick", "Food", "Broken glass can cut you; tell an adult."],
+      ["A broken bottle on the ground is...", "Dangerous", "A toy", "Safe to kick", "Food", "Broken glass can cut you; tell an adult."],
     ],
   },
 
@@ -319,7 +319,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "science-agric-tech",
     subject: "SCIENCE",
     title: "Farm & Tools",
-    emoji: "🛠️",
+    emoji: "",
     strand: "Introductory Agriculture & Technology",
     summary: "Discover farm animals, crops, simple tools and how we use technology safely.",
     objectives: ["Name two crops or farm animals in Ghana.", "Use simple farm and classroom tools safely."],
@@ -350,12 +350,12 @@ export const KG_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── History: Our Heritage ────────────────────────────────────────────── */
+  /* -- History: Our Heritage ---------------------------------------------- */
   {
     slug: "history-people-community",
     subject: "HISTORY",
     title: "Me & My Family",
-    emoji: "👨‍👩‍👧",
+    emoji: "",
     strand: "Personal & Family History",
     summary: "Talk about your family, your name and the stories elders tell.",
     objectives: ["Describe your family and where you live.", "Retell a short family story."],
@@ -389,7 +389,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "history-ghana",
     subject: "HISTORY",
     title: "Our Ghanaian Celebrations",
-    emoji: "🎉",
+    emoji: "",
     strand: "National Symbols & Celebrations",
     summary: "Meet Ghana's flag, national anthem and joyful festivals.",
     objectives: ["Recognise Ghana's flag colours.", "Name one Ghanaian celebration."],
@@ -412,7 +412,7 @@ export const KG_LESSONS: LessonBank = [
       steps: ["Colour three horizontal stripes: red, yellow, green.", "Draw a black five-pointed star in the centre.", "Sing the first line of the national anthem together."],
     },
     quiz: [
-      ["How many stripes does the Ghana flag have?", "3", "2", "4", "5", "Red, yellow and green — three stripes."],
+      ["How many stripes does the Ghana flag have?", "3", "2", "4", "5", "Red, yellow and green - three stripes."],
       ["What is in the middle of Ghana's flag?", "A black star", "A lion", "A sun", "A tree", "The black star is Ghana's national symbol."],
       ["In which month is Independence Day?", "March", "January", "July", "December", "Ghana celebrates independence on 6 March."],
       ["Which colour on the flag stands for forests and farms?", "Green", "Red", "Yellow", "Black", "Green represents our rich land and forests."],
@@ -423,7 +423,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "history-heroes-culture",
     subject: "HISTORY",
     title: "Stories & Songs of Our People",
-    emoji: "🥁",
+    emoji: "",
     strand: "Oral Traditions & Cultural Heritage",
     summary: "Enjoy folktales, proverbs, drums and dances from Ghana's communities.",
     objectives: ["Retell a simple Ghanaian folktale.", "Name one cultural instrument or dance."],
@@ -454,12 +454,12 @@ export const KG_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Social Studies ───────────────────────────────────────────────────── */
+  /* -- Social Studies ----------------------------------------------------- */
   {
     slug: "social-my-environment",
     subject: "SOCIAL_STUDIES",
     title: "My School & Neighbourhood",
-    emoji: "🏫",
+    emoji: "",
     strand: "Community & Helper Roles",
     summary: "Learn about the people who help our school and neighbourhood every day.",
     objectives: ["Name three community helpers.", "Say how each helper supports us."],
@@ -493,14 +493,14 @@ export const KG_LESSONS: LessonBank = [
     slug: "social-ghana-map",
     subject: "SOCIAL_STUDIES",
     title: "Ghana, Our Home",
-    emoji: "🗺️",
+    emoji: "",
     strand: "Location & Simple Maps",
     summary: "Find Ghana on a map, name familiar places and learn about directions.",
     objectives: ["Point out Ghana on a simple map.", "Use left, right, up and down to describe places."],
     notes: [
       {
         heading: "Where we live",
-        body: "Ghana is a country in West Africa. It is bordered by Burkina Faso to the north, Togo to the east, Côte d'Ivoire to the west and the Atlantic Ocean to the south.",
+        body: "Ghana is a country in West Africa. It is bordered by Burkina Faso to the north, Togo to the east, Cote d'Ivoire to the west and the Atlantic Ocean to the south.",
         points: ["Accra is the capital city.", "The Volta Lake is one of the largest artificial lakes in the world."],
       },
       {
@@ -527,7 +527,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "social-citizenship-safety",
     subject: "SOCIAL_STUDIES",
     title: "Keeping Safe & Being Kind",
-    emoji: "🤝",
+    emoji: "",
     strand: "Citizenship, Respect & Safety",
     summary: "Practise kindness, obey safety rules and know who to ask for help.",
     objectives: ["Show respect for people and property.", "Follow basic road and playground safety rules."],
@@ -554,16 +554,16 @@ export const KG_LESSONS: LessonBank = [
       ["Which is kind behaviour?", "Sharing your crayons", "Grabbing a friend's book", "Laughing at someone", "Pushing in line", "Sharing shows kindness."],
       ["Who can you tell if you feel unsafe?", "A trusted adult", "A stranger on the street", "No one", "A barking dog", "Parents and teachers are there to help."],
       ["How do we care for school property?", "Use books gently", "Write on desks", "Tear pages", "Throw chalk", "Gentle use keeps things for everyone."],
-      ["Polite words include…", "'Please' and 'thank you'", "'Go away'", "'Mine only'", "'Hurry up'", "Polite words make others feel respected."],
+      ["Polite words include...", "'Please' and 'thank you'", "'Go away'", "'Mine only'", "'Hurry up'", "Polite words make others feel respected."],
     ],
   },
 
-  /* ── Computing: ICT ───────────────────────────────────────────────────── */
+  /* -- Computing: ICT ----------------------------------------------------- */
   {
     slug: "computing-tools",
     subject: "COMPUTING",
     title: "Meet the Computer",
-    emoji: "💻",
+    emoji: "",
     strand: "Introduction to ICT Tools",
     summary: "Name the parts of a computer and what each part does.",
     objectives: ["Identify the monitor, keyboard and mouse.", "State one safe way to use a computer."],
@@ -596,7 +596,7 @@ export const KG_LESSONS: LessonBank = [
     slug: "computing-safety",
     subject: "COMPUTING",
     title: "Safe & Kind Online",
-    emoji: "🛡️",
+    emoji: "",
     strand: "Digital Safety & Wellbeing",
     summary: "Keep personal details private, ask a grown-up and take screen breaks.",
     objectives: ["Name personal information that should stay private.", "Know what to do if something online feels strange."],
@@ -609,7 +609,7 @@ export const KG_LESSONS: LessonBank = [
       {
         heading: "Healthy screen habits",
         body: "Take a short break after using a screen, look away at something far away, and balance screen time with outdoor play.",
-        points: ["Be kind in messages — words can hurt.", "Tell an adult if a message makes you uncomfortable."],
+        points: ["Be kind in messages - words can hurt.", "Tell an adult if a message makes you uncomfortable."],
       },
     ],
     keyTerms: [["Private", "For you and your trusted family only."], ["Stranger", "Someone you do not know."], ["Screen break", "A short rest away from a device."]],
@@ -623,22 +623,22 @@ export const KG_LESSONS: LessonBank = [
       ["What should you do if an unknown person messages you?", "Tell a trusted adult", "Reply with your phone number", "Share your photo", "Meet them alone", "An adult can help you stay safe."],
       ["How should we speak to others online?", "Kindly and politely", "With insults", "In ALL CAPS always", "By sharing secrets", "Kindness applies online too."],
       ["Why take screen breaks?", "To rest your eyes and body", "To break the computer", "To avoid learning", "To stay still all day", "Breaks protect your eyes and help you focus."],
-      ["Can you click any pop-up advert?", "No — ask an adult first", "Yes, always", "Only at night", "Only if it is colourful", "Pop-ups may be unsafe or misleading."],
+      ["Can you click any pop-up advert?", "No - ask an adult first", "Yes, always", "Only at night", "Only if it is colourful", "Pop-ups may be unsafe or misleading."],
     ],
   },
   {
     slug: "computing-solving",
     subject: "COMPUTING",
     title: "Follow the Steps",
-    emoji: "🧩",
+    emoji: "",
     strand: "Sequencing & Unplugged Problem Solving",
-    summary: "Put instructions in the right order — the foundation of coding.",
+    summary: "Put instructions in the right order - the foundation of coding.",
     objectives: ["Follow a numbered list of steps.", "Spot and fix a step that is out of order."],
     notes: [
       {
         heading: "Algorithms are step-by-step",
         body: "An algorithm is a set of clear steps that solves a problem. Computers follow steps in the exact order we give them.",
-        points: ["'Wash hands → dry hands → eat' is a good order.", "If steps are mixed up, the result may be wrong."],
+        points: ["'Wash hands - dry hands - eat' is a good order.", "If steps are mixed up, the result may be wrong."],
       },
       {
         heading: "Give clear instructions",

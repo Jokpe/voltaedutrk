@@ -10,14 +10,14 @@
 
 ## Do not combine these upgrades in one release
 
-1. **Prisma 6 → 7:** regenerates the client and may change generated imports. Run
+1. **Prisma 6 - 7:** regenerates the client and may change generated imports. Run
    `prisma validate`, `prisma generate`, `npm run typecheck` and a migration dry run against a
    copy of production before shipping.
-2. **Next 15 → 16:** re-check async `searchParams`/`params`, Server Action signatures, caching
+2. **Next 15 - 16:** re-check async `searchParams`/`params`, Server Action signatures, caching
    defaults and the standalone output. Re-run the full smoke suite.
-3. **NextAuth v4 → Auth.js v5:** session/JWT callbacks and `getServerSession` differ. Keep live
+3. **NextAuth v4 - Auth.js v5:** session/JWT callbacks and `getServerSession` differ. Keep live
    scope in `src/lib/session-state.ts` so the JWT remains only proof of identity.
-4. **Tailwind 3 → 4:** the PostCSS plugin and theme tokens change. Snapshot key pages first.
+4. **Tailwind 3 - 4:** the PostCSS plugin and theme tokens change. Snapshot key pages first.
 
 ## Safe upgrade procedure
 

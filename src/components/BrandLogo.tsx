@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 const BRAND_SOURCES = {
-  /** Compact Jokpe EduTrk mark, no tagline — headers and sidebars. */
+  /** Compact Jokpe EduTrk mark, no tagline - headers and sidebars. */
   primary: "/brand/jokpe-logo.png",
-  /** Full lockup with the school tagline — hero and welcome panels. */
+  /** Full lockup with the school tagline - hero and welcome panels. */
   tagline: "/brand/jokpe-logo-tagline.png",
-  /** White-background lockup — dark surfaces, PDFs and print. */
+  /** White-background lockup - dark surfaces, PDFs and print. */
   print: "/brand/jokpe-logo-print.png",
 } as const;
 
@@ -17,7 +17,7 @@ export function BrandLogo({
   variant = "primary",
   className = "h-12 w-auto",
   priority = false,
-  alt = "Jokpe EduTrk — Learn Together, Beyond Your School",
+  alt = "Jokpe EduTrk - Learn Together, Beyond Your School",
 }: {
   variant?: BrandLogoVariant;
   className?: string;

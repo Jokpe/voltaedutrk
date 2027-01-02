@@ -1,21 +1,21 @@
-/** GES NaCCA Lower Primary (Basic 1–3) lesson seeds. */
+/** GES NaCCA Lower Primary (Basic 1-3) lesson seeds. */
 
 import type { LessonBank } from "@/lib/curriculum-lesson-types";
 
 export const LOWER_PRIMARY_LESSONS: LessonBank = [
-  /* ── English ──────────────────────────────────────────────────────────── */
+  /* -- English ------------------------------------------------------------ */
   {
     slug: "english-oral-language",
     subject: "ENGLISH",
     title: "Phonics & Clear Reading",
-    emoji: "🗣️",
+    emoji: "",
     strand: "Oral Language, Phonics & Reading",
     summary: "Blend letter sounds, read short passages aloud and speak clearly.",
     objectives: ["Blend sounds to read simple words.", "Read a short text with expression and correct pauses."],
     notes: [
       {
         heading: "Blend the sounds",
-        body: "Letters stand for sounds. Slide the sounds together to read a word: c-a-t → cat, sh-o-p → shop.",
+        body: "Letters stand for sounds. Slide the sounds together to read a word: c-a-t - cat, sh-o-p - shop.",
         points: ["Two letters can make one sound: 'sh' in 'ship', 'ch' in 'chair'.", "Long vowel sounds: 'a-e' in 'cake', 'ee' in 'tree'."],
       },
       {
@@ -42,7 +42,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "english-vocabulary",
     subject: "ENGLISH",
     title: "Word Friends & Meanings",
-    emoji: "📚",
+    emoji: "",
     strand: "Vocabulary & Reading Comprehension",
     summary: "Grow your word bank with opposites, describing words and story details.",
     objectives: ["Use opposites and describing words correctly.", "Find information in a short passage."],
@@ -50,7 +50,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Word families and opposites",
         body: "Opposites have contrasting meanings: hot/cold, big/small, near/far. Describing words (adjectives) tell us more about a noun.",
-        points: ["'The red basket' — 'red' describes the basket.", "Word families help us spell: play, plays, played, playing."],
+        points: ["'The red basket' - 'red' describes the basket.", "Word families help us spell: play, plays, played, playing."],
       },
       {
         heading: "Reading to find answers",
@@ -76,7 +76,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "english-writing",
     subject: "ENGLISH",
     title: "Sentences & Short Stories",
-    emoji: "✏️",
+    emoji: "",
     strand: "Grammar & Guided Writing",
     summary: "Write neat, complete sentences using capital letters, full stops and joining words.",
     objectives: ["Write three connected sentences about a familiar topic.", "Use capital letters and full stops correctly."],
@@ -107,12 +107,12 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Mathematics ──────────────────────────────────────────────────────── */
+  /* -- Mathematics -------------------------------------------------------- */
   {
     slug: "maths-numbers",
     subject: "MATHS",
     title: "Numbers to 1 000",
-    emoji: "🔢",
+    emoji: "",
     strand: "Number & Numeration",
     summary: "Read, write, order and round whole numbers up to 1 000.",
     objectives: ["Identify place value of hundreds, tens and ones.", "Order and round numbers to the nearest ten."],
@@ -131,7 +131,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     keyTerms: [["Place value", "The value of a digit because of its position."], ["Expanded form", "Writing a number as a sum of place values."], ["Round", "Replace a number with the nearest ten or hundred."]],
     activity: {
       title: "Human number line",
-      materials: "Number cards 100–1 000.",
+      materials: "Number cards 100-1 000.",
       steps: ["Give each learner a card and stand in order from smallest to largest.", "Round your number to the nearest 100.", "Compare two neighbours using < or >."],
     },
     quiz: [
@@ -146,41 +146,41 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "maths-operations",
     subject: "MATHS",
     title: "Add, Subtract, Multiply, Divide",
-    emoji: "➕",
+    emoji: "+",
     strand: "Operations & Problem Solving",
     summary: "Solve four-operation number sentences and Ghanaian money word problems.",
     objectives: ["Multiply and divide using times tables up to 10.", "Solve word problems with cedis and pesewas."],
     notes: [
       {
         heading: "Four operations",
-        body: "Addition (+), subtraction (−), multiplication (×) and division (÷) help us solve everyday problems.",
-        points: ["Multiplication is repeated addition: 4 × 6 = 6 + 6 + 6 + 6 = 24.", "Division shares equally: 24 ÷ 4 = 6."],
+        body: "Addition (+), subtraction (-), multiplication (x) and division (/) help us solve everyday problems.",
+        points: ["Multiplication is repeated addition: 4 x 6 = 6 + 6 + 6 + 6 = 24.", "Division shares equally: 24 / 4 = 6."],
       },
       {
         heading: "Money problems",
-        body: "GH₵ 1 = 100 pesewas. Add or subtract amounts just like ordinary numbers, keeping cedis and pesewas lined up.",
-        points: ["GH₵ 2.50 + GH₵ 1.25 = GH₵ 3.75.", "Find change by subtracting the cost from the amount paid."],
+        body: "GHGHS  1 = 100 pesewas. Add or subtract amounts just like ordinary numbers, keeping cedis and pesewas lined up.",
+        points: ["GHGHS  2.50 + GHGHS  1.25 = GHGHS  3.75.", "Find change by subtracting the cost from the amount paid."],
       },
     ],
     keyTerms: [["Product", "The answer to multiplication."], ["Quotient", "The answer to division."], ["Change", "Money returned after paying more than the cost."]],
     activity: {
       title: "Classroom market",
       materials: "Play money and price tags.",
-      steps: ["Buy two items and add the total cost.", "Pay with a GH₵ 10 note and work out your change.", "Explain your working to a friend."],
+      steps: ["Buy two items and add the total cost.", "Pay with a GHGHS  10 note and work out your change.", "Explain your working to a friend."],
     },
     quiz: [
-      ["7 × 6 = ?", "42", "36", "48", "13", "Seven groups of six make 42."],
-      ["56 ÷ 8 = ?", "7", "6", "8", "48", "8 × 7 = 56."],
-      ["GH₵ 3.50 + GH₵ 2.25 = ?", "GH₵ 5.75", "GH₵ 5.50", "GH₵ 6.75", "GH₵ 5.25", "Add cedis and pesewas separately."],
-      ["A book costs GH₵ 6. You pay GH₵ 10. Change?", "GH₵ 4", "GH₵ 16", "GH₵ 3", "GH₵ 6", "10 − 6 = 4 cedis."],
-      ["3 packets hold 8 pencils each. Total pencils?", "24", "11", "18", "27", "3 × 8 = 24."],
+      ["7 x 6 = ?", "42", "36", "48", "13", "Seven groups of six make 42."],
+      ["56 / 8 = ?", "7", "6", "8", "48", "8 x 7 = 56."],
+      ["GHGHS  3.50 + GHGHS  2.25 = ?", "GHGHS  5.75", "GHGHS  5.50", "GHGHS  6.75", "GHGHS  5.25", "Add cedis and pesewas separately."],
+      ["A book costs GHGHS  6. You pay GHGHS  10. Change?", "GHGHS  4", "GHGHS  16", "GHGHS  3", "GHGHS  6", "10 - 6 = 4 cedis."],
+      ["3 packets hold 8 pencils each. Total pencils?", "24", "11", "18", "27", "3 x 8 = 24."],
     ],
   },
   {
     slug: "maths-shapes-measure",
     subject: "MATHS",
     title: "Shapes, Time & Data",
-    emoji: "📐",
+    emoji: "",
     strand: "Geometry, Measurement & Data Handling",
     summary: "Measure length and mass, tell time and read simple pictographs.",
     objectives: ["Find perimeter of simple shapes.", "Read a pictograph and answer questions."],
@@ -188,12 +188,12 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       {
         heading: "Perimeter and units",
         body: "Perimeter is the distance all around a shape. Add the length of every side. 100 cm = 1 m; 1 000 g = 1 kg.",
-        points: ["Rectangle 5 cm × 3 cm: perimeter = 5 + 3 + 5 + 3 = 16 cm.", "1 hour = 60 minutes; 1 week = 7 days."],
+        points: ["Rectangle 5 cm x 3 cm: perimeter = 5 + 3 + 5 + 3 = 16 cm.", "1 hour = 60 minutes; 1 week = 7 days."],
       },
       {
         heading: "Pictographs",
         body: "A pictograph uses pictures to show counts. Check the key to see what one picture stands for.",
-        points: ["If 🍎 = 2 mangoes, then 🍎 🍎 = 4 mangoes."],
+        points: ["If  = 2 mangoes, then   = 4 mangoes."],
       },
     ],
     keyTerms: [["Perimeter", "Total distance around a shape."], ["Mass", "How heavy something is."], ["Key", "What each picture stands for in a chart."]],
@@ -206,17 +206,17 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       ["Perimeter of a square with 6 cm sides?", "24 cm", "12 cm", "36 cm", "6 cm", "6 + 6 + 6 + 6 = 24 cm."],
       ["How many centimetres in 2 metres?", "200 cm", "20 cm", "2 000 cm", "100 cm", "1 m = 100 cm, so 2 m = 200 cm."],
       ["How many minutes in half an hour?", "30", "15", "60", "45", "Half of 60 minutes is 30."],
-      ["In a pictograph, 🍌 = 3 bananas. What do 🍌 🍌 show?", "6 bananas", "2 bananas", "3 bananas", "9 bananas", "2 × 3 = 6 bananas."],
+      ["In a pictograph,  = 3 bananas. What do   show?", "6 bananas", "2 bananas", "3 bananas", "9 bananas", "2 x 3 = 6 bananas."],
       ["Which tool measures mass?", "Scale", "Ruler", "Clock", "Thermometer", "A weighing scale measures mass."],
     ],
   },
 
-  /* ── Science / Environmental Studies ──────────────────────────────────── */
+  /* -- Science / Environmental Studies ------------------------------------ */
   {
     slug: "science-living-things",
     subject: "SCIENCE",
     title: "Plants, Animals & Health",
-    emoji: "🌱",
+    emoji: "",
     strand: "Living Things, Nutrition & the Human Body",
     summary: "Investigate plant parts, food groups and how the human body works.",
     objectives: ["Describe the functions of plant parts.", "Name the main food groups and body parts."],
@@ -250,7 +250,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-matter-energy",
     subject: "SCIENCE",
     title: "Materials, Forces & Energy",
-    emoji: "⚡",
+    emoji: "",
     strand: "Materials, Simple Machines & Energy",
     summary: "Compare materials, try simple machines and explore light, sound and magnets.",
     objectives: ["Group materials by properties such as magnetic and waterproof.", "Name everyday simple machines."],
@@ -274,9 +274,9 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     },
     quiz: [
       ["Which object will a magnet attract?", "Iron nail", "Wooden spoon", "Plastic cup", "Rubber band", "Magnets attract iron and steel."],
-      ["A lever helps us…", "Lift heavy loads more easily", "Make water hot", "Grow plants", "Tell time", "A lever uses a pivot to lift loads."],
+      ["A lever helps us...", "Lift heavy loads more easily", "Make water hot", "Grow plants", "Tell time", "A lever uses a pivot to lift loads."],
       ["Which material is waterproof?", "Plastic raincoat", "Paper towel", "Cotton cloth", "Sponge", "Water runs off plastic rather than soaking in."],
-      ["A push or a pull is called a…", "Force", "Mass", "Volume", "Season", "Forces change how objects move."],
+      ["A push or a pull is called a...", "Force", "Mass", "Volume", "Season", "Forces change how objects move."],
       ["Which is a source of light at night?", "Lamp", "Stone", "Chair", "Bottle", "A lamp gives off light."],
     ],
   },
@@ -284,7 +284,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-earth-environment",
     subject: "SCIENCE",
     title: "Weather, Water & Our Environment",
-    emoji: "🌍",
+    emoji: "",
     strand: "Earth, Weather & Environmental Care",
     summary: "Observe Ghana's seasons, the water cycle and ways to protect land and water.",
     objectives: ["Describe the water cycle simply.", "List ways to care for soil, water and air."],
@@ -310,7 +310,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       ["What turns water into vapour?", "Heat from the sun", "Cold ice", "A magnet", "A stone", "The sun's heat causes evaporation."],
       ["What is the harmattan?", "Dry dusty wind from the north", "A type of yam", "A heavy flood", "A Ghanaian drum", "Harmattan brings dry, dusty air in the dry season."],
       ["How can we reduce soil erosion?", "Plant trees and grass", "Remove all plants", "Burn bushes", "Dig holes everywhere", "Roots hold soil together."],
-      ["Clouds form when water vapour…", "Cools and condenses", "Turns into iron", "Disappears forever", "Becomes sand", "Cooling vapour forms tiny droplets."],
+      ["Clouds form when water vapour...", "Cools and condenses", "Turns into iron", "Disappears forever", "Becomes sand", "Cooling vapour forms tiny droplets."],
       ["Which keeps our drinking water safe?", "Boiling or treating it", "Leaving it in the sun in a dirty bowl", "Mixing it with soil", "Drinking from a gutter", "Clean, treated water prevents sickness."],
     ],
   },
@@ -319,7 +319,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "science-agric-tech",
     subject: "SCIENCE",
     title: "Farming, Tools & Everyday Technology",
-    emoji: "🛠️",
+    emoji: "",
     strand: "Agriculture, Basic Technology & Design",
     summary: "Learn how crops and livestock are raised and how tools and machines help people work.",
     objectives: ["Describe basic steps in vegetable farming.", "Match simple tools to their uses."],
@@ -350,12 +350,12 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── History ──────────────────────────────────────────────────────────── */
+  /* -- History ------------------------------------------------------------ */
   {
     slug: "history-people-community",
     subject: "HISTORY",
     title: "My Family Through Time",
-    emoji: "👨‍👩‍👧",
+    emoji: "",
     strand: "Personal, Family & Local History",
     summary: "Build a simple timeline of your life and learn about your community's past.",
     objectives: ["Put personal events in chronological order.", "Interview an elder about community history."],
@@ -375,13 +375,13 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     activity: {
       title: "My life timeline",
       materials: "A long strip of paper and crayons.",
-      steps: ["Draw 4–5 events from your life in order.", "Add dates or ages where you know them.", "Share one memory with a classmate."],
+      steps: ["Draw 4-5 events from your life in order.", "Add dates or ages where you know them.", "Share one memory with a classmate."],
     },
     quiz: [
-      ["On a timeline, the earliest event is shown…", "First (on the left)", "Last", "In the middle", "At the top only", "Timelines run from earliest to latest."],
+      ["On a timeline, the earliest event is shown...", "First (on the left)", "Last", "In the middle", "At the top only", "Timelines run from earliest to latest."],
       ["Which tells about the past from an elder's own memory?", "Oral history", "A weather chart", "A maths table", "A food list", "Oral history comes from spoken accounts."],
       ["Which word means 'happening after something else'?", "After", "Before", "Never", "Always", "'After' places an event later in time."],
-      ["A good interview question begins politely with…", "'Excuse me, may I ask…?'", "'Tell me now!'", "'You must answer!'", "'Give me money'", "Politeness encourages elders to share."],
+      ["A good interview question begins politely with...", "'Excuse me, may I ask...?'", "'Tell me now!'", "'You must answer!'", "'Give me money'", "Politeness encourages elders to share."],
       ["What is a timeline used for?", "Showing events in order", "Measuring mass", "Drawing shapes", "Counting coins", "Timelines organise events chronologically."],
     ],
   },
@@ -389,7 +389,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "history-ghana",
     subject: "HISTORY",
     title: "Ghana's Independence",
-    emoji: "🇬🇭",
+    emoji: "",
     strand: "National History & Symbols",
     summary: "Learn about 6 March 1957, the flag, the anthem and the meaning of freedom.",
     objectives: ["State Ghana's independence date.", "Explain the meaning of the black star and national colours."],
@@ -423,7 +423,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "history-heroes-culture",
     subject: "HISTORY",
     title: "Heroes, Heroines & Festivals",
-    emoji: "🏛️",
+    emoji: "",
     strand: "Historical Personalities & Cultural Heritage",
     summary: "Meet Ghanaian heroes and heroines and discover major community festivals.",
     objectives: ["Name two Ghanaian heroes or heroines and their contributions.", "Connect a festival to its community."],
@@ -454,12 +454,12 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Social Studies ───────────────────────────────────────────────────── */
+  /* -- Social Studies ----------------------------------------------------- */
   {
     slug: "social-my-environment",
     subject: "SOCIAL_STUDIES",
     title: "Community Helpers & Resources",
-    emoji: "🏫",
+    emoji: "",
     strand: "Community Life & Interdependence",
     summary: "See how people in a community depend on one another and on local resources.",
     objectives: ["Explain how two community helpers depend on each other.", "Identify local natural and human-made resources."],
@@ -493,7 +493,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "social-ghana-map",
     subject: "SOCIAL_STUDIES",
     title: "Regions & Directions of Ghana",
-    emoji: "🗺️",
+    emoji: "",
     strand: "Maps, Regions & Location",
     summary: "Locate Ghana's regions and use compass directions on a map.",
     objectives: ["Name several regions of Ghana and their relative location.", "Use north, south, east and west on a map."],
@@ -527,7 +527,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "social-citizenship-safety",
     subject: "SOCIAL_STUDIES",
     title: "Rights, Respect & Road Safety",
-    emoji: "🤝",
+    emoji: "",
     strand: "Citizenship, Values & Safety",
     summary: "Understand rights and responsibilities, and stay safe on the road and online.",
     objectives: ["Match basic rights with responsibilities.", "Follow road safety rules."],
@@ -558,12 +558,12 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     ],
   },
 
-  /* ── Computing ────────────────────────────────────────────────────────── */
+  /* -- Computing ---------------------------------------------------------- */
   {
     slug: "computing-tools",
     subject: "COMPUTING",
     title: "Hardware, Software & Uses",
-    emoji: "💻",
+    emoji: "",
     strand: "ICT Tools & Their Uses",
     summary: "Tell hardware from software and use keyboards and mice safely.",
     objectives: ["Classify common parts as hardware or software.", "Use a keyboard and pointer accurately."],
@@ -597,7 +597,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
     slug: "computing-safety",
     subject: "COMPUTING",
     title: "Digital Citizenship & Privacy",
-    emoji: "🛡️",
+    emoji: "",
     strand: "Online Safety & Responsible Use",
     summary: "Protect passwords, respect others online and think before clicking.",
     objectives: ["Identify private information and safe online habits.", "Respond safely to suspicious messages or links."],
@@ -624,14 +624,14 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       ["What should you do with an unexpected link promising a free prize?", "Ask a trusted adult before clicking", "Click immediately", "Share it with friends", "Enter your phone number", "Such links can be fake or harmful."],
       ["Which information is safe to share on a public profile?", "A favourite book", "Your home address", "Your phone number", "Your date of birth", "Avoid sharing identifying details."],
       ["What is phishing?", "A trick to steal private information", "A type of fish", "A computer screen", "A spelling game", "Phishing messages pretend to be trustworthy."],
-      ["Before posting a comment, ask…", "Is it true, kind and safe?", "Is it loud?", "Is it long?", "Is it funny only?", "Think before you share."],
+      ["Before posting a comment, ask...", "Is it true, kind and safe?", "Is it loud?", "Is it long?", "Is it funny only?", "Think before you share."],
     ],
   },
   {
     slug: "computing-solving",
     subject: "COMPUTING",
     title: "Algorithms & Debugging",
-    emoji: "🧩",
+    emoji: "",
     strand: "Computational Thinking & Simple Programming",
     summary: "Write precise step-by-step instructions and fix mistakes in a sequence.",
     objectives: ["Write an algorithm for an everyday task.", "Debug a sequence with one wrong step."],
@@ -654,7 +654,7 @@ export const LOWER_PRIMARY_LESSONS: LessonBank = [
       steps: ["Write 5 numbered steps for making a sandwich.", "Swap with a partner and follow their steps exactly.", "Find and fix any missing or mixed-up step."],
     },
     quiz: [
-      ["A computer follows instructions…", "Exactly in the order given", "In any order it likes", "Only the last step", "Only when tired", "Sequence matters in computing."],
+      ["A computer follows instructions...", "Exactly in the order given", "In any order it likes", "Only the last step", "Only when tired", "Sequence matters in computing."],
       ["What is a loop?", "Repeating steps", "A broken key", "A type of screen", "Deleting a file", "Loops repeat instructions without rewriting them."],
       ["Which instruction is precise?", "Repeat 4 times: tap the table", "Tap a bit", "Do it again", "Make it nice", "It states the action and the count."],
       ["What do you do when an algorithm gives the wrong result?", "Debug the steps", "Turn off the power", "Blame the monitor", "Start a new subject", "Debugging means finding and fixing the mistake."],

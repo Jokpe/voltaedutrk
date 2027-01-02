@@ -14,16 +14,16 @@ export default async function MemoryGamePage() {
   return (
     <>
       <Link href="/learning/games" className="mb-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-black text-ink/60 shadow-pop">
-        ← Back to the arcade
+        - Back to the arcade
       </Link>
       <PageHeader
-        emoji="🧠"
+        emoji=""
         title="Maths Memory"
-        subtitle={`Match 8 sums with their answers · up to ${GAME_LIMITS.MEMORY_MATHS.maxXp} XP`}
+        subtitle={`Match 8 sums with their answers - up to ${GAME_LIMITS.MEMORY_MATHS.maxXp} XP`}
       />
       <MemoryGame cards={cards} />
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-        🧠 A memory game builds your Maths brain. Fewer moves = more XP!
+         A memory game builds your Maths brain. Fewer moves = more XP!
       </p>
     </>
   );

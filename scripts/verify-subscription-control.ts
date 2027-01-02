@@ -75,7 +75,7 @@ async function main() {
   assert.equal(onForAll.status, 200, "Global ON unlocks the Arcade for every student.");
   const onSubscribe = await get("/subscribe");
   assert.match(await onSubscribe.text(), /No payment is needed/, "The subscribe page explains the developer switch.");
-  console.log("✅ Global ON: every student can enter the Arcade without paying.");
+  console.log(" Global ON: every student can enter the Arcade without paying.");
 
   await prisma.subscriptionControl.update({
     where: { key: "GLOBAL" },
@@ -85,7 +85,7 @@ async function main() {
   assert.equal(offForAll.status, 307, "Global OFF blocks the Arcade even for paid passes.");
   const offSubscribe = await get("/subscribe");
   assert.match(await offSubscribe.text(), /turned subscriptions off/, "The subscribe page explains the OFF switch.");
-  console.log("✅ Global OFF: the Arcade is blocked and /subscribe shows no payment form.");
+  console.log(" Global OFF: the Arcade is blocked and /subscribe shows no payment form.");
 
   await prisma.studentSubscriptionOverride.upsert({
     where: { userId: student.id },
@@ -94,7 +94,7 @@ async function main() {
   });
   const exemptOn = await get("/learning/games");
   assert.equal(exemptOn.status, 200, "A per-student ON override beats global OFF.");
-  console.log("✅ Per-student ON: overrides global OFF.");
+  console.log(" Per-student ON: overrides global OFF.");
 
   await prisma.subscriptionControl.update({
     where: { key: "GLOBAL" },
@@ -106,7 +106,7 @@ async function main() {
   });
   const exemptOff = await get("/learning/games");
   assert.equal(exemptOff.status, 307, "A per-student OFF override beats global ON.");
-  console.log("✅ Per-student OFF: overrides global ON.");
+  console.log(" Per-student OFF: overrides global ON.");
 
   await login("super@jokpe-edu.gov.gh");
   const control = await get("/manage/control");
@@ -116,12 +116,12 @@ async function main() {
   assert.match(html, /Turn OFF for all/, "Control Room offers the global OFF switch.");
   assert.match(html, /Individual students/, "Control Room offers per-student switches.");
   assert.match(html, /student1@jokpe-edu\.gov\.gh/, "Control Room lists students.");
-  console.log("✅ Control Room: global and per-student switches render for the Developer.");
+  console.log(" Control Room: global and per-student switches render for the Developer.");
 }
 
 main()
   .catch((error) => {
-    console.error("❌ Subscription control check failed:", error);
+    console.error(" Subscription control check failed:", error);
     process.exitCode = 1;
   })
   .finally(async () => {

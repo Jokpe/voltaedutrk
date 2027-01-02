@@ -22,10 +22,10 @@ export default async function CircuitsPage() {
 
   return (
     <>
-      <PageHeader emoji="🧭" title="Circuits" subtitle="Groups of schools inside your district." action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Circuits" subtitle="Groups of schools inside your district." action={<AreaBadge compact />} />
 
       <Card tint="sky">
-        <h2 className="text-xl font-black text-ink">➕ Add a circuit</h2>
+        <h2 className="text-xl font-black text-ink">+ Add a circuit</h2>
         <form action={createCircuit} className="mt-5 grid gap-4 sm:grid-cols-3">
           <Field label="Circuit name" htmlFor="circuit-name">
             <input id="circuit-name" name="name" required minLength={2} placeholder="e.g. Jokpe Central Circuit" className={inputClass} />
@@ -43,7 +43,7 @@ export default async function CircuitsPage() {
             )}
           </Field>
           <div className="sm:col-span-3">
-            <Button type="submit" tone="grape" className="w-full text-lg">🧭 Create circuit</Button>
+            <Button type="submit" tone="grape" className="w-full text-lg"> Create circuit</Button>
           </div>
         </form>
       </Card>
@@ -51,7 +51,7 @@ export default async function CircuitsPage() {
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-black text-ink">Circuits you manage ({circuits.length})</h2>
         {circuits.length === 0 ? (
-          <EmptyState emoji="🧭" message="No circuits in your area yet." />
+          <EmptyState emoji="" message="No circuits in your area yet." />
         ) : (
           <Table>
             <thead>
@@ -66,13 +66,13 @@ export default async function CircuitsPage() {
             <tbody>
               {circuits.map((circuit) => (
                 <tr key={circuit.id}>
-                  <td className={tdClass}><span className="font-black">🧭 {circuit.name}</span></td>
+                  <td className={tdClass}><span className="font-black"> {circuit.name}</span></td>
                   <td className={tdClass}>{circuit.district.name}</td>
                   <td className={tdClass}>{circuit.code}</td>
                   <td className={tdClass}>{circuit._count.schools}</td>
                   <td className={tdClass}>
                     <form action={deleteCircuit}>
-                      <Button type="submit" name="id" value={circuit.id} tone="white" disabled={circuit._count.schools > 0} ariaLabel={`Delete circuit ${circuit.name}`}>🗑️</Button>
+                      <Button type="submit" name="id" value={circuit.id} tone="white" disabled={circuit._count.schools > 0} ariaLabel={`Delete circuit ${circuit.name}`}>Delete</Button>
                     </form>
                   </td>
                 </tr>
@@ -80,7 +80,7 @@ export default async function CircuitsPage() {
             </tbody>
           </Table>
         )}
-        <div className="mt-3"><Alert kind="info">🔒 You only see circuits in your own chain. Delete the schools first.</Alert></div>
+        <div className="mt-3"><Alert kind="info"> You only see circuits in your own chain. Delete the schools first.</Alert></div>
       </section>
     </>
   );

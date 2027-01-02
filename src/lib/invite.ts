@@ -15,7 +15,7 @@ export const INVITE_ROLES = [
 
 export type InviteRole = (typeof INVITE_ROLES)[number];
 
-/** The next level a role is allowed to invite — strictly below them. */
+/** The next level a role is allowed to invite - strictly below them. */
 export const NEXT_INVITE_ROLE: Record<string, InviteRole | undefined> = {
   SUPER_ADMIN: "REGION_ADMIN",
   REGION_ADMIN: "DISTRICT_ADMIN",
@@ -49,18 +49,18 @@ export const INVITE_LABEL: Record<InviteRole, string> = {
 };
 
 export const INVITE_EMOJI: Record<InviteRole, string> = {
-  REGION_ADMIN: "🌍",
-  DISTRICT_ADMIN: "🏙️",
-  CIRCUIT_ADMIN: "🧭",
-  SCHOOL_ADMIN: "🏫",
-  TEACHER: "👩‍🏫",
+  REGION_ADMIN: "",
+  DISTRICT_ADMIN: "",
+  CIRCUIT_ADMIN: "",
+  SCHOOL_ADMIN: "",
+  TEACHER: "",
 };
 
 export const INVITE_STATUS_LABEL: Record<string, string> = {
-  PENDING: "⏳ Pending",
-  ACCEPTED: "✅ Accepted",
-  DEACTIVATED: "⛔ Deactivated",
-  EXPIRED: "⌛ Expired",
+  PENDING: " Pending",
+  ACCEPTED: " Accepted",
+  DEACTIVATED: " Deactivated",
+  EXPIRED: " Expired",
 };
 
 export type InviteResult =

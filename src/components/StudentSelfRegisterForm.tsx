@@ -270,7 +270,7 @@ export function StudentSelfRegisterForm(props: { regions: Opt[] }) {
                   onClick={() => retry(level)}
                   className="rounded-xl border-2 border-ink/20 bg-white px-3 py-1 text-xs font-black text-grape"
                 >
-                  🔄 Retry {level}
+                   Retry {level}
                 </button>
               </p>
             ))}

@@ -125,8 +125,8 @@ export function MemoryGame({
           Match every problem with its answer
         </p>
         <div className="flex gap-2 text-xs font-black">
-          <span className="rounded-full bg-white px-3 py-1.5 text-ink/70">🔄 {moves} moves</span>
-          <span className="rounded-full bg-mint px-3 py-1.5 text-white">✅ {matched.length}/{pairCount}</span>
+          <span className="rounded-full bg-white px-3 py-1.5 text-ink/70"> {moves} moves</span>
+          <span className="rounded-full bg-mint px-3 py-1.5 text-white"> {matched.length}/{pairCount}</span>
         </div>
       </div>
 
@@ -160,7 +160,7 @@ export function MemoryGame({
                   <span className="text-base font-black leading-none sm:text-xl">{card.text}</span>
                 </span>
               ) : (
-                <span className="text-2xl opacity-90" aria-hidden>❓</span>
+                <span className="text-2xl opacity-90" aria-hidden>?</span>
               )}
             </motion.button>
           );
@@ -168,7 +168,7 @@ export function MemoryGame({
       </div>
 
       <p className="mt-4 text-center text-xs font-bold text-ink/45">
-        💡 Tip: fewer moves means more XP. Remember where each card hides!
+         Tip: fewer moves means more XP. Remember where each card hides!
       </p>
     </section>
   );

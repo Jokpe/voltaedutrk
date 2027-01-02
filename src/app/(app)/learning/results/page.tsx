@@ -48,8 +48,8 @@ export default async function ResultsPage({
   if (!learners.length) {
     return (
       <>
-        <PageHeader emoji="🏆" title="Results" subtitle="Report cards and progress" action={<AreaBadge compact />} />
-        <Card><EmptyState emoji="📊" message="No learners are available in your area yet." /></Card>
+        <PageHeader emoji="" title="Results" subtitle="Report cards and progress" action={<AreaBadge compact />} />
+        <Card><EmptyState emoji="" message="No learners are available in your area yet." /></Card>
       </>
     );
   }
@@ -92,19 +92,19 @@ export default async function ResultsPage({
   const reportSchoolName =
     earnedSchools.length === 1 ? earnedSchools[0] : selected.school?.name ?? "JOKPE EDUTRK";
   const reportClassName =
-    earnedClasses.length === 1 ? earnedClasses[0] : selected.class?.name ?? "—";
+    earnedClasses.length === 1 ? earnedClasses[0] : selected.class?.name ?? "-";
 
   return (
     <>
-      <PageHeader emoji="🏆" title="Results" subtitle={`${selected.name} · ${term} term ${YEAR}`} action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Results" subtitle={`${selected.name} - ${term} term ${YEAR}`} action={<AreaBadge compact />} />
 
       <div className="space-y-6">
         <Card tint="sky">
           <form method="get" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-            <Field label="Learner 🧒" htmlFor="results-learner">
+            <Field label="Learner " htmlFor="results-learner">
               <select id="results-learner" name="learnerId" defaultValue={selected.id} className={inputClass}>
                 {learners.map((learner) => (
-                  <option key={learner.id} value={learner.id}>{learner.emoji} {learner.name}{learner.class ? ` · ${learner.class.name}` : ""}</option>
+                  <option key={learner.id} value={learner.id}>{learner.emoji} {learner.name}{learner.class ? ` - ${learner.class.name}` : ""}</option>
                 ))}
               </select>
             </Field>
@@ -113,19 +113,19 @@ export default async function ResultsPage({
                 {Object.values(Term).map((item) => <option key={item} value={item}>{item}</option>)}
               </select>
             </Field>
-            <Button type="submit" tone="grape">🔎 Show report</Button>
+            <Button type="submit" tone="grape"> Show report</Button>
           </form>
         </Card>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard emoji="⭐" label="Average" value={average === null ? "—" : `${average.toFixed(1)}%`} index={0} />
-          <StatCard emoji="📝" label="Subjects recorded" value={scores.length} index={1} />
-          <StatCard emoji="✅" label="Days present" value={attendanceCounts.PRESENT ?? 0} index={2} />
+          <StatCard emoji="" label="Average" value={average === null ? "-" : `${average.toFixed(1)}%`} index={0} />
+          <StatCard emoji="" label="Subjects recorded" value={scores.length} index={1} />
+          <StatCard emoji="" label="Days present" value={attendanceCounts.PRESENT ?? 0} index={2} />
         </div>
 
         <Card tint="sunshine">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-black text-ink">📄 Report card · {selected.name}</h2>
+            <h2 className="text-xl font-black text-ink"> Report card - {selected.name}</h2>
             {scores.length > 0 && (
               <ReportCardPdf
                 report={{
@@ -148,7 +148,7 @@ export default async function ResultsPage({
             )}
           </div>
           {scores.length === 0 ? (
-            <div className="mt-4"><EmptyState emoji="📊" message="No results published for this term yet." /></div>
+            <div className="mt-4"><EmptyState emoji="" message="No results published for this term yet." /></div>
           ) : (
             <div className="mt-5">
               <Table>
@@ -168,11 +168,11 @@ export default async function ResultsPage({
                       <td className={tdClass}><span className="font-black">{scores[index].subject.emoji} {row.subject}</span></td>
                       <td className={tdClass}>
                         <span className="text-xs font-bold text-ink/60">
-                          {scores[index].class.name} · {scores[index].class.school.name}
+                          {scores[index].class.name} - {scores[index].class.school.name}
                         </span>
                       </td>
-                      <td className={tdClass}>{row.classwork ?? "—"}</td>
-                      <td className={tdClass}>{row.exam ?? "—"}</td>
+                      <td className={tdClass}>{row.classwork ?? "-"}</td>
+                      <td className={tdClass}>{row.exam ?? "-"}</td>
                       <td className={tdClass}>
                         <span className={`rounded-full px-3 py-1 text-sm font-black ${row.total >= 50 ? "bg-mint/20 text-mint" : "bg-tangerine/20 text-tangerine"}`}>
                           {row.total}%
@@ -188,7 +188,7 @@ export default async function ResultsPage({
         </Card>
 
         <Card tint="mint">
-          <h2 className="text-xl font-black text-ink">✅ Attendance summary</h2>
+          <h2 className="text-xl font-black text-ink"> Attendance summary</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {Object.values(AttendanceStatus).map((status) => (
               <div key={status} className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-3 text-center">
@@ -197,7 +197,7 @@ export default async function ResultsPage({
               </div>
             ))}
           </div>
-          <div className="mt-4"><Alert kind="info">🔒 Results follow the learner across a transfer and show the class and school where each mark was earned.</Alert></div>
+          <div className="mt-4"><Alert kind="info"> Results follow the learner across a transfer and show the class and school where each mark was earned.</Alert></div>
         </Card>
       </div>
     </>

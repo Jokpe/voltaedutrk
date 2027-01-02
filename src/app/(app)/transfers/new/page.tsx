@@ -143,7 +143,7 @@ export default async function NewTransferPage({
   return (
     <>
       <PageHeader
-        emoji="🔁"
+        emoji=""
         title="New transfer request"
         subtitle={`From ${fromSchool.name}. Every record follows the learner; the old school keeps a sealed footprint.`}
         action={<AreaBadge compact />}
@@ -151,30 +151,30 @@ export default async function NewTransferPage({
 
       <div className="space-y-6">
         <Card tint="sky">
-          <h2 className="text-xl font-black text-ink">1. Choose a learner 🧒</h2>
+          <h2 className="text-xl font-black text-ink">1. Choose a learner </h2>
           <form method="get" className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
             <Field label="Learner in your school" htmlFor="transfer-student">
               <select id="transfer-student" name="studentId" defaultValue={selectedStudent?.id ?? ""} className={inputClass} required>
-                <option value="">Choose a learner…</option>
+                <option value="">Choose a learner...</option>
                 {students.map((student) => (
                   <option key={student.id} value={student.id}>
                     {student.emoji} {student.name}
-                    {student.class ? ` · ${student.class.name}` : ""}
-                    {student.schoolRegistrations[0] ? ` · ${student.schoolRegistrations[0].admissionNumber}` : ""}
+                    {student.class ? ` - ${student.class.name}` : ""}
+                    {student.schoolRegistrations[0] ? ` - ${student.schoolRegistrations[0].admissionNumber}` : ""}
                   </option>
                 ))}
               </select>
             </Field>
-            <Button type="submit" tone="grape">🔎 Show</Button>
+            <Button type="submit" tone="grape"> Show</Button>
           </form>
           {students.length === 0 && (
-            <div className="mt-4"><EmptyState emoji="🧒" message="There are no active learners in your school yet." /></div>
+            <div className="mt-4"><EmptyState emoji="" message="There are no active learners in your school yet." /></div>
           )}
         </Card>
 
         {selectedStudent && (
           <Card tint="sunshine">
-            <h2 className="text-xl font-black text-ink">2. Choose the destination school 🏫</h2>
+            <h2 className="text-xl font-black text-ink">2. Choose the destination school </h2>
             <p className="mt-1 text-sm font-bold text-ink/60">
               Searching is nationwide: transfers may cross a circuit, a district or even a region.
             </p>
@@ -189,7 +189,7 @@ export default async function NewTransferPage({
                   className={inputClass}
                 />
               </Field>
-              <Button type="submit" tone="grape">🔎 Search schools</Button>
+              <Button type="submit" tone="grape"> Search schools</Button>
             </form>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -201,20 +201,20 @@ export default async function NewTransferPage({
                   <p className="font-black text-ink">{school.name}</p>
                   <p className="text-xs font-bold text-ink/50">{school.code}</p>
                   <p className="mt-1 text-sm font-semibold text-ink/70">
-                    {school.circuit.name} · {school.circuit.district.name} · {school.circuit.district.region.name}
+                    {school.circuit.name} - {school.circuit.district.name} - {school.circuit.district.region.name}
                   </p>
                   <LinkButton
                     href={`/transfers/new?studentId=${selectedStudent.id}&toSchool=${school.id}${query ? `&q=${encodeURIComponent(query)}` : ""}`}
                     tone={destination?.id === school.id ? "grape" : "white"}
                     className="mt-3 min-h-9 px-3 py-1 text-sm"
                   >
-                    {destination?.id === school.id ? "✅ Selected" : "Choose this school"}
+                    {destination?.id === school.id ? " Selected" : "Choose this school"}
                   </LinkButton>
                 </div>
               ))}
               {destinations.length === 0 && (
                 <div className="sm:col-span-2">
-                  <EmptyState emoji="🔎" message="No other school matches that search. Try a shorter name." />
+                  <EmptyState emoji="" message="No other school matches that search. Try a shorter name." />
                 </div>
               )}
             </div>
@@ -223,7 +223,7 @@ export default async function NewTransferPage({
 
         {selectedStudent && toSchool && (
           <Card tint="mint">
-            <h2 className="text-xl font-black text-ink">3. Class, date and reason 🗓️</h2>
+            <h2 className="text-xl font-black text-ink">3. Class, date and reason </h2>
             <p className="mt-2 text-sm font-bold text-ink/70">
               {describeMove(fromSchool, toSchool)}
             </p>
@@ -237,15 +237,15 @@ export default async function NewTransferPage({
                 <input type="hidden" name="studentId" value={selectedStudent.id} />
                 <input type="hidden" name="toSchoolId" value={toSchool.id} />
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Destination class 🎒" htmlFor="transfer-class">
+                  <Field label="Destination class " htmlFor="transfer-class">
                     <select id="transfer-class" name="toClassId" required className={inputClass}>
-                      <option value="">Choose a class…</option>
+                      <option value="">Choose a class...</option>
                       {destinationClasses.map((item) => (
                         <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>
                       ))}
                     </select>
                   </Field>
-                  <Field label="Effective at a term / year boundary 🗓️" htmlFor="transfer-date">
+                  <Field label="Effective at a term / year boundary " htmlFor="transfer-date">
                     <select id="transfer-date" name="effectiveDate" required className={inputClass}>
                       {boundaries.map((date) => (
                         <option key={boundaryValue(date)} value={boundaryValue(date)}>
@@ -255,7 +255,7 @@ export default async function NewTransferPage({
                     </select>
                   </Field>
                 </div>
-                <Field label="Reason for the move 📝" htmlFor="transfer-reason">
+                <Field label="Reason for the move " htmlFor="transfer-reason">
                   <textarea
                     id="transfer-reason"
                     name="reason"
@@ -267,7 +267,7 @@ export default async function NewTransferPage({
                     placeholder="e.g. Family is relocating to Hohoe; guardian requested a place at the new school."
                   />
                 </Field>
-                <Button type="submit" tone="grape" className="w-full text-lg">📨 Send for approval</Button>
+                <Button type="submit" tone="grape" className="w-full text-lg"> Send for approval</Button>
               </form>
             )}
 

@@ -106,7 +106,7 @@ export function PublicSite({
             <span className="leading-tight">
               <span className="block text-base font-black text-ink sm:text-lg">{areaName}</span>
               <span className="block text-[10px] font-black uppercase tracking-widest text-grape">
-                {SITE_EMOJI[site.level]} {SITE_LABEL[site.level]} · JOKPE EDUTRK
+                {SITE_EMOJI[site.level]} {SITE_LABEL[site.level]} - JOKPE EDUTRK
               </span>
             </span>
           </Link>
@@ -136,26 +136,26 @@ export function PublicSite({
         >
           <div className="mx-auto w-full max-w-6xl">
             <p className="mb-3 inline-flex rounded-full bg-white/90 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink">
-              🌊 Ghana · Learn · Play · Grow
+               Ghana - Learn - Play - Grow
             </p>
             <h1 className="max-w-3xl text-4xl font-black leading-tight text-white drop-shadow sm:text-6xl">
               {site.tagline || `Welcome to ${areaName}`}
             </h1>
             <p className="mt-4 max-w-2xl text-base font-bold text-white/85 sm:text-lg">
-              {crumbs.join("  ›  ")}
+              {crumbs.join(" / ")}
             </p>
             <a
               href="#about"
               className="mt-6 inline-flex min-h-12 items-center rounded-2xl border-[3px] border-white/80 bg-[var(--site-primary)] px-6 py-3 font-black text-white shadow-pop transition hover:-translate-y-0.5"
             >
-              {site.level === "SCHOOL" ? "Explore our school" : "Explore our community"} ↓
+              {site.level === "SCHOOL" ? "Explore our school" : "Explore our community"} v
             </a>
           </div>
         </section>
 
         <div className="mx-auto max-w-6xl space-y-16 px-4 py-14 sm:px-6 sm:py-20">
           <section id="about">
-            <SectionTitle emoji="💫">About {areaName}</SectionTitle>
+            <SectionTitle emoji="">About {areaName}</SectionTitle>
             <div className="rounded-blob border-[3px] border-ink/10 bg-white p-6 shadow-soft sm:p-8">
               <p className="whitespace-pre-wrap text-base font-semibold leading-relaxed text-ink/80 sm:text-lg">
                 {site.about || `Welcome to the official page for ${areaName}.`}
@@ -165,7 +165,7 @@ export function PublicSite({
 
           {showHeadteacher && (
             <section id="headteacher">
-              <SectionTitle emoji="👩‍🏫">Headteacher&apos;s message</SectionTitle>
+              <SectionTitle emoji="">Headteacher&apos;s message</SectionTitle>
               <div className="flex flex-col gap-6 rounded-blob border-[3px] border-ink/10 bg-[var(--site-primary)]/10 p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
                 {site.headteacherPhoto ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -176,7 +176,7 @@ export function PublicSite({
                   />
                 ) : (
                   <span className="grid h-28 w-28 shrink-0 place-items-center rounded-3xl border-4 border-white bg-white text-6xl shadow-pop">
-                    👩‍🏫
+                    
                   </span>
                 )}
                 <div>
@@ -193,10 +193,10 @@ export function PublicSite({
           )}
 
           <section id="news">
-            <SectionTitle emoji="📰">Latest news</SectionTitle>
+            <SectionTitle emoji="">Latest news</SectionTitle>
             {site.news.length === 0 ? (
               <p className="rounded-blob border-4 border-dashed border-ink/15 bg-white/60 px-6 py-10 text-center font-bold text-ink/60">
-                No news posts yet — check back soon! 🌱
+                No news posts yet - check back soon! 
               </p>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -231,10 +231,10 @@ export function PublicSite({
           </section>
 
           <section id="gallery">
-            <SectionTitle emoji="🖼️">Gallery</SectionTitle>
+            <SectionTitle emoji="">Gallery</SectionTitle>
             {site.photos.length === 0 ? (
               <p className="rounded-blob border-4 border-dashed border-ink/15 bg-white/60 px-6 py-10 text-center font-bold text-ink/60">
-                Photos from our school will appear here soon. 📸
+                Photos from our school will appear here soon. 
               </p>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -255,28 +255,28 @@ export function PublicSite({
           </section>
 
           <section id="leaderboard">
-            <SectionTitle emoji="🏆">Leaderboard</SectionTitle>
+            <SectionTitle emoji="">Leaderboard</SectionTitle>
             <p className="mb-5 text-sm font-bold text-ink/60">
               Based on this year&apos;s classwork + exam marks ({leaderboard.marksCounted} marks counted).
-              Learner names show a first name and one initial only, to keep children safe. 🔒
+              Learner names show a first name and one initial only, to keep children safe. 
             </p>
             <div className="grid gap-5 md:grid-cols-3">
               <Board
-                emoji="⭐"
+                emoji=""
                 title="Top 5 Best Students"
                 rows={leaderboard.students}
                 empty="No learner marks published yet."
                 tone="primary"
               />
               <Board
-                emoji="🏫"
+                emoji=""
                 title="Best School Performance"
                 rows={leaderboard.schools}
                 empty="No school averages available yet."
                 tone="accent"
               />
               <Board
-                emoji="👩‍🏫"
+                emoji=""
                 title="Best Teacher"
                 rows={leaderboard.teachers}
                 empty="No teacher marks recorded yet."
@@ -286,7 +286,7 @@ export function PublicSite({
           </section>
 
           <section id="contact">
-            <SectionTitle emoji="📞">Contact us</SectionTitle>
+            <SectionTitle emoji="">Contact us</SectionTitle>
             <div className="grid gap-4 rounded-blob border-[3px] border-ink/10 bg-white p-6 shadow-soft sm:grid-cols-3 sm:p-8">
               <div>
                 <p className="text-xs font-black uppercase tracking-wide text-ink/50">Email</p>
@@ -296,7 +296,7 @@ export function PublicSite({
               </div>
               <div>
                 <p className="text-xs font-black uppercase tracking-wide text-ink/50">Phone</p>
-                <p className="mt-1 font-extrabold text-ink">{site.contactPhone || "—"}</p>
+                <p className="mt-1 font-extrabold text-ink">{site.contactPhone || "-"}</p>
               </div>
               <div>
                 <p className="text-xs font-black uppercase tracking-wide text-ink/50">Address</p>
@@ -311,8 +311,8 @@ export function PublicSite({
         <div className="mx-auto mb-4 w-fit rounded-2xl bg-white p-2.5 shadow-pop">
           <BrandLogo variant="print" className="h-14 w-auto" />
         </div>
-        <p className="text-lg font-black">JOKPE EDUTRK · {areaName}</p>
-        <p className="mt-1 text-sm font-bold text-white/70">Learn Together, Beyond Your School · Powered by GES Ghana 🇬🇭</p>
+        <p className="text-lg font-black">JOKPE EDUTRK - {areaName}</p>
+        <p className="mt-1 text-sm font-bold text-white/70">Learn Together, Beyond Your School - Powered by GES Ghana </p>
       </footer>
     </div>
   );

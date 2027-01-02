@@ -40,7 +40,7 @@ export function ReadAloudButton({ text, label }: { text: string; label: string }
       onClick={toggle}
       className="inline-flex min-h-11 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-sky px-4 py-2 text-sm font-black text-ink shadow-pop transition hover:-translate-y-0.5"
     >
-      {speaking ? "⏹️ Stop reading" : "🔊 Listen to this lesson"}
+      {speaking ? " Stop reading" : " Listen to this lesson"}
     </button>
   );
 }

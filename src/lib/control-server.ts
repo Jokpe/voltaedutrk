@@ -1,4 +1,4 @@
-﻿import { Prisma, Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   globalSubscriptionMode,

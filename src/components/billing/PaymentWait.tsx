@@ -42,14 +42,14 @@ export function PaymentWait({ reference, networkLabel }: { reference: string; ne
 
   return (
     <>
-      <PageHeader emoji="⏳" title="Check your phone" subtitle={`Approve the ${networkLabel} prompt to finish.`} />
+      <PageHeader emoji="" title="Check your phone" subtitle={`Approve the ${networkLabel} prompt to finish.`} />
       <Card tint="sky" className="mx-auto max-w-2xl">
         <p className="font-black text-ink">Reference: {reference}</p>
         <p className="mt-2 text-sm font-semibold text-ink/65">{message}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           {paid ? (
             <Link href="/learning/games" className="inline-flex min-h-12 items-center rounded-2xl bg-mint px-5 font-extrabold text-white shadow-pop">
-              Play the Arcade →
+              Play the Arcade -
             </Link>
           ) : (
             <Link href="/subscribe" className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-extrabold text-ink shadow-pop">

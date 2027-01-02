@@ -26,8 +26,8 @@ Demo password: `Volta123!`. Demo credential panels are hidden in production unle
 DATABASE_URL="<production-url>" prisma migrate deploy
 ```
 
-Migration order: `0001_initial` → `0002_password_reset` → `0003_transfers` →
-`0004_hardening` → `0005_self_registration` → `0006_billing`. Never edit an applied migration.
+Migration order: `0001_initial` - `0002_password_reset` - `0003_transfers` -
+`0004_hardening` - `0005_self_registration` - `0006_billing`. Never edit an applied migration.
 
 ## Cron / recurring jobs
 
@@ -49,13 +49,13 @@ gated. Set `SUBSCRIPTION_GATE_ALL_STUDENTS=true` only after institutional approv
 to gate every student page and server action.
 
 The Developer / Super Admin can switch subscriptions ON or OFF at any time from
-the **Nuclear Control Room → 📱 Subscription switches**:
+the **Nuclear Control Room -  Subscription switches**:
 
 - **All students**: `ALL_ON` grants every student access with no payment;
   `ALL_OFF` blocks access even for paid passes; `NORMAL` restores paid 30-day passes.
 - **Individual student**: `FORCE_ON`, `FORCE_OFF` or `Reset` for one learner,
   searchable by name or email.
-- **Precedence**: area suspension → per-student override → all-students switch →
+- **Precedence**: area suspension - per-student override - all-students switch -
   paid pass. Every toggle is recorded in the audit log and takes effect on the
   next page load or server action, without re-login. Mobile-money payments are
   refused while the developer has switched access ON or OFF. Run
@@ -63,9 +63,9 @@ the **Nuclear Control Room → 📱 Subscription switches**:
   the precedence chain end-to-end.
 
 Networks are MTN MoMo, Telecel Cash and AirtelTigo Money. MTN uses the official
-Collections API (`/collection/token/` → `/collection/v1_0/requesttopay` → status
+Collections API (`/collection/token/` - `/collection/v1_0/requesttopay` - status
 check). Telecel and AirtelTigo are merchant-onboarded APIs: their base URL, API
-key and exact paths come from the provider and are read from env vars — see
+key and exact paths come from the provider and are read from env vars - see
 `.env.example`. No wallet numbers are stored in full; only a masked form is kept.
 
 Required env:
@@ -102,7 +102,7 @@ consent should be obtained separately.
 
 - Export: `GET /api/export/users?q=<text>` and `GET /api/export/transfers?q=<text>`. Both are
   scoped to the signed-in user's chain and write an audit entry.
-- Import: `/manage/users` → “Import accounts from CSV”. Download the template, fill it, run
+- Import: `/manage/users` - Import accounts from CSV. Download the template, fill it, run
   **Dry run**, review line-numbered errors, then **Commit**. Commit is all-or-nothing.
 - CSV columns: `role,name,email,password,regionId,districtId,circuitId,schoolId,classId,classIds,childIds,emoji,phone`.
   Multiple class/child IDs use `;` or `|`. Blank area columns inherit the caller's area.

@@ -1,7 +1,7 @@
 /**
  * GES Standard-Based Curriculum (NaCCA) resource framework for basic schools.
  *
- * Covers KG 1 → JHS 3 across the six national subject areas used by Jokpe
+ * Covers KG 1 - JHS 3 across the six national subject areas used by Jokpe
  * EduTrk. Client-safe: no Prisma or server imports. Like the Arcade catalog,
  * content lives in code so learners can use it offline without extra DB rows.
  *
@@ -33,26 +33,26 @@ export const BASIC_BAND_META: Record<
 > = {
   KG: {
     label: "Kindergarten",
-    emoji: "🧸",
+    emoji: "",
     description: "Oral language, phonics, play-based numeracy and discovering our world.",
     levels: ["KG 1", "KG 2"],
   },
   LOWER_PRIMARY: {
     label: "Lower Primary",
-    emoji: "✏️",
-    description: "Basic 1–3 reading, number work, our community, nature and first ICT skills.",
+    emoji: "",
+    description: "Basic 1-3 reading, number work, our community, nature and first ICT skills.",
     levels: ["Basic 1", "Basic 2", "Basic 3"],
   },
   UPPER_PRIMARY: {
     label: "Upper Primary",
-    emoji: "📗",
-    description: "Basic 4–6 comprehension, fractions, Ghana's history, science and computing.",
+    emoji: "",
+    description: "Basic 4-6 comprehension, fractions, Ghana's history, science and computing.",
     levels: ["Basic 4", "Basic 5", "Basic 6"],
   },
   JHS: {
     label: "Junior High",
-    emoji: "📘",
-    description: "JHS 1–3 algebra, science investigations, citizenship, history and ICT.",
+    emoji: "",
+    description: "JHS 1-3 algebra, science investigations, citizenship, history and ICT.",
     levels: ["JHS 1", "JHS 2", "JHS 3"],
   },
 };
@@ -68,42 +68,42 @@ export const RESOURCE_SUBJECT_META: Record<
 > = {
   ENGLISH: {
     label: "English",
-    emoji: "📖",
+    emoji: "",
     gesArea: "Language & Literacy",
     badgeClass: "bg-mint text-ink",
     tint: "bg-mint/20",
   },
   MATHS: {
     label: "Mathematics",
-    emoji: "🔢",
+    emoji: "",
     gesArea: "Numeracy",
     badgeClass: "bg-sky text-ink",
     tint: "bg-sky/20",
   },
   SCIENCE: {
     label: "Science",
-    emoji: "🔬",
+    emoji: "",
     gesArea: "Environmental Studies & Science (incl. Agric & Technical)",
     badgeClass: "bg-grape text-white",
     tint: "bg-grape/10",
   },
   HISTORY: {
     label: "History",
-    emoji: "🏛️",
+    emoji: "",
     gesArea: "Our Heritage & History",
     badgeClass: "bg-sunshine text-ink",
     tint: "bg-sunshine/30",
   },
   SOCIAL_STUDIES: {
     label: "Social Studies",
-    emoji: "🌍",
+    emoji: "",
     gesArea: "Civic Education & Social Studies",
     badgeClass: "bg-bubblegum text-ink",
     tint: "bg-bubblegum/20",
   },
   COMPUTING: {
     label: "Computing",
-    emoji: "💻",
+    emoji: "",
     gesArea: "ICT & Computing",
     badgeClass: "bg-ink text-white",
     tint: "bg-cream",

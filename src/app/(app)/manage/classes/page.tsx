@@ -24,33 +24,33 @@ export default async function ClassesPage() {
 
   return (
     <>
-      <PageHeader emoji="🎒" title="Classes" subtitle="Your classes, learners and teachers." action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Classes" subtitle="Your classes, learners and teachers." action={<AreaBadge compact />} />
 
       <Card tint="mint">
-        <h2 className="text-xl font-black text-ink">➕ Create a class</h2>
+        <h2 className="text-xl font-black text-ink">+ Create a class</h2>
         <form action={createClass} className="mt-5 grid gap-4 sm:grid-cols-2">
           <Field label="Class name" htmlFor="class-name">
             <input id="class-name" name="name" required minLength={2} placeholder="e.g. Basic 1 B" className={inputClass} />
           </Field>
-          <Field label="Level (KG 1 → SHS 3)" htmlFor="class-level">
+          <Field label="Level (KG 1 - SHS 3)" htmlFor="class-level">
             <select id="class-level" name="level" required defaultValue="" className={inputClass}>
-              <option value="">Choose a level…</option>
+              <option value="">Choose a level...</option>
               {CLASS_LEVELS.map((level) => <option key={level} value={level}>{level}</option>)}
             </select>
           </Field>
           <div className="sm:col-span-2">
-            <Button type="submit" tone="grape" className="w-full text-lg">🎒 Create class</Button>
+            <Button type="submit" tone="grape" className="w-full text-lg"> Create class</Button>
           </div>
         </form>
         <p className="mt-3 text-xs font-bold text-ink/50">
-          Promotion order: {CLASS_LEVELS.join(" → ")} → graduation 🎓
+          Promotion order: {CLASS_LEVELS.join(" - ")} - graduation 
         </p>
       </Card>
 
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-black text-ink">Classes ({classes.length})</h2>
         {classes.length === 0 ? (
-          <EmptyState emoji="🎒" message="No classes yet. Create the first one above!" />
+          <EmptyState emoji="" message="No classes yet. Create the first one above!" />
         ) : (
           <Table>
             <thead>
@@ -67,7 +67,7 @@ export default async function ClassesPage() {
               {classes.map((item) => (
                 <tr key={item.id}>
                   <td className={tdClass}>
-                    <span className="font-black">🎒 {classLabel(item.name, item.level)}</span>
+                    <span className="font-black"> {classLabel(item.name, item.level)}</span>
                   </td>
                   <td className={tdClass}>{item.school.name}</td>
                   <td className={tdClass}>{item._count.students}</td>
@@ -75,7 +75,7 @@ export default async function ClassesPage() {
                   <td className={tdClass}>{item._count.assignments}</td>
                   <td className={tdClass}>
                     <form action={deleteClass}>
-                      <Button type="submit" name="id" value={item.id} tone="white" title="Delete class" ariaLabel={`Delete class ${item.name}`}>🗑️</Button>
+                      <Button type="submit" name="id" value={item.id} tone="white" title="Delete class" ariaLabel={`Delete class ${item.name}`}>Delete</Button>
                     </form>
                   </td>
                 </tr>
@@ -83,7 +83,7 @@ export default async function ClassesPage() {
             </tbody>
           </Table>
         )}
-        <div className="mt-3"><Alert kind="info">🔒 Only classes in your school (or your assigned classes) are shown.</Alert></div>
+        <div className="mt-3"><Alert kind="info"> Only classes in your school (or your assigned classes) are shown.</Alert></div>
       </section>
     </>
   );

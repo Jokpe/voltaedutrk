@@ -53,12 +53,12 @@ export default async function CurriculumGamePage({
         href={`/learning/games?level=${encodeURIComponent(level)}`}
         className="mb-4 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-black text-ink/60 shadow-pop"
       >
-        ← Back to the arcade
+        - Back to the arcade
       </Link>
       <PageHeader
         emoji={game.emoji}
         title={game.title}
-        subtitle={`${subject.label} · ${bandMeta.label} (${level}) · up to ${limits.maxXp} XP`}
+        subtitle={`${subject.label} - ${bandMeta.label} (${level}) - up to ${limits.maxXp} XP`}
       />
 
       <div className="mb-5 flex flex-wrap items-center justify-center gap-2">
@@ -66,7 +66,7 @@ export default async function CurriculumGamePage({
           {subject.emoji} {subject.label}
         </span>
         <span className="rounded-full border-2 border-ink/10 bg-white px-3 py-1 text-xs font-black text-ink/70">
-          {bandMeta.emoji} {bandMeta.label} · {level}
+          {bandMeta.emoji} {bandMeta.label} - {level}
         </span>
       </div>
 
@@ -94,7 +94,7 @@ export default async function CurriculumGamePage({
       )}
 
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-        🎮 {bandMeta.description} Questions are matched to your class level.
+         {bandMeta.description} Questions are matched to your class level.
       </p>
     </>
   );

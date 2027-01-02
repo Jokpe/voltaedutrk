@@ -37,7 +37,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
   return (
     <form action={createDeveloperQuiz} className="grid gap-6">
       <section className="rounded-blob border-[3px] border-ink/10 bg-white p-5 shadow-soft sm:p-7">
-        <h2 className="text-xl font-black text-ink">🧠 Quiz details</h2>
+        <h2 className="text-xl font-black text-ink"> Quiz details</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className={labelClass} htmlFor="quiz-title">
@@ -76,7 +76,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
               <option value="">All classes</option>
               {CLASS_BANDS.map((band) => (
                 <option key={band} value={band}>
-                  {CLASS_BAND_META[band].emoji} {CLASS_BAND_META[band].label} —{" "}
+                  {CLASS_BAND_META[band].emoji} {CLASS_BAND_META[band].label} -{" "}
                   {CLASS_BAND_META[band].description}
                 </option>
               ))}
@@ -88,7 +88,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
               Subject
             </label>
             <select id="quiz-subject" name="subjectId" className={inputClass} defaultValue="">
-              <option value="">— no subject —</option>
+              <option value="">- no subject -</option>
               {subjects.map((subject) => (
                 <option key={subject.id} value={subject.id}>
                   {subject.emoji} {subject.name}
@@ -105,7 +105,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
               id="quiz-emoji"
               name="emoji"
               maxLength={8}
-              defaultValue="🧠"
+              defaultValue=""
               className={inputClass}
             />
           </div>
@@ -126,7 +126,7 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
                 onClick={() => setQuestions((current) => current.filter((_, i) => i !== index))}
                 className="rounded-2xl border-2 border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink/60 transition hover:bg-bubblegum/15"
               >
-                🗑️ Remove
+                 Remove
               </button>
             )}
           </div>
@@ -197,13 +197,13 @@ export function QuizBuilder({ subjects }: { subjects: SubjectOption[] }) {
           onClick={() => setQuestions((current) => [...current, blankQuestion()])}
           className="inline-flex min-h-12 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-3 font-extrabold text-ink shadow-pop transition hover:-translate-y-0.5"
         >
-          ➕ Add another question
+          + Add another question
         </button>
         <button
           type="submit"
           className="inline-flex min-h-12 flex-1 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 text-lg font-extrabold text-white shadow-pop transition hover:-translate-y-0.5"
         >
-          🚀 Publish quiz to every school
+           Publish quiz to every school
         </button>
       </div>
     </form>

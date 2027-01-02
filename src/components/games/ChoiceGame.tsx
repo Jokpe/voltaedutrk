@@ -117,7 +117,7 @@ export function ChoiceGame({
         <p className="text-sm font-black text-ink/60">
           Question {index + 1} of {total}
         </p>
-        <p className="rounded-full bg-sunshine px-3 py-1 text-xs font-black text-ink">⭐ {correct} correct</p>
+        <p className="rounded-full bg-sunshine px-3 py-1 text-xs font-black text-ink"> {correct} correct</p>
       </div>
 
       <div className="mt-3 h-3 overflow-hidden rounded-full bg-ink/10">
@@ -172,8 +172,8 @@ export function ChoiceGame({
                     {LETTERS[optionIndex]}
                   </span>
                   <span className="flex-1">{option}</span>
-                  {reveal && isAnswer && <span aria-hidden>✅</span>}
-                  {reveal && isPicked && !isAnswer && <span aria-hidden>❌</span>}
+                  {reveal && isAnswer && <span aria-hidden></span>}
+                  {reveal && isPicked && !isAnswer && <span aria-hidden></span>}
                 </motion.button>
               );
             })}

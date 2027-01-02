@@ -72,7 +72,7 @@ export default async function CurriculumLessonPage({
           href={backHref}
           className="text-sm font-black text-grape underline decoration-2 underline-offset-4 hover:text-ink"
         >
-          ← Back to {level} GES resources
+          - Back to {level} GES resources
         </Link>
         <AreaBadge compact />
       </div>
@@ -80,22 +80,22 @@ export default async function CurriculumLessonPage({
       <PageHeader
         emoji={resource.emoji}
         title={resource.title}
-        subtitle={`${subject.emoji} ${subject.label} · ${resource.strand} · ${level}`}
+        subtitle={`${subject.emoji} ${subject.label} - ${resource.strand} - ${level}`}
       />
 
       <Card tint={subject.tint as "mint" | "sky" | "grape" | "sunshine" | "bubblegum" | "white"}>
         <div className="flex flex-wrap gap-2 text-xs font-black">
           <span className="rounded-full bg-white px-3 py-1.5 text-ink">
-            🇬🇭 GES Standard-Based Curriculum
+             GES Standard-Based Curriculum
           </span>
           <span className="rounded-full bg-white px-3 py-1.5 text-ink">
-            {bandMeta.emoji} {bandMeta.label} · {level}
+            {bandMeta.emoji} {bandMeta.label} - {level}
           </span>
           <span className={`rounded-full px-3 py-1.5 ${subject.badgeClass}`}>
             {subject.emoji} {subject.label}
           </span>
           <span className="rounded-full bg-white px-3 py-1.5 text-ink">
-            🧠 {resource.questions.length} practice questions
+             {resource.questions.length} practice questions
           </span>
         </div>
         <p className="mt-4 text-base font-bold text-ink/80">{resource.summary}</p>
@@ -106,7 +106,7 @@ export default async function CurriculumLessonPage({
             download
             className="inline-flex min-h-11 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-sunshine px-4 py-2 text-sm font-black text-ink shadow-pop transition hover:-translate-y-0.5"
           >
-            ⬇️ Download offline handout
+            v Download offline handout
           </a>
         </div>
       </Card>
@@ -114,11 +114,11 @@ export default async function CurriculumLessonPage({
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
         <div className="space-y-6">
           <Card tint="white">
-            <h2 className="text-xl font-black text-ink">🎯 What you will learn</h2>
+            <h2 className="text-xl font-black text-ink"> What you will learn</h2>
             <ul className="mt-3 space-y-2 text-sm font-bold text-ink/75">
               {resource.objectives.map((objective) => (
                 <li key={objective} className="flex gap-2">
-                  <span aria-hidden>✅</span>
+                  <span aria-hidden></span>
                   <span>{objective}</span>
                 </li>
               ))}
@@ -126,7 +126,7 @@ export default async function CurriculumLessonPage({
           </Card>
 
           <Card tint="white">
-            <h2 className="text-xl font-black text-ink">📖 Lesson notes</h2>
+            <h2 className="text-xl font-black text-ink"> Lesson notes</h2>
             <div className="mt-4 space-y-6">
               {resource.notes.map((note) => (
                 <div key={note.heading}>
@@ -138,7 +138,7 @@ export default async function CurriculumLessonPage({
                     <ul className="mt-2 space-y-1 text-sm font-semibold text-ink/70">
                       {note.points.map((point) => (
                         <li key={point} className="flex gap-2">
-                          <span aria-hidden>•</span>
+                          <span aria-hidden>-</span>
                           <span>{point}</span>
                         </li>
                       ))}
@@ -150,7 +150,7 @@ export default async function CurriculumLessonPage({
           </Card>
 
           <Card tint="mint">
-            <h2 className="text-xl font-black text-ink">🧪 Try it yourself</h2>
+            <h2 className="text-xl font-black text-ink"> Try it yourself</h2>
             <p className="mt-1 text-base font-black text-ink">{resource.activity.title}</p>
             <p className="mt-1 text-xs font-bold text-ink/60">
               Materials: {resource.activity.materials}
@@ -166,9 +166,9 @@ export default async function CurriculumLessonPage({
           </Card>
 
           <Card tint="sunshine">
-            <h2 className="text-xl font-black text-ink">🧠 Practice quiz</h2>
+            <h2 className="text-xl font-black text-ink"> Practice quiz</h2>
             <p className="mt-1 text-sm font-bold text-ink/60">
-              Check what you remember. No Student Pass needed — core learning is free.
+              Check what you remember. No Student Pass needed - core learning is free.
             </p>
             <QuizPlayer
               questions={resource.questions.map((question) => ({
@@ -184,7 +184,7 @@ export default async function CurriculumLessonPage({
 
         <div className="space-y-6">
           <Card tint="sky">
-            <h2 className="text-lg font-black text-ink">📝 Key terms</h2>
+            <h2 className="text-lg font-black text-ink"> Key terms</h2>
             <dl className="mt-3 space-y-3">
               {resource.keyTerms.map(([term, meaning]) => (
                 <div key={term} className="rounded-2xl border-2 border-ink/10 bg-white p-3">
@@ -196,7 +196,7 @@ export default async function CurriculumLessonPage({
           </Card>
 
           <Card tint="white">
-            <h2 className="text-lg font-black text-ink">🧭 More {level} lessons</h2>
+            <h2 className="text-lg font-black text-ink"> More {level} lessons</h2>
             <p className="mt-1 text-xs font-bold text-ink/55">
               {resource.subject === "MATHS"
                 ? "Mathematics questions are refreshed for your exact class level."
@@ -225,14 +225,14 @@ export default async function CurriculumLessonPage({
                   href={curriculumHref(nextLesson.slug, level)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-grape px-4 py-2 text-sm font-black text-white shadow-pop transition hover:bg-grape/90"
                 >
-                  Next: {nextLesson.emoji} {nextLesson.title} →
+                  Next: {nextLesson.emoji} {nextLesson.title} -
                 </Link>
               </div>
             )}
           </Card>
 
           <Card tint="grape">
-            <h2 className="text-lg font-black text-ink">🎮 Want to play?</h2>
+            <h2 className="text-lg font-black text-ink"> Want to play?</h2>
             <p className="mt-1 text-xs font-semibold text-ink/65">
               Practise these topics as games in The Jokpe Arcade with a Student Pass.
             </p>
@@ -240,7 +240,7 @@ export default async function CurriculumLessonPage({
               href="/learning/games"
               className="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-2xl border-2 border-ink/10 bg-white px-4 py-2 text-sm font-black text-grape transition hover:bg-cream"
             >
-              🎮 Open The Arcade
+               Open The Arcade
             </Link>
           </Card>
 
@@ -249,7 +249,7 @@ export default async function CurriculumLessonPage({
       </div>
 
       <p className="mt-8 text-center text-sm font-bold text-ink/50">
-        🇬🇭 Built on the GES Standard-Based Curriculum for basic schools · Jokpe EduTrk
+         Built on the GES Standard-Based Curriculum for basic schools - Jokpe EduTrk
       </p>
     </>
   );

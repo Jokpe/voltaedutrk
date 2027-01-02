@@ -29,10 +29,10 @@ export default async function SchoolsPage() {
 
   return (
     <>
-      <PageHeader emoji="🏫" title="Schools" subtitle="Basic schools and JHS in your circuit." action={<AreaBadge compact />} />
+      <PageHeader emoji="" title="Schools" subtitle="Basic schools and JHS in your circuit." action={<AreaBadge compact />} />
 
       <Card tint="bubblegum">
-        <h2 className="text-xl font-black text-ink">➕ Add a school</h2>
+        <h2 className="text-xl font-black text-ink">+ Add a school</h2>
         <form action={createSchool} className="mt-5 grid gap-4 sm:grid-cols-3">
           <Field label="School name" htmlFor="school-name">
             <input id="school-name" name="name" required minLength={2} placeholder="e.g. Jokpe Model School" className={inputClass} />
@@ -46,13 +46,13 @@ export default async function SchoolsPage() {
             ) : (
               <select id="school-circuit" name="circuitId" required className={inputClass}>
                 {circuits.map((circuit) => (
-                  <option key={circuit.id} value={circuit.id}>{circuit.name} · {circuit.district.name}</option>
+                  <option key={circuit.id} value={circuit.id}>{circuit.name} - {circuit.district.name}</option>
                 ))}
               </select>
             )}
           </Field>
           <div className="sm:col-span-3">
-            <Button type="submit" tone="grape" className="w-full text-lg">🏫 Create school</Button>
+            <Button type="submit" tone="grape" className="w-full text-lg"> Create school</Button>
           </div>
         </form>
       </Card>
@@ -60,7 +60,7 @@ export default async function SchoolsPage() {
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-black text-ink">Schools you manage ({schools.length})</h2>
         {schools.length === 0 ? (
-          <EmptyState emoji="🏫" message="No schools in your area yet." />
+          <EmptyState emoji="" message="No schools in your area yet." />
         ) : (
           <Table>
             <thead>
@@ -76,10 +76,10 @@ export default async function SchoolsPage() {
             <tbody>
               {schools.map((school) => (
                 <tr key={school.id}>
-                  <td className={tdClass}><span className="font-black">🏫 {school.name}</span></td>
+                  <td className={tdClass}><span className="font-black"> {school.name}</span></td>
                   <td className={tdClass}>
                     <span className="text-xs font-bold text-ink/60">
-                      {school.circuit.district.region.name} › {school.circuit.district.name} › {school.circuit.name}
+                      {school.circuit.district.region.name} / {school.circuit.district.name} / {school.circuit.name}
                     </span>
                   </td>
                   <td className={tdClass}>{school.code}</td>
@@ -87,7 +87,7 @@ export default async function SchoolsPage() {
                   <td className={tdClass}>{school._count.classes}</td>
                   <td className={tdClass}>
                     <form action={deleteSchool}>
-                      <Button type="submit" name="id" value={school.id} tone="white" disabled={school._count.users > 0} ariaLabel={`Delete school ${school.name}`}>🗑️</Button>
+                      <Button type="submit" name="id" value={school.id} tone="white" disabled={school._count.users > 0} ariaLabel={`Delete school ${school.name}`}>Delete</Button>
                     </form>
                   </td>
                 </tr>
@@ -95,7 +95,7 @@ export default async function SchoolsPage() {
             </tbody>
           </Table>
         )}
-        <div className="mt-3"><Alert kind="info">🔒 You only see schools in your chain. Remove the people first before deleting.</Alert></div>
+        <div className="mt-3"><Alert kind="info"> You only see schools in your chain. Remove the people first before deleting.</Alert></div>
       </section>
     </>
   );

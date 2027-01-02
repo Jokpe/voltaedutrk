@@ -20,7 +20,7 @@ export function QuizPlayer({ questions }: { questions: QuizQuestionData[] }) {
 
   return (
     <div className="mt-4 rounded-3xl border-2 border-ink/10 bg-cream p-4">
-      <h4 className="text-base font-black text-ink">🧠 Quiz time — {questions.length} questions</h4>
+      <h4 className="text-base font-black text-ink"> Quiz time - {questions.length} questions</h4>
       <p className="mt-1 text-xs font-bold text-ink/55">Tap an answer for each question, then check your score.</p>
 
       <div className="mt-4 space-y-4">
@@ -66,11 +66,11 @@ export function QuizPlayer({ questions }: { questions: QuizQuestionData[] }) {
               <div className="mt-2 text-xs font-black text-ink/60">
                 <p>
                   {answers[question.id] === question.answerIndex
-                    ? "✅ Correct!"
-                    : `❌ Correct answer: ${LETTERS[question.answerIndex]}`}
+                    ? " Correct!"
+                    : ` Correct answer: ${LETTERS[question.answerIndex]}`}
                 </p>
                 {question.explanation && (
-                  <p className="mt-1 font-semibold text-ink/70">💡 {question.explanation}</p>
+                  <p className="mt-1 font-semibold text-ink/70"> {question.explanation}</p>
                 )}
               </div>
             )}
@@ -86,7 +86,7 @@ export function QuizPlayer({ questions }: { questions: QuizQuestionData[] }) {
             disabled={Object.keys(answers).length < questions.length}
             className="rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 font-extrabold text-white shadow-pop transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
           >
-            ✅ Check my score
+             Check my score
           </button>
         ) : (
           <>
@@ -101,7 +101,7 @@ export function QuizPlayer({ questions }: { questions: QuizQuestionData[] }) {
               }}
               className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 font-extrabold text-ink shadow-pop transition hover:-translate-y-0.5"
             >
-              🔄 Try again
+               Try again
             </button>
           </>
         )}
