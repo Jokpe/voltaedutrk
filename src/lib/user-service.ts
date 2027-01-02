@@ -177,7 +177,7 @@ export async function prepareUserAccount(
   const name = z.string().min(2).max(80).parse(input.name.trim());
   const email = z.email().max(254).parse(input.email.trim().toLowerCase());
   const password = passwordSchema.parse(input.password);
-  const emoji = bounded(input.emoji, 8) ?? "";
+  const emoji = bounded(input.emoji, 8) ?? "🙂";
   const phone = bounded(input.phone, 30);
 
   if (await db.user.findUnique({ where: { email }, select: { id: true } }))

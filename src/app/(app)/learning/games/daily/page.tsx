@@ -24,33 +24,33 @@ export default async function DailyQuizPage() {
         - Back to the arcade
       </Link>
       <PageHeader
-        emoji=""
+        emoji="☀️"
         title="Daily Quiz"
         subtitle={`Five fresh questions every day - up to ${GAME_LIMITS.DAILY_QUIZ.maxXp} XP`}
       />
 
       {played ? (
         <section className="rounded-blob border-[3px] border-ink/10 bg-gradient-to-br from-sunshine via-tangerine to-bubblegum p-6 text-center shadow-soft sm:p-8">
-          <span className="text-6xl" aria-hidden></span>
+          <span className="text-6xl" aria-hidden>🏁</span>
           <h2 className="mt-3 text-2xl font-black text-ink sm:text-3xl">You finished today&apos;s quiz!</h2>
           <p className="mt-2 text-lg font-black text-ink/80">
             {played.correct} / {played.total} correct - +{played.points} XP
           </p>
           <p className="mt-1 text-sm font-bold text-ink/60">
-            A brand-new quiz arrives tomorrow. Keep your streak alive! 
+            A brand-new quiz arrives tomorrow. Keep your streak alive! 🔥
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Link
               href="/learning/games"
               className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-3 font-black text-ink shadow-pop transition hover:-translate-y-0.5"
             >
-               Back to arcade
+              🎮 Back to arcade
             </Link>
             <Link
               href="/learning/games/memory"
               className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-grape px-5 py-3 font-black text-white shadow-pop transition hover:-translate-y-0.5"
             >
-               Play Maths Memory
+              🧠 Play Maths Memory
             </Link>
           </div>
         </section>
@@ -58,7 +58,7 @@ export default async function DailyQuizPage() {
         <>
           <ChoiceGame game="DAILY_QUIZ" questions={dailyQuestions(today)} accent="tangerine" />
           <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-             Everyone in your class gets the same five questions today. Do your best!
+            ✨ Everyone in your class gets the same five questions today. Do your best!
           </p>
         </>
       )}

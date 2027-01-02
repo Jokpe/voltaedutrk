@@ -49,18 +49,18 @@ export const INVITE_LABEL: Record<InviteRole, string> = {
 };
 
 export const INVITE_EMOJI: Record<InviteRole, string> = {
-  REGION_ADMIN: "",
-  DISTRICT_ADMIN: "",
-  CIRCUIT_ADMIN: "",
-  SCHOOL_ADMIN: "",
-  TEACHER: "",
+  REGION_ADMIN: "🌍",
+  DISTRICT_ADMIN: "🏙️",
+  CIRCUIT_ADMIN: "🧭",
+  SCHOOL_ADMIN: "🏫",
+  TEACHER: "👩‍🏫",
 };
 
 export const INVITE_STATUS_LABEL: Record<string, string> = {
-  PENDING: " Pending",
-  ACCEPTED: " Accepted",
-  DEACTIVATED: " Deactivated",
-  EXPIRED: " Expired",
+  PENDING: "⏳ Pending",
+  ACCEPTED: "✅ Accepted",
+  DEACTIVATED: "⛔ Deactivated",
+  EXPIRED: "⌛ Expired",
 };
 
 export type InviteResult =

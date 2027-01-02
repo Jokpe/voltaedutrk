@@ -72,17 +72,17 @@ export function JoinForm({
         />
       </Field>
       {lockedEmail && (
-        <p className="-mt-2 text-xs font-bold text-ink/60"> This invitation was sent to this address.</p>
+        <p className="-mt-2 text-xs font-bold text-ink/60">🔒 This invitation was sent to this address.</p>
       )}
 
       <Field label="Choose a password (8+ characters)" htmlFor="join-password">
-        <input id="join-password" name="password" type="password" required minLength={8} autoComplete="new-password" placeholder="Make it a good one! " className={inputClass} />
+        <input id="join-password" name="password" type="password" required minLength={8} autoComplete="new-password" placeholder="Make it a good one! 🔐" className={inputClass} />
       </Field>
 
-      {error && <Alert kind="error"> {error}</Alert>}
+      {error && <Alert kind="error">🚫 {error}</Alert>}
 
       <Button type="submit" tone="grape" className="w-full text-lg" disabled={pending}>
-        {pending ? "Setting up your area..." : ` Join as ${roleLabel}`}
+        {pending ? "Setting up your area..." : `🚀 Join as ${roleLabel}`}
       </Button>
 
       <p className="text-center text-xs font-bold text-ink/50">

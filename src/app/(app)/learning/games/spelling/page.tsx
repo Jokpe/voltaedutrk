@@ -20,13 +20,13 @@ export default async function SpellingGamePage() {
         - Back to the arcade
       </Link>
       <PageHeader
-        emoji=""
+        emoji="🐝"
         title="Spelling Bee"
         subtitle={`Build 5 words letter by letter - up to ${GAME_LIMITS.SPELLING_BEE.maxXp} XP`}
       />
       <SpellingGame rounds={rounds} />
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-         Read the clue, then tap the letters in the right order.
+        🐝 Read the clue, then tap the letters in the right order.
       </p>
     </>
   );

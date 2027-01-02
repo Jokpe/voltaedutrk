@@ -71,7 +71,7 @@ export function GameCard({
         <span
           className={`mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 ${meta.solid} ${meta.onSolid} px-4 py-2 text-base font-black shadow-pop transition group-hover:-translate-y-0.5`}
         >
-          Play now <span aria-hidden>-</span>
+          Play now <span aria-hidden>▶</span>
         </span>
       </Link>
     </motion.div>

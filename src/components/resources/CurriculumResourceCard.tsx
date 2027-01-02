@@ -28,13 +28,13 @@ export function CurriculumResourceCard({ resource }: { resource: CurriculumResou
 
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-black">
         <span className="rounded-full bg-sunshine/40 px-2.5 py-1 text-ink">
-           GES {resource.level}
+          🇬🇭 GES {resource.level}
         </span>
         <span className="rounded-full bg-mint/25 px-2.5 py-1 text-ink">
-           {resource.questions.length} practice questions
+          🧠 {resource.questions.length} practice questions
         </span>
         <span className="rounded-full bg-cream px-2.5 py-1 text-ink/70">
-           Offline handout
+          📄 Offline handout
         </span>
       </div>
 
@@ -42,7 +42,7 @@ export function CurriculumResourceCard({ resource }: { resource: CurriculumResou
         href={href}
         className="mt-auto inline-flex min-h-11 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-grape px-4 py-2 pt-3 text-sm font-black text-white shadow-pop transition hover:bg-grape/90"
       >
-         Open lesson &amp; quiz
+        📖 Open lesson &amp; quiz
       </Link>
     </article>
   );

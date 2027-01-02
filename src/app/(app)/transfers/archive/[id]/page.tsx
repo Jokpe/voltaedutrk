@@ -96,7 +96,7 @@ export default async function TransferArchivePage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🔒"
         title={`Sealed archive - ${snapshot.learner.name}`}
         subtitle={`${snapshot.schools.from.name} - ${snapshot.schools.to.name}`}
         action={<AreaBadge compact />}
@@ -104,26 +104,26 @@ export default async function TransferArchivePage({
 
       <div className="space-y-6">
         <Alert kind="success">
-           This footprint is append-only. The database refuses every edit and every delete on this archive, so the
+          🔒 This footprint is append-only. The database refuses every edit and every delete on this archive, so the
           releasing school always has proof of the learner and the transfer.
         </Alert>
 
         {integrityOk ? (
-          <Alert kind="success"> Fingerprint verified: the sealed snapshot matches its recorded SHA-256 hash.</Alert>
+          <Alert kind="success">✅ Fingerprint verified: the sealed snapshot matches its recorded SHA-256 hash.</Alert>
         ) : (
           <Alert kind="error">
-             Fingerprint mismatch: this archive may have been changed outside the app. Contact the Super Admin.
+            ⚠️ Fingerprint mismatch: this archive may have been changed outside the app. Contact the Super Admin.
           </Alert>
         )}
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard emoji="" label="Learner" value={snapshot.learner.name} index={0} />
-          <StatCard emoji="" label="Old student ID" value={snapshot.transfer.fromAdmissionNumber} index={1} />
-          <StatCard emoji="" label="New student ID" value={snapshot.transfer.toAdmissionNumber} index={2} />
+          <StatCard emoji="🧒" label="Learner" value={snapshot.learner.name} index={0} />
+          <StatCard emoji="🆔" label="Old student ID" value={snapshot.transfer.fromAdmissionNumber} index={1} />
+          <StatCard emoji="✨" label="New student ID" value={snapshot.transfer.toAdmissionNumber} index={2} />
         </div>
 
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink"> Transfer record</h2>
+          <h2 className="text-xl font-black text-ink">📋 Transfer record</h2>
           <Table>
             <tbody>
               <tr><th className={thClass}>Released from</th><td className={tdClass}>{snapshot.schools.from.name} - {snapshot.transfer.fromClass.name}</td></tr>
@@ -138,7 +138,7 @@ export default async function TransferArchivePage({
         </Card>
 
         <Card>
-          <h2 className="text-xl font-black text-ink"> School registrations</h2>
+          <h2 className="text-xl font-black text-ink">🆔 School registrations</h2>
           <div className="mt-4"><Table>
             <thead><tr><th className={thClass}>School</th><th className={thClass}>Student ID</th><th className={thClass}>Admitted</th><th className={thClass}>Left</th><th className={thClass}>Status</th></tr></thead>
             <tbody>
@@ -156,7 +156,7 @@ export default async function TransferArchivePage({
         </Card>
 
         <Card tint="mint">
-          <h2 className="text-xl font-black text-ink"> Enrolment history</h2>
+          <h2 className="text-xl font-black text-ink">🎓 Enrolment history</h2>
           <div className="mt-4"><Table>
             <thead><tr><th className={thClass}>Year</th><th className={thClass}>Class</th><th className={thClass}>School</th><th className={thClass}>Active</th></tr></thead>
             <tbody>
@@ -173,7 +173,7 @@ export default async function TransferArchivePage({
         </Card>
 
         <Card tint="sky">
-          <h2 className="text-xl font-black text-ink"> Results carried with the learner</h2>
+          <h2 className="text-xl font-black text-ink">📝 Results carried with the learner</h2>
           {snapshot.scores.length === 0 ? (
             <p className="mt-3 text-sm font-bold text-ink/60">No scores were recorded before the move.</p>
           ) : (
@@ -195,7 +195,7 @@ export default async function TransferArchivePage({
         </Card>
 
         <Card>
-          <h2 className="text-xl font-black text-ink"> Guardians</h2>
+          <h2 className="text-xl font-black text-ink">👨‍👩‍👧 Guardians</h2>
           {snapshot.guardians.length === 0 ? (
             <p className="mt-3 text-sm font-bold text-ink/60">No guardian was linked at the time of the move.</p>
           ) : (
@@ -214,7 +214,7 @@ export default async function TransferArchivePage({
         </Card>
 
         <Card>
-          <h2 className="text-xl font-black text-ink"> Approval record</h2>
+          <h2 className="text-xl font-black text-ink">✍️ Approval record</h2>
           <ol className="mt-4 space-y-2">
             {snapshot.approvals.map((approval) => (
               <li key={approval.stage} className="rounded-2xl border-[3px] border-ink/10 bg-white p-4 text-sm">

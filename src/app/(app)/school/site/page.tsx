@@ -47,7 +47,7 @@ export default async function SchoolSiteEditorPage() {
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🌐"
         title="My public website"
         subtitle={`${school.name} - live for everyone, no login needed`}
         action={<AreaBadge compact />}
@@ -56,7 +56,7 @@ export default async function SchoolSiteEditorPage() {
       <Card tint="mint">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h2 className="text-xl font-black text-ink"> Your website is already live</h2>
+            <h2 className="text-xl font-black text-ink">🎉 Your website is already live</h2>
             <p className="mt-1 text-sm font-semibold text-ink/60">
               It was created automatically with your school. Share this address with parents:
             </p>
@@ -75,13 +75,13 @@ export default async function SchoolSiteEditorPage() {
             rel="noreferrer"
             className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-ink px-5 py-3 font-extrabold text-white shadow-pop transition hover:-translate-y-0.5"
           >
-             Open my website
+            👀 Open my website
           </a>
         </div>
       </Card>
 
       <Card className="mt-6" tint="white">
-        <h2 className="text-xl font-black text-ink"> Edit your website</h2>
+        <h2 className="text-xl font-black text-ink">✏️ Edit your website</h2>
         <p className="mt-1 text-sm font-semibold text-ink/60">
           Upload your logo and photos, choose your school colours, and write your own welcome message.
           No coding needed.
@@ -234,7 +234,7 @@ export default async function SchoolSiteEditorPage() {
 
           <div className="sm:col-span-2">
             <Button type="submit" tone="grape" className="w-full text-lg">
-               Save my website
+              💾 Save my website
             </Button>
           </div>
         </form>
@@ -245,7 +245,7 @@ export default async function SchoolSiteEditorPage() {
 
       <section className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink"> Gallery photos</h2>
+          <h2 className="text-xl font-black text-ink">🖼️ Gallery photos</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             Add photos of your learners, classroom, sports day and events.
           </p>
@@ -262,13 +262,13 @@ export default async function SchoolSiteEditorPage() {
               />
             </Field>
             <Button type="submit" tone="sunshine" className="w-full text-lg">
-              ^ Add photos
+              ⬆️ Add photos
             </Button>
           </form>
 
           {site.photos.length === 0 ? (
             <div className="mt-5">
-              <EmptyState emoji="" message="No gallery photos yet. Upload the first one!" />
+              <EmptyState emoji="📸" message="No gallery photos yet. Upload the first one!" />
             </div>
           ) : (
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -279,7 +279,7 @@ export default async function SchoolSiteEditorPage() {
                   <form action={deleteGalleryPhoto} className="p-2">
                     <input type="hidden" name="id" value={photo.id} />
                     <Button type="submit" tone="white" ariaLabel="Remove gallery photo" className="w-full text-sm">
-                       Remove
+                      🗑️ Remove
                     </Button>
                   </form>
                 </div>
@@ -289,7 +289,7 @@ export default async function SchoolSiteEditorPage() {
         </Card>
 
         <Card tint="sky">
-          <h2 className="text-xl font-black text-ink"> Post news</h2>
+          <h2 className="text-xl font-black text-ink">📰 Post news</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             Share good news with parents and the whole community.
           </p>
@@ -306,7 +306,7 @@ export default async function SchoolSiteEditorPage() {
               />
             </Field>
             <Field label="Emoji" htmlFor="news-emoji">
-              <input id="news-emoji" name="emoji" maxLength={8} defaultValue="" className={inputClass} />
+              <input id="news-emoji" name="emoji" maxLength={8} defaultValue="📰" className={inputClass} />
             </Field>
             <Field label="Story" htmlFor="news-body">
               <textarea
@@ -330,13 +330,13 @@ export default async function SchoolSiteEditorPage() {
               />
             </Field>
             <Button type="submit" tone="sky" className="w-full text-lg">
-               Publish news
+              📣 Publish news
             </Button>
           </form>
 
           <div className="mt-6 space-y-3">
             {site.news.length === 0 ? (
-              <EmptyState emoji="" message="No news posts yet." />
+              <EmptyState emoji="📰" message="No news posts yet." />
             ) : (
               site.news.map((item) => (
                 <div key={item.id} className="rounded-2xl border-2 border-ink/10 bg-white p-4">
@@ -347,7 +347,7 @@ export default async function SchoolSiteEditorPage() {
                   <form action={deleteSiteNews} className="mt-3">
                     <input type="hidden" name="id" value={item.id} />
                     <Button type="submit" tone="white" ariaLabel={`Delete post ${item.title ?? ""}`} className="text-sm">
-                       Delete post
+                      🗑️ Delete post
                     </Button>
                   </form>
                 </div>
@@ -359,7 +359,7 @@ export default async function SchoolSiteEditorPage() {
 
       <p className="mt-6">
         <Alert kind="info">
-           Only you (the School Admin of {school.name}) can edit this website. Learner names on the
+          🔒 Only you (the School Admin of {school.name}) can edit this website. Learner names on the
           public leaderboard always show a first name and one initial only.
         </Alert>
       </p>

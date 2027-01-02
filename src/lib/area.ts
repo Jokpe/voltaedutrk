@@ -15,28 +15,28 @@ export async function getAreaChain(scope: Scope): Promise<AreaNode[]> {
       where: { id: scope.regionId },
       select: { id: true, name: true },
     });
-    if (region) chain.push({ id: region.id, label: region.name, emoji: "" });
+    if (region) chain.push({ id: region.id, label: region.name, emoji: "🌍" });
   }
   if (scope.districtId) {
     const district = await prisma.district.findUnique({
       where: { id: scope.districtId },
       select: { id: true, name: true },
     });
-    if (district) chain.push({ id: district.id, label: district.name, emoji: "" });
+    if (district) chain.push({ id: district.id, label: district.name, emoji: "🏙️" });
   }
   if (scope.circuitId) {
     const circuit = await prisma.circuit.findUnique({
       where: { id: scope.circuitId },
       select: { id: true, name: true },
     });
-    if (circuit) chain.push({ id: circuit.id, label: circuit.name, emoji: "" });
+    if (circuit) chain.push({ id: circuit.id, label: circuit.name, emoji: "🧭" });
   }
   if (scope.schoolId) {
     const school = await prisma.school.findUnique({
       where: { id: scope.schoolId },
       select: { id: true, name: true },
     });
-    if (school) chain.push({ id: school.id, label: school.name, emoji: "" });
+    if (school) chain.push({ id: school.id, label: school.name, emoji: "🏫" });
   }
 
   return chain;

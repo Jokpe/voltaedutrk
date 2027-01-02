@@ -115,7 +115,7 @@ export function resetEmail(name: string, url: string) {
       </p>
       <p style="font-size:14px;line-height:1.6">This link expires in ${RESET_TOKEN_TTL_MINUTES} minutes and can only be used once.</p>
       <p style="font-size:14px;line-height:1.6">If you did not ask for this, ignore this message - your password has not changed.</p>
-      <p style="margin-top:24px;font-size:12px;font-weight:800;color:#7c5cff">Jokpe EduTrk - Learn Together, Beyond Your School </p>
+      <p style="margin-top:24px;font-size:12px;font-weight:800;color:#7c5cff">Jokpe EduTrk - Learn Together, Beyond Your School 🇬🇭</p>
     </div>
   </body>
 </html>`;

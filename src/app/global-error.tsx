@@ -20,7 +20,7 @@ export default function GlobalError({
       <body className="font-playful antialiased">
         <main className="grid min-h-screen place-items-center bg-[#fffaf2] px-4 py-10 text-[#20244a]">
           <div className="w-full max-w-lg rounded-3xl border-4 border-[#20244a] bg-white p-8 text-center shadow-[8px_8px_0_#20244a]">
-            <div className="text-6xl" aria-hidden="true"></div>
+            <div className="text-6xl" aria-hidden="true">📶</div>
             <h1 className="mt-4 text-3xl font-black">Connection interrupted</h1>
             <p className="mt-3 text-sm font-bold leading-relaxed text-[#20244a]/65">
               We could not reach Jokpe EduTrk. Check your internet connection, then try again. Nothing was lost.

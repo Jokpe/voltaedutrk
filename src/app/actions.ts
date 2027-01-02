@@ -439,7 +439,7 @@ export async function broadcastAnnouncement(formData: FormData) {
   assertRoles(scope, [Role.SUPER_ADMIN]);
   const title = z.string().min(3).parse(text(formData, "title"));
   const body = z.string().min(5).parse(text(formData, "body"));
-  const emoji = text(formData, "emoji") || "";
+  const emoji = text(formData, "emoji") || "📢";
 
   await prisma.announcement.create({
     data: { title, body, emoji, authorId: scope.id },
@@ -666,7 +666,7 @@ export async function deleteUser(formData: FormData) {
 export async function updateProfile(formData: FormData) {
   const scope = await begin();
   const name = z.string().min(2).parse(text(formData, "name"));
-  const emoji = text(formData, "emoji") || "";
+  const emoji = text(formData, "emoji") || "🙂";
   const phone = text(formData, "phone") || null;
   await prisma.user.update({ where: { id: scope.id }, data: { name, emoji, phone } });
   await audit(scope, "UPDATE_PROFILE", `Updated profile: ${name}`);
@@ -1200,7 +1200,7 @@ export async function createSiteNews(formData: FormData) {
   const site = await ownSchoolSite(scope);
   const title = z.string().min(3).max(160).parse(text(formData, "title"));
   const body = z.string().min(5).max(4000).parse(text(formData, "body"));
-  const emoji = z.string().max(8).parse(text(formData, "emoji") || "");
+  const emoji = z.string().max(8).parse(text(formData, "emoji") || "📰");
   const image = await saveSiteImage(formData.get("image"), "News image");
   await prisma.siteNews.create({
     data: { siteId: site.id, title, body, emoji, image },
@@ -1233,7 +1233,7 @@ export async function createResource(formData: FormData) {
   const title = z.string().min(2).parse(text(formData, "title"));
   const url = safeLink(text(formData, "url"));
   const description = text(formData, "description") || null;
-  const emoji = text(formData, "emoji") || "";
+  const emoji = text(formData, "emoji") || "📚";
   const classId = text(formData, "classId") || null;
 
   let schoolId = scope.schoolId ?? null;
@@ -1328,7 +1328,7 @@ export async function createDeveloperQuiz(formData: FormData) {
   const description = bounded(text(formData, "description"), 4000);
   const band = parseClassBand(text(formData, "band"));
   const subjectId = await validSubjectId(text(formData, "subjectId"));
-  const emoji = z.string().max(8).parse(text(formData, "emoji") || "");
+  const emoji = z.string().max(8).parse(text(formData, "emoji") || "🧠");
 
   const prompts = formData.getAll("question").map((value) => String(value).trim());
   const optionA = formData.getAll("optionA").map((value) => String(value).trim());
@@ -1422,10 +1422,10 @@ async function resourceForViewer(scope: Scope, resourceId: string) {
   }
 
   if (resource.schoolId && !schoolIds.has(resource.schoolId)) {
-    throw new Error(" That resource belongs to a different school.");
+    throw new Error("🚫 That resource belongs to a different school.");
   }
   if (resource.classId && !classIds.has(resource.classId)) {
-    throw new Error(" That resource belongs to a different class.");
+    throw new Error("🚫 That resource belongs to a different class.");
   }
   return resource;
 }
@@ -1465,7 +1465,7 @@ export async function createAnnouncement(formData: FormData) {
   assertRoles(scope, TEACHING_ROLES);
   const title = z.string().min(3).parse(text(formData, "title"));
   const body = z.string().min(5).parse(text(formData, "body"));
-  const emoji = text(formData, "emoji") || "";
+  const emoji = text(formData, "emoji") || "📣";
   const geo = inheritedScope(scope);
 
   if (scope.role === Role.SUPER_ADMIN) {
@@ -1682,7 +1682,7 @@ export async function acceptInvite(formData: FormData): Promise<JoinResult> {
           email,
           passwordHash,
           role: invite.role,
-          emoji: invite.role === Role.TEACHER ? "" : "",
+          emoji: invite.role === Role.TEACHER ? "👩‍🏫" : "🧑‍💼",
           regionId: invite.regionId,
           districtId: invite.districtId,
           circuitId: invite.circuitId,

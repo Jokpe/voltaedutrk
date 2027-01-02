@@ -30,8 +30,8 @@ export default async function PerformancePage({
   if (!classes.length) {
     return (
       <>
-        <PageHeader emoji="" title="Class performance" subtitle="Charts and trends" action={<AreaBadge compact />} />
-        <Card><EmptyState emoji="" message="No classes are available in your area yet." /></Card>
+        <PageHeader emoji="📈" title="Class performance" subtitle="Charts and trends" action={<AreaBadge compact />} />
+        <Card><EmptyState emoji="🏫" message="No classes are available in your area yet." /></Card>
       </>
     );
   }
@@ -96,7 +96,7 @@ export default async function PerformancePage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="📈"
         title="Class performance"
         subtitle={`${selected.name} - ${term} term ${YEAR}`}
         action={<AreaBadge compact />}
@@ -104,7 +104,7 @@ export default async function PerformancePage({
 
       <Card tint="mint">
         <form method="get" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-          <Field label="Choose a class " htmlFor="perf-class">
+          <Field label="Choose a class 🏫" htmlFor="perf-class">
             <select id="perf-class" name="classId" defaultValue={selected.id} className={inputClass}>
               {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
             </select>
@@ -114,14 +114,14 @@ export default async function PerformancePage({
               {Object.values(Term).map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </Field>
-          <Button type="submit" tone="grape"> Show chart</Button>
+          <Button type="submit" tone="grape">🔎 Show chart</Button>
         </form>
       </Card>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <StatCard emoji="" label="Learners" value={students.length} index={0} />
-        <StatCard emoji="" label="Marks recorded" value={scores.length} index={1} />
-        <StatCard emoji="" label="Attendance rate" value={rate === null ? "-" : `${rate}%`} index={2} />
+        <StatCard emoji="🧒" label="Learners" value={students.length} index={0} />
+        <StatCard emoji="📝" label="Marks recorded" value={scores.length} index={1} />
+        <StatCard emoji="✅" label="Attendance rate" value={rate === null ? "-" : `${rate}%`} index={2} />
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -139,11 +139,11 @@ export default async function PerformancePage({
 
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-ink"> Learner standings</h2>
-          <LinkButton href="/learning/results" tone="sunshine" className="text-sm"> Report cards</LinkButton>
+          <h2 className="text-xl font-black text-ink">🏅 Learner standings</h2>
+          <LinkButton href="/learning/results" tone="sunshine" className="text-sm">📄 Report cards</LinkButton>
         </div>
         {learnerRows.length === 0 ? (
-          <Card><EmptyState emoji="" message="No learners in this class yet." /></Card>
+          <Card><EmptyState emoji="🧒" message="No learners in this class yet." /></Card>
         ) : (
           <Table>
             <thead>

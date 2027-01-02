@@ -108,7 +108,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="👥"
         title="People"
         subtitle="Create and manage everyone in your chain - never above you."
         action={<AreaBadge compact />}
@@ -116,7 +116,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
 
       {canCreate.length > 0 && (
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink">+ Add a person</h2>
+          <h2 className="text-xl font-black text-ink">➕ Add a person</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             You can create: {canCreate.map((role) => ROLE_LABEL[role]).join(", ")}.
           </p>
@@ -159,7 +159,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
               </select>
             </Field>
             <Field label="Emoji avatar" htmlFor="user-emoji">
-              <input id="user-emoji" name="emoji" defaultValue="" maxLength={8} className={inputClass} />
+              <input id="user-emoji" name="emoji" defaultValue="🙂" maxLength={8} className={inputClass} />
             </Field>
             <Field label="Phone (optional)" htmlFor="user-phone">
               <input id="user-phone" name="phone" placeholder="0XX XXX XXXX" className={inputClass} />
@@ -230,14 +230,14 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                   {students.map((student) => (
                     <label key={student.id} className="cursor-pointer rounded-2xl border-2 border-ink/10 bg-white px-3 py-2 text-sm font-bold text-ink">
                       <input type="checkbox" name="childIds" value={student.id} className="mr-1 accent-mint" />
-                       {student.name} {student.class ? `- ${student.class.name}` : ""}
+                      🧒 {student.name} {student.class ? `- ${student.class.name}` : ""}
                     </label>
                   ))}
                 </div>
               </div>
             )}
             <div className="sm:col-span-2 lg:col-span-3">
-              <Button type="submit" tone="grape" className="w-full text-lg"> Create person</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg">👥 Create person</Button>
             </div>
           </form>
         </Card>
@@ -247,12 +247,12 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-black text-ink">People you can see</h2>
           <a href="/api/export/users" className="rounded-2xl border-[3px] border-ink/10 bg-white px-4 py-2 text-sm font-black text-ink">
-            v Export CSV
+            ⬇️ Export CSV
           </a>
         </div>
         <SearchForm basePath="/manage/users" placeholder="Search name or email" hidden={{}} />
         {users.length === 0 ? (
-          <EmptyState emoji="" message="No people in your area yet." />
+          <EmptyState emoji="👥" message="No people in your area yet." />
         ) : (
           <Table>
             <thead>
@@ -287,7 +287,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                   <td className={tdClass}>{user.class?.name ?? "-"}</td>
                   <td className={tdClass}>
                     <span className={`rounded-full px-3 py-1 text-xs font-black ${user.active ? "bg-mint/20 text-mint" : "bg-bubblegum/20 text-bubblegum"}`}>
-                      {user.active ? " Active" : " Suspended"}
+                      {user.active ? "✅ Active" : "⛔ Suspended"}
                     </span>
                   </td>
                   <td className={tdClass}>
@@ -299,7 +299,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                         <form action={resetUserMfaForm}>
                           <input type="hidden" name="userId" value={user.id} />
                           <Button type="submit" tone="white" title="Reset lost MFA device">
-                             Reset MFA
+                            🔐 Reset MFA
                           </Button>
                         </form>
                       )}
@@ -307,14 +307,14 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                         <form action={toggleUserActive}>
                           <input type="hidden" name="id" value={user.id} />
                           <Button type="submit" tone="white" title={user.active ? "Suspend" : "Reinstate"} ariaLabel={`${user.active ? "Suspend" : "Reinstate"} ${user.name}`}>
-                            {user.active ? "Suspend" : "Restore"}
+                            {user.active ? "⏸️" : "▶️"}
                           </Button>
                         </form>
                       )}
                       {user.id !== scope.id && (
                         <form action={deleteUser}>
                           <input type="hidden" name="id" value={user.id} />
-                          <Button type="submit" tone="white" title="Delete" ariaLabel={`Delete ${user.name}`}>Delete</Button>
+                          <Button type="submit" tone="white" title="Delete" ariaLabel={`Delete ${user.name}`}>🗑️</Button>
                         </form>
                       )}
                     </div>
@@ -327,8 +327,8 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
         <Pagination page={page.page} totalPages={page.totalPages} basePath="/manage/users" query={q ? { q } : {}} />
         <div className="mt-3">
           <Alert kind="info">
-             You cannot create, edit or delete accounts at your own level or above.
-            Use the  button to create a one-time password reset link for someone below you -
+            🔒 You cannot create, edit or delete accounts at your own level or above.
+            Use the 🔑 button to create a one-time password reset link for someone below you -
             the link works once and expires after 45 minutes.
           </Alert>
         </div>

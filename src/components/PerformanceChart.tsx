@@ -28,7 +28,7 @@ export function PerformanceChart({
   return (
     <Card tint="sky">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-black text-ink"> {title}</h2>
+        <h2 className="text-xl font-black text-ink">📈 {title}</h2>
         {average !== null && (
           <span className="rounded-full bg-grape px-4 py-1.5 text-sm font-black text-white">
             Class average {average.toFixed(1)}%
@@ -38,7 +38,7 @@ export function PerformanceChart({
 
       {rows.length === 0 ? (
         <div className="mt-5">
-          <EmptyState emoji="" message={emptyMessage} />
+          <EmptyState emoji="📊" message={emptyMessage} />
         </div>
       ) : (
         <div className="mt-6 space-y-4">

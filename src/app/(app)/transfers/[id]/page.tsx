@@ -73,7 +73,7 @@ export default async function TransferDetailPage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🔁"
         title={`Transfer - ${transfer.studentName}`}
         subtitle={`${transfer.fromSchoolName} - ${transfer.toSchoolName}`}
         action={<AreaBadge compact />}
@@ -81,14 +81,14 @@ export default async function TransferDetailPage({
 
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard emoji="" label="Status" value={statusLabel} index={0} />
-          <StatCard emoji="" label="Effective from" value={transfer.effectiveDate.toISOString().slice(0, 10)} index={1} />
-          <StatCard emoji="" label="Signatures" value={`${transfer.approvals.filter((item) => item.decision === "APPROVED").length} / ${transfer.totalStages}`} index={2} />
+          <StatCard emoji="📌" label="Status" value={statusLabel} index={0} />
+          <StatCard emoji="🗓️" label="Effective from" value={transfer.effectiveDate.toISOString().slice(0, 10)} index={1} />
+          <StatCard emoji="✍️" label="Signatures" value={`${transfer.approvals.filter((item) => item.decision === "APPROVED").length} / ${transfer.totalStages}`} index={2} />
         </div>
 
         <Card tint={scheduled ? "mint" : transfer.status === TransferStatus.PENDING ? "sunshine" : "white"}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-black text-ink"> The move</h2>
+            <h2 className="text-xl font-black text-ink">📋 The move</h2>
             <span className={`rounded-full px-3 py-1 text-xs font-black ${STATUS_STYLE[transfer.status]}`}>
               {statusLabel}
             </span>
@@ -133,14 +133,14 @@ export default async function TransferDetailPage({
 
         {scheduled && (
           <Alert kind="info">
-             Every signature is in. The learner stays at {transfer.fromSchoolName} until{" "}
+            ✅ Every signature is in. The learner stays at {transfer.fromSchoolName} until{" "}
             {transfer.effectiveDate.toISOString().slice(0, 10)}, then moves automatically on the first day of term -
             no manual step is needed on that day.
           </Alert>
         )}
 
         <Card tint="sky">
-          <h2 className="text-xl font-black text-ink"> Approval matrix</h2>
+          <h2 className="text-xl font-black text-ink">🧭 Approval matrix</h2>
           <ol className="mt-5 space-y-3">
             {plan.map((stage, index) => {
               const approval = transfer.approvals.find((item) => item.stage === stage.stage);
@@ -158,7 +158,7 @@ export default async function TransferDetailPage({
                       {stage.title}
                     </p>
                     <span className="text-xs font-black text-ink/60">
-                      {isCurrent ? " Waiting now" : DECISION_LABEL[state as keyof typeof DECISION_LABEL]}
+                      {isCurrent ? "⏳ Waiting now" : DECISION_LABEL[state as keyof typeof DECISION_LABEL]}
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-bold text-ink/50">
@@ -175,19 +175,19 @@ export default async function TransferDetailPage({
 
         {yourTurn && current && (
           <Card tint="grape">
-            <h2 className="text-xl font-black text-ink"> Your decision - {current.title}</h2>
+            <h2 className="text-xl font-black text-ink">✍️ Your decision - {current.title}</h2>
             <p className="mt-1 text-sm font-bold text-ink/60">
               Approving here passes the request to the next officer. On the last stage the move is applied at the
               selected term/year boundary: immediately if that boundary is today, otherwise automatically on the day.
             </p>
             <form action={decideTransfer} className="mt-4 grid gap-4">
               <input type="hidden" name="id" value={transfer.id} />
-              <Field label="Comment (optional) " htmlFor="decision-comment">
+              <Field label="Comment (optional) 💬" htmlFor="decision-comment">
                 <textarea id="decision-comment" name="comment" rows={2} maxLength={400} className={inputClass} placeholder="Records checked, class space confirmed..." />
               </Field>
               <div className="flex flex-wrap gap-3">
-                <Button type="submit" name="decision" value="approve" tone="mint"> Approve this stage</Button>
-                <Button type="submit" name="decision" value="reject" tone="bubblegum"> Reject the transfer</Button>
+                <Button type="submit" name="decision" value="approve" tone="mint">✅ Approve this stage</Button>
+                <Button type="submit" name="decision" value="reject" tone="bubblegum">❌ Reject the transfer</Button>
               </div>
             </form>
           </Card>
@@ -195,7 +195,7 @@ export default async function TransferDetailPage({
 
         {canCancel && (
           <Card>
-            <h2 className="text-xl font-black text-ink"> Cancel this request</h2>
+            <h2 className="text-xl font-black text-ink">🛑 Cancel this request</h2>
             <p className="mt-1 text-sm font-bold text-ink/60">Cancelling ends the request with no movement. The learner stays at the releasing school.</p>
             <form action={cancelTransfer} className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
               <input type="hidden" name="id" value={transfer.id} />
@@ -209,19 +209,19 @@ export default async function TransferDetailPage({
 
         {transfer.archive && (
           <Card tint="mint">
-            <h2 className="text-xl font-black text-ink"> Sealed source archive</h2>
+            <h2 className="text-xl font-black text-ink">🔒 Sealed source archive</h2>
             <p className="mt-2 text-sm font-bold text-ink/70">
               The releasing school keeps this footprint forever. It cannot be edited or deleted.
             </p>
             <p className="mt-1 break-all text-xs font-bold text-ink/50">Fingerprint: {transfer.archive.snapshotHash}</p>
             <div className="mt-4">
-              <LinkButton href={`/transfers/archive/${transfer.archive.id}`} tone="white"> Open the read-only archive</LinkButton>
+              <LinkButton href={`/transfers/archive/${transfer.archive.id}`} tone="white">📖 Open the read-only archive</LinkButton>
             </div>
           </Card>
         )}
 
         <Alert kind="info">
-           Historical scores and attendance stay tied to the class and school where they were earned. The destination
+          🔐 Historical scores and attendance stay tied to the class and school where they were earned. The destination
           school gains the full record, while the old school keeps its own admissions history.
         </Alert>
 

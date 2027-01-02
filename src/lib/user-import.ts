@@ -8,7 +8,7 @@ export const USER_IMPORT_COLUMNS = [
 
 export const USER_IMPORT_TEMPLATE = csvText([[...USER_IMPORT_COLUMNS], [
   "STUDENT", "Ama Mensah", "ama@example.edu.gh", "choose-a-strong-password",
-  "", "", "", "school-id-from-your-area", "class-id", "", "", "", "",
+  "", "", "", "school-id-from-your-area", "class-id", "", "", "🙂", "",
 ]]);
 
 export type ImportRowPreview = {

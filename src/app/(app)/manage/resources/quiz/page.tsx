@@ -23,7 +23,7 @@ export default async function DeveloperQuizPage() {
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🧠"
         title="Build a quiz"
         subtitle="Create a playful quiz that every school can play."
         action={<AreaBadge compact />}
@@ -31,7 +31,7 @@ export default async function DeveloperQuizPage() {
 
       <div className="mb-6">
         <Alert kind="info">
-           Add as many questions as you like (up to 20). Each question has four options and one
+          ✨ Add as many questions as you like (up to 20). Each question has four options and one
           correct answer. Learners see their score straight away.
         </Alert>
       </div>

@@ -245,7 +245,7 @@ export function isInScope(scope: Scope, target: GeoTarget): boolean {
 }
 
 export function assertInScope(scope: Scope, target: GeoTarget): void {
-  if (!isInScope(scope, target)) throw new Error(" That record is outside your area. Access denied.");
+  if (!isInScope(scope, target)) throw new Error("🚫 That record is outside your area. Access denied.");
 }
 
 /**
@@ -256,7 +256,7 @@ export function assertInScope(scope: Scope, target: GeoTarget): void {
 export function assertSchoolScope(scope: Scope, schoolId: string | null | undefined): void {
   if (scope.role === Role.SUPER_ADMIN) return;
   if (!schoolId || schoolId !== scope.schoolId)
-    throw new Error(" That record belongs to a different school. Access denied.");
+    throw new Error("🚫 That record belongs to a different school. Access denied.");
 }
 
 /** The caller's own school id, or a clear error when they have none. */

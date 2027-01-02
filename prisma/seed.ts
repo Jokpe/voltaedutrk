@@ -156,7 +156,7 @@ async function main() {
       "Demo seeding is disabled in production. Set ALLOW_DEMO_SEED=true only in an isolated test environment."
     );
   }
-  console.log(" Seeding Jokpe EduTrk demo data...");
+  console.log("🌱 Seeding Jokpe EduTrk demo data...");
    await prisma.district.deleteMany();
    await prisma.region.deleteMany();
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 12);
@@ -255,20 +255,20 @@ async function main() {
       name: "Fafali Dziwornu",
       email: "super@jokpe-edu.gov.gh",
       role: Role.SUPER_ADMIN,
-      emoji: "",
+      emoji: "👑",
     }),
     upsertUser({
       name: "Emefa Agbesi",
       email: "region@jokpe-edu.gov.gh",
       role: Role.REGION_ADMIN,
-      emoji: "",
+      emoji: "🌍",
       regionId: jokpe.regionId,
     }),
     upsertUser({
       name: "Dozi Segbedzi",
       email: "district@jokpe-edu.gov.gh",
       role: Role.DISTRICT_ADMIN,
-      emoji: "",
+      emoji: "🏙️",
       regionId: jokpe.regionId,
       districtId: jokpe.districtId,
     }),
@@ -276,7 +276,7 @@ async function main() {
       name: "Viavi Sodzi",
       email: "circuit@jokpe-edu.gov.gh",
       role: Role.CIRCUIT_ADMIN,
-      emoji: "",
+      emoji: "🧭",
       regionId: jokpe.regionId,
       districtId: jokpe.districtId,
       circuitId: jokpe.circuitId,
@@ -285,7 +285,7 @@ async function main() {
       name: "Mr. Fekpe Davor",
       email: "school@jokpe-edu.gov.gh",
       role: Role.SCHOOL_ADMIN,
-      emoji: "",
+      emoji: "🏫",
       ...jokpe,
     }),
     // A second region admin proves that one region can never see another.
@@ -293,26 +293,26 @@ async function main() {
       name: "Vadem Agbenyega",
       email: "accra-region@jokpe-edu.gov.gh",
       role: Role.REGION_ADMIN,
-      emoji: "",
+      emoji: "🌍",
       regionId: regionIds["GAR"],
     }),
   ]);
 
   const teachers = await Promise.all(
     [
-      { name: "Miss Davi Fekpe", email: "teacher1@jokpe-edu.gov.gh", emoji: "" },
-      { name: "Mr. Agbesi Vadem", email: "teacher2@jokpe-edu.gov.gh", emoji: "" },
-      { name: "Mrs. Davor Viavi", email: "teacher3@jokpe-edu.gov.gh", emoji: "" },
+      { name: "Miss Davi Fekpe", email: "teacher1@jokpe-edu.gov.gh", emoji: "👩‍🏫" },
+      { name: "Mr. Agbesi Vadem", email: "teacher2@jokpe-edu.gov.gh", emoji: "👨‍🏫" },
+      { name: "Mrs. Davor Viavi", email: "teacher3@jokpe-edu.gov.gh", emoji: "👩‍🏫" },
     ].map((teacher) => upsertUser({ ...teacher, role: Role.TEACHER, ...jokpe }))
   );
 
   const studentSeeds = [
-    { name: "Fafali Sodzi", email: "student1@jokpe-edu.gov.gh", emoji: "", className: "Basic 1 A" },
-    { name: "Emefa Dziwornu", email: "student2@jokpe-edu.gov.gh", emoji: "", className: "Basic 1 A" },
-    { name: "Davi Agbenyega", email: "student3@jokpe-edu.gov.gh", emoji: "", className: "Basic 2 A" },
-    { name: "Viavi Segbedzi", email: "student4@jokpe-edu.gov.gh", emoji: "", className: "Basic 2 A" },
-    { name: "Fekpe Agbesi", email: "student5@jokpe-edu.gov.gh", emoji: "", className: "JHS 1 A" },
-    { name: "Dozi Davor", email: "student6@jokpe-edu.gov.gh", emoji: "", className: "JHS 1 A" },
+    { name: "Fafali Sodzi", email: "student1@jokpe-edu.gov.gh", emoji: "🧒", className: "Basic 1 A" },
+    { name: "Emefa Dziwornu", email: "student2@jokpe-edu.gov.gh", emoji: "👧", className: "Basic 1 A" },
+    { name: "Davi Agbenyega", email: "student3@jokpe-edu.gov.gh", emoji: "👦", className: "Basic 2 A" },
+    { name: "Viavi Segbedzi", email: "student4@jokpe-edu.gov.gh", emoji: "👧", className: "Basic 2 A" },
+    { name: "Fekpe Agbesi", email: "student5@jokpe-edu.gov.gh", emoji: "🧒", className: "JHS 1 A" },
+    { name: "Dozi Davor", email: "student6@jokpe-edu.gov.gh", emoji: "👧", className: "JHS 1 A" },
   ];
   const students = await Promise.all(
     studentSeeds.map((student) =>
@@ -332,14 +332,14 @@ async function main() {
       name: "Mrs. Sodzi Vadem",
       email: "parent1@jokpe-edu.gov.gh",
       role: Role.PARENT,
-      emoji: "",
+      emoji: "👩‍👦",
       schoolId: mainSchoolId,
     }),
     upsertUser({
       name: "Mr. Agbenyega Fekpe",
       email: "parent2@jokpe-edu.gov.gh",
       role: Role.PARENT,
-      emoji: "",
+      emoji: "👨‍👧",
       schoolId: mainSchoolId,
     }),
   ]);
@@ -633,10 +633,10 @@ async function main() {
   }
 
   const resourceSeeds = [
-    { title: "Learn the Alphabet", emoji: "", url: "https://www.bbc.co.uk/bitesize", className: "Basic 1 A" },
-    { title: "Times Table Fun", emoji: "", url: "https://www.mathsisfun.com/timestable.html", className: "Basic 2 A" },
-    { title: "Simple Machines", emoji: "", url: "https://www.bbc.co.uk/bitesize", className: "JHS 1 A" },
-    { title: "Ghana History for Kids", emoji: "", url: "https://www.britannica.com/place/Ghana", className: null },
+    { title: "Learn the Alphabet", emoji: "🔤", url: "https://www.bbc.co.uk/bitesize", className: "Basic 1 A" },
+    { title: "Times Table Fun", emoji: "✖️", url: "https://www.mathsisfun.com/timestable.html", className: "Basic 2 A" },
+    { title: "Simple Machines", emoji: "⚙️", url: "https://www.bbc.co.uk/bitesize", className: "JHS 1 A" },
+    { title: "Ghana History for Kids", emoji: "🇬🇭", url: "https://www.britannica.com/place/Ghana", className: null },
   ];
   for (const resource of resourceSeeds) {
     const existing = await prisma.resource.findFirst({
@@ -661,7 +661,7 @@ async function main() {
     {
       title: "Phonics Sounds - Letter A",
       description: "Listen and repeat the sound, then find things around you that start with A.",
-      emoji: "",
+      emoji: "🎧",
       kind: ResourceKind.AUDIO,
       band: ClassBand.KG,
       subject: "ENG",
@@ -670,7 +670,7 @@ async function main() {
     {
       title: "The Water Cycle - fun video lesson",
       description: "A short cartoon that explains evaporation, clouds and rain.",
-      emoji: "",
+      emoji: "🎬",
       kind: ResourceKind.VIDEO,
       band: ClassBand.PRIMARY,
       subject: "SCI",
@@ -679,7 +679,7 @@ async function main() {
     {
       title: "Basic 1 English Workbook",
       description: "A printable PDF workbook for reading and writing practice.",
-      emoji: "",
+      emoji: "📄",
       kind: ResourceKind.PDF,
       band: ClassBand.PRIMARY,
       subject: "ENG",
@@ -688,7 +688,7 @@ async function main() {
     {
       title: "Ghana Independence Day photo",
       description: "A bright picture to start a class conversation about our flag and history.",
-      emoji: "",
+      emoji: "🖼️",
       kind: ResourceKind.PHOTO,
       band: ClassBand.KG,
       subject: "COM",
@@ -697,7 +697,7 @@ async function main() {
     {
       title: "Maths Games for Primary",
       description: "Fun online games for addition, subtraction and times tables.",
-      emoji: "",
+      emoji: "🔗",
       kind: ResourceKind.LINK,
       band: ClassBand.PRIMARY,
       subject: "MTH",
@@ -729,7 +729,7 @@ async function main() {
   const quizSeed = {
     title: "Fractions Fun Quiz",
     description: "Let's see how well you know halves, quarters and sharing equally.",
-    emoji: "",
+    emoji: "🧠",
     band: ClassBand.PRIMARY,
     subject: "MTH",
     questions: [
@@ -779,37 +779,37 @@ async function main() {
 
   const announcementSeeds = [
     {
-      title: "Welcome to Jokpe EduTrk! ",
+      title: "Welcome to Jokpe EduTrk! 🎉",
       body: "A new term is here. Let's learn, play and grow together - from Jokpe to Hohoe and beyond!",
-      emoji: "",
+      emoji: "🎉",
       authorId: admins[0].id,
       fields: {},
     },
     {
-      title: "Volta Region Sports Day ",
+      title: "Volta Region Sports Day 🏃",
       body: "All schools in the Volta Region are invited to the inter-school sports festival.",
-      emoji: "",
+      emoji: "🏃",
       authorId: admins[1].id,
       fields: { regionId: regionIds["VOL"] },
     },
     {
-      title: "Jokpe Municipal Reading Week ",
+      title: "Jokpe Municipal Reading Week 📖",
       body: "Schools in Jokpe Municipal will hold a reading week. Send your lists to your class teacher.",
-      emoji: "",
+      emoji: "📖",
       authorId: admins[2].id,
       fields: { regionId: regionIds["VOL"], districtId: districtIds["JMD"] },
     },
     {
-      title: "Jokpe Central Science Fair ",
+      title: "Jokpe Central Science Fair 🔬",
       body: "Circuit schools: show us your best science projects! Entries close on Friday.",
-      emoji: "",
+      emoji: "🔬",
       authorId: admins[3].id,
       fields: { regionId: regionIds["VOL"], districtId: districtIds["JMD"], circuitId: circuitIds["JCC"] },
     },
     {
-      title: "Parent-Teacher Meeting ",
+      title: "Parent-Teacher Meeting 🤝",
       body: "Dear parents, join us on Friday to talk about your child's progress.",
-      emoji: "",
+      emoji: "🤝",
       authorId: admins[4].id,
       fields: { ...jokpe },
     },
@@ -838,7 +838,7 @@ async function main() {
       role: Role.REGION_ADMIN,
       inviterId: admins[0].id,
       email: null,
-      message: "Come and build the Oti Region team! ",
+      message: "Come and build the Oti Region team! 🌍",
       regionId: regionIds["OTI"],
       districtId: null,
       circuitId: null,
@@ -850,7 +850,7 @@ async function main() {
       role: Role.DISTRICT_ADMIN,
       inviterId: admins[1].id,
       email: null,
-      message: "Your district is waiting for you. ",
+      message: "Your district is waiting for you. 🏙️",
       regionId: regionIds["VOL"],
       districtId: districtIds["HHM"],
       circuitId: null,
@@ -862,7 +862,7 @@ async function main() {
       role: Role.CIRCUIT_ADMIN,
       inviterId: admins[2].id,
       email: null,
-      message: "Let's get Hohoe Circuit moving! ",
+      message: "Let's get Hohoe Circuit moving! 🧭",
       regionId: regionIds["VOL"],
       districtId: districtIds["HHM"],
       circuitId: circuitIds["HOC"],
@@ -874,7 +874,7 @@ async function main() {
       role: Role.SCHOOL_ADMIN,
       inviterId: admins[3].id,
       email: null,
-      message: "Welcome aboard, headteacher! ",
+      message: "Welcome aboard, headteacher! 🏫",
       regionId: regionIds["VOL"],
       districtId: districtIds["HHM"],
       circuitId: circuitIds["HOC"],
@@ -886,7 +886,7 @@ async function main() {
       role: Role.TEACHER,
       inviterId: admins[4].id,
       email: "new.teacher@jokpe-edu.gov.gh",
-      message: "We would love to have you teach with us! ",
+      message: "We would love to have you teach with us! 👩‍🏫",
       regionId: jokpe.regionId,
       districtId: jokpe.districtId,
       circuitId: jokpe.circuitId,
@@ -949,19 +949,19 @@ async function main() {
     {
       title: "Our new library corner is open!",
       body: "Thanks to our wonderful parents, every class now has a cosy reading corner with new storybooks. Come and borrow a book today!",
-      emoji: "",
+      emoji: "📚",
       image: "/site/classroom.svg",
     },
     {
       title: "Sports Day fun on the field",
       body: "What a joyful Sports Day! Learners ran, jumped, cheered and showed great teamwork. Well done to the Green House for winning the relay.",
-      emoji: "",
+      emoji: "🏃",
       image: "/site/sports.svg",
     },
     {
       title: "Garden Club plants new seedlings",
       body: "Our Garden Club learners planted tomatoes and flowers this week. They are learning to care for nature - and each other.",
-      emoji: "",
+      emoji: "🌱",
       image: "/site/garden.svg",
     },
   ];
@@ -990,10 +990,10 @@ async function main() {
   }
 
   await prisma.auditLog.create({
-    data: { actorName: "System", action: "SEED", summary: `Jokpe EduTrk demo data seeded for ${year} ` },
+    data: { actorName: "System", action: "SEED", summary: `Jokpe EduTrk demo data seeded for ${year} 🌱` },
   });
 
-  console.log(` Seed complete! Demo password: ${DEMO_PASSWORD}`);
+  console.log(`✅ Seed complete! Demo password: ${DEMO_PASSWORD}`);
   console.log(" Volta Region is the prioritised demo region.");
 }
 

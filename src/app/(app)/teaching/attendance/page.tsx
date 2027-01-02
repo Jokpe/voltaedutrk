@@ -11,16 +11,16 @@ import { classLabel } from "@/lib/school";
 export const dynamic = "force-dynamic";
 
 const STATUS_LABEL: Record<AttendanceStatus, string> = {
-  PRESENT: " Present",
-  ABSENT: " Absent",
-  LATE: " Late",
-  EXCUSED: " Excused",
+  PRESENT: "✅ Present",
+  ABSENT: "❌ Absent",
+  LATE: "⏰ Late",
+  EXCUSED: "📝 Excused",
 };
 
 const QUICK: { status: AttendanceStatus; emoji: string; tone: "mint" | "bubblegum" | "sunshine" }[] = [
-  { status: AttendanceStatus.PRESENT, emoji: "", tone: "mint" },
-  { status: AttendanceStatus.ABSENT, emoji: "", tone: "bubblegum" },
-  { status: AttendanceStatus.LATE, emoji: "", tone: "sunshine" },
+  { status: AttendanceStatus.PRESENT, emoji: "✅", tone: "mint" },
+  { status: AttendanceStatus.ABSENT, emoji: "❌", tone: "bubblegum" },
+  { status: AttendanceStatus.LATE, emoji: "⏰", tone: "sunshine" },
 ];
 
 export default async function AttendancePage({
@@ -41,8 +41,8 @@ export default async function AttendancePage({
   if (!classes.length) {
     return (
       <>
-        <PageHeader emoji="" title="Attendance" subtitle="Daily class register" action={<AreaBadge compact />} />
-        <Card><EmptyState emoji="" message="No classes are available in your area yet." /></Card>
+        <PageHeader emoji="✅" title="Attendance" subtitle="Daily class register" action={<AreaBadge compact />} />
+        <Card><EmptyState emoji="🏫" message="No classes are available in your area yet." /></Card>
       </>
     );
   }
@@ -68,34 +68,34 @@ export default async function AttendancePage({
 
   return (
     <>
-      <PageHeader emoji="" title="Attendance" subtitle={`${selectedClass.name} - ${date}`} action={<AreaBadge compact />} />
+      <PageHeader emoji="✅" title="Attendance" subtitle={`${selectedClass.name} - ${date}`} action={<AreaBadge compact />} />
 
       <div className="space-y-6">
         <Card tint="mint">
           <form method="get" className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-            <Field label="Choose a class " htmlFor="attendance-class">
+            <Field label="Choose a class 🏫" htmlFor="attendance-class">
               <select id="attendance-class" name="classId" defaultValue={selectedClass.id} className={inputClass}>
                 {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
               </select>
             </Field>
-            <Field label="Date " htmlFor="attendance-date">
+            <Field label="Date 📅" htmlFor="attendance-date">
               <input id="attendance-date" name="date" type="date" defaultValue={date} className={inputClass} />
             </Field>
-            <Button type="submit" tone="grape"> Show register</Button>
+            <Button type="submit" tone="grape">🔎 Show register</Button>
           </form>
         </Card>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard emoji="" label="Class" value={selectedClass.name} index={0} />
-          <StatCard emoji="" label="Learners" value={students.length} index={1} />
-          <StatCard emoji="" label="Present so far" value={`${present}/${students.length}`} index={2} />
+          <StatCard emoji="🏫" label="Class" value={selectedClass.name} index={0} />
+          <StatCard emoji="🧒" label="Learners" value={students.length} index={1} />
+          <StatCard emoji="✅" label="Present so far" value={`${present}/${students.length}`} index={2} />
         </div>
 
         {students.length > 0 && (
           <Card tint="sunshine">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black text-ink"> Whole class in one click</h2>
+                <h2 className="text-lg font-black text-ink">⚡ Whole class in one click</h2>
                 <p className="text-sm font-semibold text-ink/60">Start everyone present, then tap a learner to change them.</p>
               </div>
               <form action={markAllAttendance} className="flex items-center gap-2">
@@ -106,14 +106,14 @@ export default async function AttendancePage({
                     <option key={status} value={status}>{STATUS_LABEL[status]}</option>
                   ))}
                 </select>
-                <Button type="submit" tone="grape"> Mark all</Button>
+                <Button type="submit" tone="grape">⚡ Mark all</Button>
               </form>
             </div>
           </Card>
         )}
 
         {students.length === 0 ? (
-          <Card><EmptyState emoji="" message="There are no learners in this class yet." /></Card>
+          <Card><EmptyState emoji="🧒" message="There are no learners in this class yet." /></Card>
         ) : (
           <Card className="p-0 sm:p-0">
             <Table>
@@ -175,7 +175,7 @@ export default async function AttendancePage({
                             ))}
                           </select>
                           <input name="note" defaultValue={record?.note ?? ""} placeholder="Optional note" className={`${inputClass} w-36 py-2`} />
-                          <Button type="submit" tone="mint" className="min-h-10 px-3 py-1.5 text-sm">Save</Button>
+                          <Button type="submit" tone="mint" className="min-h-10 px-3 py-1.5 text-sm">💾</Button>
                         </form>
                       </td>
                     </tr>

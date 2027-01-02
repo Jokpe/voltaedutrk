@@ -62,7 +62,7 @@ export default async function AssignmentsPage() {
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="📌"
         title="Assignments"
         subtitle={staffView ? "Set work and grade submissions." : "Your classwork and homework."}
         action={<AreaBadge compact />}
@@ -70,7 +70,7 @@ export default async function AssignmentsPage() {
 
       {staffView && classIds.length > 0 && (
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink">+ Give an assignment</h2>
+          <h2 className="text-xl font-black text-ink">➕ Give an assignment</h2>
           <form action={createAssignment} className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Title" htmlFor="assignment-title">
               <input id="assignment-title" name="title" required minLength={3} placeholder="e.g. My Family Drawing" className={inputClass} />
@@ -93,7 +93,7 @@ export default async function AssignmentsPage() {
               <textarea id="assignment-description" name="description" rows={3} className={inputClass} placeholder="Tell the learners what to do..." />
             </div>
             <div className="sm:col-span-2">
-              <Button type="submit" tone="grape" className="w-full text-lg"> Post assignment</Button>
+              <Button type="submit" tone="grape" className="w-full text-lg">📌 Post assignment</Button>
             </div>
           </form>
         </Card>
@@ -104,7 +104,7 @@ export default async function AssignmentsPage() {
           {staffView ? "Assignments in your area" : "My assignments"} ({assignments.length})
         </h2>
         {assignments.length === 0 ? (
-          <EmptyState emoji="" message="No assignments yet." />
+          <EmptyState emoji="📌" message="No assignments yet." />
         ) : (
           <div className="space-y-4">
             {assignments.map((assignment) => (
@@ -145,7 +145,7 @@ export default async function AssignmentsPage() {
                       />
                     </Field>
                     <Button type="submit" tone="mint">
-                      {assignment.submissions.length ? " Update" : " Submit"}
+                      {assignment.submissions.length ? "✏️ Update" : "📤 Submit"}
                     </Button>
                     <input type="hidden" name="assignmentId" value={assignment.id} />
                   </form>
@@ -182,7 +182,7 @@ export default async function AssignmentsPage() {
         )}
         <p className="mt-4">
           <Alert kind="info">
-             Teachers only see assignments for classes they teach. Learners only see their own class and submissions.
+            🔒 Teachers only see assignments for classes they teach. Learners only see their own class and submissions.
           </Alert>
         </p>
       </section>

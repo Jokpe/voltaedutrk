@@ -23,7 +23,7 @@ export function MathGame() {
   const [question, setQuestion] = useState<Question>(() => makeQuestion());
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
-  const [message, setMessage] = useState("Pick the right answer! ");
+  const [message, setMessage] = useState("Pick the right answer! 🎯");
 
   useEffect(() => {
     setBest(Number(localStorage.getItem("jokpe-edutrk-best") ?? 0));
@@ -33,14 +33,14 @@ export function MathGame() {
     if (value === question.answer) {
       const next = score + 1;
       setScore(next);
-      setMessage("Correct! Amazing work! ");
+      setMessage("Correct! Amazing work! 🎉");
       if (next > best) {
         setBest(next);
         localStorage.setItem("jokpe-edutrk-best", String(next));
       }
     } else {
       setScore(0);
-      setMessage(`Not quite - the answer was ${question.answer}. Try again! `);
+      setMessage(`Not quite - the answer was ${question.answer}. Try again! 💪`);
     }
     setQuestion(makeQuestion());
   }
@@ -49,12 +49,12 @@ export function MathGame() {
     <Card tint="sky">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black text-ink"> Quick Maths</h2>
+          <h2 className="text-2xl font-black text-ink">🧠 Quick Maths</h2>
           <p className="text-sm font-bold text-ink/60">Fun practice only - it does not affect official scores.</p>
         </div>
         <div className="flex gap-2">
-          <span className="rounded-full bg-sunshine px-3 py-1.5 text-sm font-black text-ink"> Score {score}</span>
-          <span className="rounded-full bg-white px-3 py-1.5 text-sm font-black text-ink"> Best {best}</span>
+          <span className="rounded-full bg-sunshine px-3 py-1.5 text-sm font-black text-ink">⭐ Score {score}</span>
+          <span className="rounded-full bg-white px-3 py-1.5 text-sm font-black text-ink">🏆 Best {best}</span>
         </div>
       </div>
 

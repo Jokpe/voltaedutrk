@@ -42,7 +42,7 @@ export function PaymentWait({ reference, networkLabel }: { reference: string; ne
 
   return (
     <>
-      <PageHeader emoji="" title="Check your phone" subtitle={`Approve the ${networkLabel} prompt to finish.`} />
+      <PageHeader emoji="⏳" title="Check your phone" subtitle={`Approve the ${networkLabel} prompt to finish.`} />
       <Card tint="sky" className="mx-auto max-w-2xl">
         <p className="font-black text-ink">Reference: {reference}</p>
         <p className="mt-2 text-sm font-semibold text-ink/65">{message}</p>

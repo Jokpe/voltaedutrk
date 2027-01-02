@@ -49,29 +49,29 @@ export default async function AssignSubjectsPage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="📚"
         title="Assign subjects"
         subtitle="Choose which subjects each class studies - and who teaches them."
         action={<AreaBadge compact />}
       />
 
       {classes.length === 0 ? (
-        <Card><EmptyState emoji="" message="Create a class first, then assign subjects to it." /></Card>
+        <Card><EmptyState emoji="🎒" message="Create a class first, then assign subjects to it." /></Card>
       ) : (
         <>
           <Card tint="sky">
             <form method="get" className="grid gap-3 sm:max-w-md">
-              <Field label="Choose a class " htmlFor="subject-class">
+              <Field label="Choose a class 🏫" htmlFor="subject-class">
                 <select id="subject-class" name="classId" defaultValue={selected.id} className={inputClass}>
                   {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
-              <Button type="submit" tone="grape"> Show subjects</Button>
+              <Button type="submit" tone="grape">🔎 Show subjects</Button>
             </form>
           </Card>
 
           <Card tint="mint" className="mt-6">
-            <h2 className="text-xl font-black text-ink">+ Assign to {selected.name}</h2>
+            <h2 className="text-xl font-black text-ink">➕ Assign to {selected.name}</h2>
             <form action={assignSubjectsToClass} className="mt-5">
               <input type="hidden" name="classId" value={selected.id} />
               <div className="grid gap-3 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export default async function AssignSubjectsPage({
                 ))}
               </div>
               <div className="mt-5">
-                <Button type="submit" tone="grape" className="w-full text-lg"> Save assignments</Button>
+                <Button type="submit" tone="grape" className="w-full text-lg">📚 Save assignments</Button>
               </div>
             </form>
           </Card>
@@ -103,7 +103,7 @@ export default async function AssignSubjectsPage({
           <section className="mt-8">
             <h2 className="mb-4 text-xl font-black text-ink">Currently assigned ({links.length})</h2>
             {links.length === 0 ? (
-              <EmptyState emoji="" message="No subjects assigned to this class yet." />
+              <EmptyState emoji="📚" message="No subjects assigned to this class yet." />
             ) : (
               <Table>
                 <thead>
@@ -117,7 +117,7 @@ export default async function AssignSubjectsPage({
                       <td className={tdClass}>
                         <form action={removeClassSubject}>
                           <input type="hidden" name="id" value={link.id} />
-                          <Button type="submit" tone="white" title="Remove subject" ariaLabel={`Remove ${link.subject?.name ?? "subject"}`}>Remove</Button>
+                          <Button type="submit" tone="white" title="Remove subject" ariaLabel={`Remove ${link.subject?.name ?? "subject"}`}>🗑️</Button>
                         </form>
                       </td>
                     </tr>
@@ -125,7 +125,7 @@ export default async function AssignSubjectsPage({
                 </tbody>
               </Table>
             )}
-            <div className="mt-4"><Alert kind="info"> Only this school&apos;s subjects and teachers can be chosen. Score entry now uses this list.</Alert></div>
+            <div className="mt-4"><Alert kind="info">🔒 Only this school&apos;s subjects and teachers can be chosen. Score entry now uses this list.</Alert></div>
           </section>
         </>
       )}

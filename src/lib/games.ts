@@ -34,7 +34,7 @@ export type GameMeta = {
 export const GAME_META: Record<GameTypeKey, GameMeta> = {
   DAILY_QUIZ: {
     label: "Daily Quiz",
-    emoji: "",
+    emoji: "☀️",
     tagline: "A fresh quiz every day",
     description: "Five quick questions from Maths, English and Science. Come back tomorrow for a new set!",
     href: "/learning/games/daily",
@@ -44,7 +44,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   MEMORY_MATHS: {
     label: "Maths Memory",
-    emoji: "",
+    emoji: "🧠",
     tagline: "Match sums and answers",
     description: "Flip the cards and pair each Maths sum with its answer. Fewer moves means more XP!",
     href: "/learning/games/memory",
@@ -54,7 +54,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   SPELLING_BEE: {
     label: "Spelling Bee",
-    emoji: "",
+    emoji: "🐝",
     tagline: "Build the word, letter by letter",
     description: "Read the clue, then tap the letters in the right order. Buzz like a busy bee!",
     href: "/learning/games/spelling",
@@ -64,7 +64,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   SCIENCE_TRIVIA: {
     label: "Science Trivia",
-    emoji: "",
+    emoji: "🔬",
     tagline: "How much do you know?",
     description: "Fun questions about plants, animals, water and the human body. Be a science explorer!",
     href: "/learning/games/science",
@@ -74,7 +74,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   CLASS_QUIZ: {
     label: "Class Challenge",
-    emoji: "",
+    emoji: "📚",
     tagline: "Topic practice for your class",
     description: "Mathematics, Science and English questions matched to your class level.",
     href: "/learning/games",
@@ -84,7 +84,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   CLASS_SPELLING: {
     label: "Class Spelling",
-    emoji: "",
+    emoji: "✍️",
     tagline: "Spell words for your class",
     description: "Build five English words matched to your class level, letter by letter.",
     href: "/learning/games",
@@ -94,7 +94,7 @@ export const GAME_META: Record<GameTypeKey, GameMeta> = {
   },
   CLASS_MEMORY: {
     label: "Class Memory",
-    emoji: "",
+    emoji: "🃏",
     tagline: "Match problems with answers",
     description: "Flip the cards and pair each Maths problem with its answer for your class level.",
     href: "/learning/games",
@@ -273,15 +273,15 @@ export type GameAvatar = {
 };
 
 export const AVATARS: GameAvatar[] = [
-  { emoji: "CHK", label: "Baby Chick", xp: 0 },
-  { emoji: "KIT", label: "Curious Kitten", xp: 40 },
-  { emoji: "PUP", label: "Happy Puppy", xp: 90 },
-  { emoji: "FOX", label: "Clever Fox", xp: 160 },
-  { emoji: "PAN", label: "Calm Panda", xp: 250 },
-  { emoji: "TIG", label: "Brave Tiger", xp: 380 },
-  { emoji: "LIO", label: "Lion Leader", xp: 550 },
-  { emoji: "ROC", label: "Rocket Star", xp: 800 },
-  { emoji: "DRA", label: "Golden Dragon", xp: 1200 },
+  { emoji: "🐣", label: "Baby Chick", xp: 0 },
+  { emoji: "🐱", label: "Curious Kitten", xp: 40 },
+  { emoji: "🐶", label: "Happy Puppy", xp: 90 },
+  { emoji: "🦊", label: "Clever Fox", xp: 160 },
+  { emoji: "🐼", label: "Calm Panda", xp: 250 },
+  { emoji: "🐯", label: "Brave Tiger", xp: 380 },
+  { emoji: "🦁", label: "Lion Leader", xp: 550 },
+  { emoji: "🚀", label: "Rocket Star", xp: 800 },
+  { emoji: "🐲", label: "Golden Dragon", xp: 1200 },
 ];
 
 export const DEFAULT_AVATAR = AVATARS[0].emoji;
@@ -327,77 +327,77 @@ type BadgeDefinition = BadgeMeta & { check: (stats: GameStats) => boolean };
 export const BADGES: BadgeDefinition[] = [
   {
     id: "first-steps",
-    emoji: "",
+    emoji: "🌟",
     label: "First Steps",
     description: "Finish your first game",
     check: (stats) => stats.plays >= 1,
   },
   {
     id: "daily-star",
-    emoji: "",
+    emoji: "☀️",
     label: "Daily Star",
     description: "Get every Daily Quiz question right",
     check: (stats) => stats.dailyPerfect,
   },
   {
     id: "memory-master",
-    emoji: "",
+    emoji: "🧠",
     label: "Memory Master",
     description: "Clear the Maths memory board",
     check: (stats) => stats.memoryPerfect,
   },
   {
     id: "spelling-star",
-    emoji: "",
+    emoji: "🐝",
     label: "Spelling Star",
     description: "Spell every word correctly",
     check: (stats) => stats.spellingPerfect,
   },
   {
     id: "science-explorer",
-    emoji: "",
+    emoji: "🔬",
     label: "Science Explorer",
     description: "Get every Science question right",
     check: (stats) => stats.sciencePerfect,
   },
   {
     id: "maths-whiz",
-    emoji: "",
+    emoji: "🔢",
     label: "Maths Whiz",
     description: "Get every Maths challenge right",
     check: (stats) => stats.mathsPerfect,
   },
   {
     id: "word-wizard",
-    emoji: "",
+    emoji: "📖",
     label: "Word Wizard",
     description: "Get every English challenge right",
     check: (stats) => stats.englishPerfect,
   },
   {
     id: "on-fire",
-    emoji: "",
+    emoji: "🔥",
     label: "On Fire",
     description: "Play games 3 days in a row",
     check: (stats) => stats.streak >= 3,
   },
   {
     id: "rising-star",
-    emoji: "",
+    emoji: "🚀",
     label: "Rising Star",
     description: "Earn 150 XP",
     check: (stats) => stats.xp >= 150,
   },
   {
     id: "perfect-five",
-    emoji: "",
+    emoji: "🏆",
     label: "Perfect Five",
     description: "Finish 5 perfect games",
     check: (stats) => stats.perfectGames >= 5,
   },
   {
     id: "jokpe-champion",
-    emoji: "",
+    emoji: "👑",
     label: "Jokpe Champion",
     description: "Earn 500 XP",
     check: (stats) => stats.xp >= 500,

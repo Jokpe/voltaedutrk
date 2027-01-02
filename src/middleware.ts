@@ -43,12 +43,12 @@ function forbidden(reason: string): NextResponse {
 <body>
   <main class="card">
     <img class="logo" src="/brand/jokpe-logo-print.png" alt="Jokpe EduTrk" width="720" height="480" />
-    <div class="emoji" aria-hidden="true"></div>
+    <div class="emoji" aria-hidden="true">🚫</div>
     <h1>403 - Area blocked!</h1>
     <p>That data belongs to a different part of the GES family tree.<br />You can only open your own area.</p>
     <p><code>${safeReason}</code></p>
     <a href="/dashboard">- Back to my dashboard</a>
-    <div class="brand">JOKPE EDUTRK - Learn Together, Beyond Your School </div>
+    <div class="brand">JOKPE EDUTRK - Learn Together, Beyond Your School 🇬🇭</div>
   </main>
 </body>
 </html>`;

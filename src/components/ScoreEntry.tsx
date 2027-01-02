@@ -77,7 +77,7 @@ export function ScoreEntry({
         {hasMarks ? `${preview}%` : "-"}
       </span>
       <Button type="submit" tone="mint" className="min-h-10 px-3 py-2 text-xs">
-         Save
+        💾 Save
       </Button>
     </form>
   );

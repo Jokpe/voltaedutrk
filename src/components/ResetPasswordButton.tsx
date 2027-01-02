@@ -95,7 +95,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
         onClick={() => setOpen(true)}
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-3 text-base font-extrabold text-ink shadow-pop transition hover:-translate-y-0.5 hover:bg-cream"
       >
-        
+        🔑
       </button>
 
       {open && (
@@ -115,7 +115,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-wide text-ink/45">One-time reset</p>
-                <h2 id={`reset-dialog-title-${userId}`} className="mt-1 text-2xl font-black text-ink"> Reset {name}&apos;s password</h2>
+                <h2 id={`reset-dialog-title-${userId}`} className="mt-1 text-2xl font-black text-ink">🔑 Reset {name}&apos;s password</h2>
               </div>
               <button
                 ref={closeRef}
@@ -124,7 +124,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
                 aria-label="Close"
                 className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border-2 border-ink/10 bg-white text-lg font-black text-ink/60 hover:bg-ink/5"
               >
-                
+                ✕
               </button>
             </div>
 
@@ -136,7 +136,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
             {!result && (
               <div className="mt-5">
                 <Button type="button" tone="grape" className="w-full" onClick={generate} disabled={pending}>
-                  {pending ? "Creating the link..." : " Create one-time link"}
+                  {pending ? "Creating the link..." : "🔗 Create one-time link"}
                 </Button>
                 <p className="mt-2 text-center text-xs font-bold text-ink/45">
                   Only share the link privately with this person.
@@ -146,7 +146,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
 
             {result && !result.ok && (
               <div className="mt-5 space-y-3">
-                <Alert kind="error"> {result.error}</Alert>
+                <Alert kind="error">🚫 {result.error}</Alert>
                 <Button type="button" tone="grape" className="w-full" onClick={generate} disabled={pending}>
                   Try again
                 </Button>
@@ -156,7 +156,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
             {result && result.ok && (
               <div className="mt-5 space-y-3">
                 <Alert kind="success">
-                   Link ready for <strong>{result.email}</strong>. It expires at{" "}
+                  ✅ Link ready for <strong>{result.email}</strong>. It expires at{" "}
                   {new Date(result.expiresAt).toLocaleTimeString("en-GB", {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -177,7 +177,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
 
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Button type="button" tone="mint" onClick={() => copyLink(result.url)}>
-                    {copied ? " Copied!" : " Copy link"}
+                    {copied ? "✅ Copied!" : "📋 Copy link"}
                   </Button>
                   <a
                     href={`mailto:${encodeURIComponent(result.email)}?subject=${encodeURIComponent(
@@ -187,7 +187,7 @@ export function ResetPasswordButton({ userId, name }: { userId: string; name: st
                     )}`}
                     className="inline-flex min-h-12 items-center justify-center rounded-2xl border-[3px] border-ink/10 bg-white px-5 py-3 text-base font-extrabold text-ink shadow-pop transition hover:-translate-y-0.5"
                   >
-                     Open email app
+                    ✉️ Open email app
                   </a>
                 </div>
 

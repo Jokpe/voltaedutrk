@@ -16,7 +16,7 @@ export default async function MfaPage() {
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🔐"
         title="Two-factor authentication"
         subtitle="Add an extra lock to your account with an authenticator app."
         action={<AreaBadge compact />}
@@ -40,9 +40,9 @@ export default async function MfaPage() {
         <Card tint="sky">
           <h2 className="text-xl font-black text-ink">Why use it?</h2>
           <ul className="mt-3 space-y-3 text-sm font-bold text-ink/70">
-            <li> A stolen password alone cannot open your account.</li>
-            <li> Protects learner records, scores and transfer approvals.</li>
-            <li> Codes change every 30 seconds and work only once per step.</li>
+            <li>🔑 A stolen password alone cannot open your account.</li>
+            <li>🏫 Protects learner records, scores and transfer approvals.</li>
+            <li>⏱️ Codes change every 30 seconds and work only once per step.</li>
           </ul>
         </Card>
       </div>

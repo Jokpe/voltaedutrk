@@ -42,8 +42,8 @@ export function GameProfileHero({
 
   return (
     <section className="relative overflow-hidden rounded-blob border-[3px] border-ink/10 bg-gradient-to-br from-grape via-bubblegum to-tangerine p-5 text-white shadow-soft sm:p-7">
-      <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 text-[9rem] opacity-20"></div>
-      <div aria-hidden className="pointer-events-none absolute -bottom-10 left-10 text-[7rem] opacity-15"></div>
+      <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 text-[9rem] opacity-20">🎈</div>
+      <div aria-hidden className="pointer-events-none absolute -bottom-10 left-10 text-[7rem] opacity-15">⭐</div>
 
       <div className="relative grid gap-5 sm:grid-cols-[auto_1fr] sm:items-center">
         <motion.div
@@ -62,16 +62,16 @@ export function GameProfileHero({
             {firstName}, you are a {profile.levelTitle}!
           </h2>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-black sm:justify-start">
-            <span className="rounded-full bg-white/20 px-3 py-1.5"> {profile.xp} XP</span>
-            <span className="rounded-full bg-white/20 px-3 py-1.5"> {profile.streak} day streak</span>
-            <span className="rounded-full bg-white/20 px-3 py-1.5"> {profile.plays} games</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5">⭐ {profile.xp} XP</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5">🔥 {profile.streak} day streak</span>
+            <span className="rounded-full bg-white/20 px-3 py-1.5">🎮 {profile.plays} games</span>
             <span className="rounded-full bg-sunshine px-3 py-1.5 text-ink">Level {profile.level}</span>
           </div>
 
           <div className="mt-4">
             <div className="flex items-center justify-between text-[11px] font-black text-white/85">
               <span>Level {profile.level}</span>
-              <span>{profile.nextXp ? `${profile.nextXp - profile.xp} XP to level ${profile.level + 1}` : "Top level reached! "}</span>
+              <span>{profile.nextXp ? `${profile.nextXp - profile.xp} XP to level ${profile.level + 1}` : "Top level reached! 🏆"}</span>
             </div>
             <div className="mt-1 h-4 overflow-hidden rounded-full bg-ink/25">
               <motion.div
@@ -107,7 +107,7 @@ export function GameProfileHero({
                     : "border-white/30 bg-white/15 text-white hover:bg-white/25"
                 } ${unlocked ? "" : "opacity-60"}`}
               >
-                <span className="text-2xl" aria-hidden>{unlocked ? item.emoji : ""}</span>
+                <span className="text-2xl" aria-hidden>{unlocked ? item.emoji : "🔒"}</span>
                 <span className="text-[10px] font-black leading-tight">{item.label}</span>
                 <span className="text-[9px] font-bold opacity-80">{item.xp} XP</span>
               </button>

@@ -94,7 +94,7 @@ export default async function CurriculumGamePage({
       )}
 
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-         {bandMeta.description} Questions are matched to your class level.
+        🎮 {bandMeta.description} Questions are matched to your class level.
       </p>
     </>
   );

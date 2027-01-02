@@ -63,8 +63,14 @@ function StatusPill({ status }: { status: AreaStatus }) {
     PENDING: "bg-sunshine text-ink",
     SUSPENDED: "bg-bubblegum text-white",
   };
+  const emoji: Record<AreaStatus, string> = {
+    ACTIVE: "●",
+    PENDING: "⏳",
+    SUSPENDED: "⛔",
+  };
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-black ${styles[status]}`}>
+      <span aria-hidden>{emoji[status]}</span>
       {AREA_STATUS_LABEL[status]}
     </span>
   );
@@ -93,7 +99,7 @@ function BarChart({
       </h2>
       {rows.length === 0 ? (
         <div className="mt-4">
-          <EmptyState emoji="" message="Nothing to chart yet." />
+          <EmptyState emoji="📉" message="Nothing to chart yet." />
         </div>
       ) : (
         <ul className="mt-5 space-y-3">
@@ -144,7 +150,7 @@ function AreaSwitch({
       <input type="hidden" name="id" value={id} />
       {status === "SUSPENDED" ? (
         <Button type="submit" name="action" value="restore" tone="mint" className="min-h-9 px-3 py-1 text-xs">
-           Restore
+          ✅ Restore
         </Button>
       ) : (
         <>
@@ -156,7 +162,7 @@ function AreaSwitch({
             className="min-h-9 w-36 rounded-xl border-2 border-ink/15 bg-white px-3 py-1 text-xs font-semibold text-ink outline-none focus:border-bubblegum"
           />
           <Button type="submit" name="action" value="suspend" tone="bubblegum" className="min-h-9 px-3 py-1 text-xs">
-             Suspend
+            ⏸ Suspend
           </Button>
         </>
       )}
@@ -206,13 +212,13 @@ export default async function ControlRoomPage({
     }));
 
   const scaleRows: ChartRow[] = [
-    { label: " Regions", value: data.totals.regions },
-    { label: " Districts", value: data.totals.districts },
-    { label: " Circuits", value: data.totals.circuits },
-    { label: " Schools", value: data.totals.schools },
-    { label: " Teachers", value: data.totals.teachers },
-    { label: " Students", value: data.totals.students },
-    { label: " Parents", value: data.totals.parents },
+    { label: "🌍 Regions", value: data.totals.regions },
+    { label: "🏙️ Districts", value: data.totals.districts },
+    { label: "🔗 Circuits", value: data.totals.circuits },
+    { label: "🏫 Schools", value: data.totals.schools },
+    { label: "🧑‍🏫 Teachers", value: data.totals.teachers },
+    { label: "🧒 Students", value: data.totals.students },
+    { label: "🧑‍🍼 Parents", value: data.totals.parents },
   ];
 
   const top = data.mostActiveRegion;
@@ -221,7 +227,7 @@ export default async function ControlRoomPage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="☢️"
         title="Nuclear Control Room"
         subtitle="The national live view for the Developer / Super Admin."
         action={
@@ -266,29 +272,29 @@ export default async function ControlRoomPage({
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <MiniStat emoji="" label="Regions" value={data.totals.regions} tone="ring-emerald-400/20" />
-            <MiniStat emoji="" label="Districts" value={data.totals.districts} tone="ring-sky-400/20" />
-            <MiniStat emoji="" label="Circuits" value={data.totals.circuits} tone="ring-sunshine/20" />
-            <MiniStat emoji="" label="Schools" value={data.totals.schools} tone="ring-mint/20" />
-            <MiniStat emoji="" label="Teachers" value={data.totals.teachers} tone="ring-bubblegum/20" />
-            <MiniStat emoji="" label="Students" value={data.totals.students} tone="ring-grape/30" />
+            <MiniStat emoji="🌍" label="Regions" value={data.totals.regions} tone="ring-emerald-400/20" />
+            <MiniStat emoji="🏙️" label="Districts" value={data.totals.districts} tone="ring-sky-400/20" />
+            <MiniStat emoji="🔗" label="Circuits" value={data.totals.circuits} tone="ring-sunshine/20" />
+            <MiniStat emoji="🏫" label="Schools" value={data.totals.schools} tone="ring-mint/20" />
+            <MiniStat emoji="🧑‍🏫" label="Teachers" value={data.totals.teachers} tone="ring-bubblegum/20" />
+            <MiniStat emoji="🧒" label="Students" value={data.totals.students} tone="ring-grape/30" />
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-white/60">
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-               {compactNumber(data.totals.users)} people on the platform
+              👥 {compactNumber(data.totals.users)} people on the platform
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-               {data.totals.pendingInvites} invites waiting
+              ✉️ {data.totals.pendingInvites} invites waiting
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-               {data.totals.suspendedAreas} areas paused
+              ⛔ {data.totals.suspendedAreas} areas paused
             </span>
             <span className="rounded-full bg-white/10 px-3 py-1.5">
-               {data.totals.announcements} announcements
+              📢 {data.totals.announcements} announcements
             </span>
             <Link href="#invites" className="rounded-full bg-emerald-400/20 px-3 py-1.5 text-emerald-200 hover:bg-emerald-400/30">
-               View all invite links -
+              🔗 View all invite links -
             </Link>
           </div>
         </div>
@@ -296,17 +302,17 @@ export default async function ControlRoomPage({
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Card tint="sunshine" className="relative overflow-hidden">
-          <p className="text-xs font-black uppercase tracking-wide text-ink/50"> Most active region</p>
+          <p className="text-xs font-black uppercase tracking-wide text-ink/50">🏆 Most active region</p>
           {top ? (
             <>
-              <p className="mt-2 text-2xl font-black text-ink"> {top.name}</p>
+              <p className="mt-2 text-2xl font-black text-ink">🌍 {top.name}</p>
               <p className="mt-1 text-sm font-bold text-ink/60">{activitySummary(top)}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-grape px-4 py-1.5 text-sm font-black text-white">
-                   {compactNumber(top.activity)} activity points
+                  ⚡ {compactNumber(top.activity)} activity points
                 </span>
                 <span className="rounded-full bg-white/70 px-4 py-1.5 text-sm font-black text-ink">
-                   {compactNumber(top.userCount)} people
+                  👥 {compactNumber(top.userCount)} people
                 </span>
               </div>
             </>
@@ -318,16 +324,16 @@ export default async function ControlRoomPage({
         </Card>
 
         <Card tint="mint" className="relative overflow-hidden">
-          <p className="text-xs font-black uppercase tracking-wide text-ink/50"> Highest-performing school</p>
+          <p className="text-xs font-black uppercase tracking-wide text-ink/50">🌟 Highest-performing school</p>
           {best ? (
             <>
-              <p className="mt-2 text-2xl font-black text-ink"> {best.name}</p>
+              <p className="mt-2 text-2xl font-black text-ink">🏫 {best.name}</p>
               <p className="mt-1 text-sm font-bold text-ink/60">
                 {best.regionName} - {compactNumber(best.marks)} marks recorded
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-mint px-4 py-1.5 text-sm font-black text-white">
-                   {best.average.toFixed(1)}% average
+                  📊 {best.average.toFixed(1)}% average
                 </span>
                 <span className="rounded-full bg-white/70 px-4 py-1.5 text-sm font-black text-ink">
                   Top of the class
@@ -344,14 +350,14 @@ export default async function ControlRoomPage({
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <BarChart
-          emoji=""
+          emoji="⚡"
           title="Where the action is"
           tint="sky"
           rows={activityRows}
           detail
         />
         <BarChart
-          emoji=""
+          emoji="🌳"
           title="The GES family tree"
           tint="grape"
           rows={scaleRows}
@@ -360,7 +366,7 @@ export default async function ControlRoomPage({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card tint="bubblegum">
-          <h2 className="text-xl font-black text-ink"> Announce to everyone</h2>
+          <h2 className="text-xl font-black text-ink">📢 Announce to everyone</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             National broadcast - every region, district, circuit, school and home will see it.
           </p>
@@ -380,7 +386,7 @@ export default async function ControlRoomPage({
               <input
                 id="broadcast-emoji"
                 name="emoji"
-                defaultValue=""
+                defaultValue="📢"
                 maxLength={8}
                 className={inputClass}
               />
@@ -399,21 +405,21 @@ export default async function ControlRoomPage({
             </div>
             <div className="sm:col-span-2">
               <Button type="submit" tone="grape" className="w-full text-lg">
-                 Send to all users
+                🚀 Send to all users
               </Button>
             </div>
           </form>
         </Card>
 
         <Card tint="sunshine">
-          <h2 className="text-xl font-black text-ink"> Waiting room</h2>
+          <h2 className="text-xl font-black text-ink">⏳ Waiting room</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             New regions stay switched off until you approve them.
           </p>
           {data.pendingRegions.length === 0 ? (
             <div className="mt-4">
               <Alert kind="success">
-                 No regions are waiting. Every region is approved and switched on.
+                ✅ No regions are waiting. Every region is approved and switched on.
               </Alert>
             </div>
           ) : (
@@ -424,7 +430,7 @@ export default async function ControlRoomPage({
                   className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-ink/10 bg-white/80 p-4"
                 >
                   <div>
-                    <p className="font-black text-ink"> {region.name}</p>
+                    <p className="font-black text-ink">🌍 {region.name}</p>
                     <p className="text-xs font-bold text-ink/50">
                       {region.code} - {region._count.districts} districts - {region._count.users} people
                     </p>
@@ -432,7 +438,7 @@ export default async function ControlRoomPage({
                   <form action={approveRegion}>
                     <input type="hidden" name="id" value={region.id} />
                     <Button type="submit" tone="mint" className="min-h-9 px-4 py-1.5 text-sm">
-                       Approve
+                      ✅ Approve
                     </Button>
                   </form>
                 </li>
@@ -455,14 +461,14 @@ export default async function ControlRoomPage({
       <section id="subscriptions" className="mt-8 scroll-mt-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-black text-ink"> Subscription switches</h2>
+            <h2 className="text-2xl font-black text-ink">📱 Subscription switches</h2>
             <p className="mt-1 text-sm font-semibold text-ink/60">
               Turn the Student Pass ON or OFF for every student, or for one learner. Changes take effect
               on the next page load - no re-login needed.
             </p>
           </div>
           <span className="rounded-full bg-grape px-4 py-1.5 text-xs font-black text-white">
-             {GLOBAL_MODE_LABEL[data.subscriptionControl.mode]}
+            🌐 {GLOBAL_MODE_LABEL[data.subscriptionControl.mode]}
           </span>
         </div>
 
@@ -492,12 +498,12 @@ export default async function ControlRoomPage({
             />
             {data.subscriptionControl.mode !== "ALL_ON" && (
               <Button type="submit" name="mode" value="ALL_ON" tone="mint" className="min-h-9 px-3 py-1 text-xs">
-                 Turn ON for all
+                ✅ Turn ON for all
               </Button>
             )}
             {data.subscriptionControl.mode !== "ALL_OFF" && (
               <Button type="submit" name="mode" value="ALL_OFF" tone="bubblegum" className="min-h-9 px-3 py-1 text-xs">
-                 Turn OFF for all
+                ⛔ Turn OFF for all
               </Button>
             )}
             {data.subscriptionControl.mode !== "NORMAL" && (
@@ -511,7 +517,7 @@ export default async function ControlRoomPage({
         <Card tint="white" className="mt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-black text-ink"> Individual students</h3>
+              <h3 className="text-lg font-black text-ink">🧒 Individual students</h3>
               <p className="mt-1 text-xs font-semibold text-ink/60">
                 {data.subscriptionControl.overriddenCount} student override(s) - Core classes, results and
                 attendance stay free for everyone.
@@ -572,7 +578,7 @@ export default async function ControlRoomPage({
                             student.active ? "bg-mint text-white" : "bg-bubblegum text-white"
                           }`}
                         >
-                          {student.active ? "* ON" : " OFF"}
+                          {student.active ? "● ON" : "⛔ OFF"}
                         </span>
                         <span className="mt-1 block text-xs font-semibold text-ink/50">
                           {SUBSCRIPTION_SOURCE_LABEL[student.source]}
@@ -603,10 +609,10 @@ export default async function ControlRoomPage({
                             className="min-h-9 w-36 rounded-xl border-2 border-ink/15 bg-white px-3 py-1 text-xs font-semibold text-ink outline-none focus:border-grape"
                           />
                           <Button type="submit" name="override" value="FORCE_ON" tone="mint" className="min-h-9 px-3 py-1 text-xs">
-                             ON
+                            ✅ ON
                           </Button>
                           <Button type="submit" name="override" value="FORCE_OFF" tone="bubblegum" className="min-h-9 px-3 py-1 text-xs">
-                             OFF
+                            ⛔ OFF
                           </Button>
                           {student.override !== "NONE" && (
                             <Button type="submit" name="override" value="NONE" tone="sky" className="min-h-9 px-3 py-1 text-xs">
@@ -627,7 +633,7 @@ export default async function ControlRoomPage({
       <section className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-black text-ink"> Suspension bay</h2>
+            <h2 className="text-2xl font-black text-ink">🛑 Suspension bay</h2>
             <p className="mt-1 text-sm font-semibold text-ink/60">
               Pausing an area is always reversible. Data stays safe; people are locked out until you restore them.
             </p>
@@ -655,7 +661,7 @@ export default async function ControlRoomPage({
         <div className="mt-5 space-y-4">
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5" open>
             <summary className="cursor-pointer text-lg font-black text-ink">
-               Regions ({data.totals.suspendedRegions} paused)
+              🌍 Regions ({data.totals.suspendedRegions} paused)
             </summary>
             <div className="mt-4">
               <Table>
@@ -673,7 +679,7 @@ export default async function ControlRoomPage({
                     return (
                       <tr key={region.id}>
                         <td className={tdClass}>
-                          <span className="font-black"> {region.name}</span>
+                          <span className="font-black">🌍 {region.name}</span>
                           <span className="ml-2 text-xs font-bold text-ink/40">{region.code}</span>
                           {region.suspendedReason && status === "SUSPENDED" && (
                             <p className="mt-1 text-xs font-semibold text-bubblegum">{region.suspendedReason}</p>
@@ -694,7 +700,7 @@ export default async function ControlRoomPage({
 
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5">
             <summary className="cursor-pointer text-lg font-black text-ink">
-               Districts ({data.totals.suspendedDistricts} paused)
+              🏙️ Districts ({data.totals.suspendedDistricts} paused)
             </summary>
             <div className="mt-4">
               {data.districts.length === 0 ? (
@@ -718,7 +724,7 @@ export default async function ControlRoomPage({
                     return (
                       <tr key={district.id}>
                         <td className={tdClass}>
-                          <span className="font-black"> {district.name}</span>
+                          <span className="font-black">🏙️ {district.name}</span>
                           {district.suspendedReason && status === "SUSPENDED" && (
                             <p className="mt-1 text-xs font-semibold text-bubblegum">{district.suspendedReason}</p>
                           )}
@@ -742,7 +748,7 @@ export default async function ControlRoomPage({
 
           <details className="rounded-3xl border-[3px] border-ink/10 bg-white p-5">
             <summary className="cursor-pointer text-lg font-black text-ink">
-               Schools ({data.totals.suspendedSchools} paused)
+              🏫 Schools ({data.totals.suspendedSchools} paused)
             </summary>
             <div className="mt-4">
               {data.schools.length === 0 ? (
@@ -766,7 +772,7 @@ export default async function ControlRoomPage({
                     return (
                       <tr key={school.id}>
                         <td className={tdClass}>
-                          <span className="font-black"> {school.name}</span>
+                          <span className="font-black">🏫 {school.name}</span>
                           <span className="ml-2 text-xs font-bold text-ink/40">{school.code}</span>
                           {school.suspendedReason && status === "SUSPENDED" && (
                             <p className="mt-1 text-xs font-semibold text-bubblegum">{school.suspendedReason}</p>
@@ -797,7 +803,7 @@ export default async function ControlRoomPage({
       <section id="invites" className="mt-8 scroll-mt-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-black text-ink"> Every invite link</h2>
+            <h2 className="text-2xl font-black text-ink">🔗 Every invite link</h2>
             <p className="mt-1 text-sm font-semibold text-ink/60">
               The whole invitation chain, newest first. Share a link only with the person it is meant for.
             </p>
@@ -809,7 +815,7 @@ export default async function ControlRoomPage({
 
         <div className="mt-4">
           {data.invites.length === 0 ? (
-            <EmptyState emoji="" message="No invites have been created yet." />
+            <EmptyState emoji="🔗" message="No invites have been created yet." />
           ) : (
             <Table>
               <thead>
@@ -832,7 +838,7 @@ export default async function ControlRoomPage({
                     <tr key={invite.id}>
                       <td className={tdClass}>
                         <span className="font-black">
-                          {INVITE_EMOJI[invite.role as InviteRole] ?? ""}{" "}
+                          {INVITE_EMOJI[invite.role as InviteRole] ?? "🔗"}{" "}
                           {INVITE_LABEL[invite.role as InviteRole] ?? invite.role}
                         </span>
                       </td>
@@ -864,7 +870,7 @@ export default async function ControlRoomPage({
       <section className="mt-8">
         <Card tint="white">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-black text-ink"> Recent command log</h2>
+            <h2 className="text-xl font-black text-ink">🧾 Recent command log</h2>
             <Link href="/audit" className="text-sm font-black text-grape hover:underline">
               Open the full audit log -
             </Link>

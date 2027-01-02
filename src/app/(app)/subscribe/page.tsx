@@ -62,7 +62,7 @@ export default async function SubscribePage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="📱"
         title="30-Day Student Pass"
         subtitle="Pay directly from your MTN, Telecel or AirtelTigo wallet. No card needed."
         action={
@@ -106,7 +106,7 @@ export default async function SubscribePage({
           {developerControlled ? (
             <div className="mt-5">
               <EmptyState
-                emoji=""
+                emoji="🔧"
                 message={
                   active
                     ? "Your Student Pass is managed by the developer. No payment is needed."
@@ -118,13 +118,13 @@ export default async function SubscribePage({
                   href={active ? "/learning/games" : "/dashboard"}
                   className="inline-block rounded-full bg-white px-4 py-2 text-sm font-black text-ink shadow-pop"
                 >
-                  {active ? " Enter the Arcade -" : "- Back to dashboard"}
+                  {active ? "🎮 Enter the Arcade -" : "- Back to dashboard"}
                 </Link>
               </div>
             </div>
           ) : options.length === 0 ? (
             <div className="mt-5">
-              <EmptyState emoji="" message="No mobile-money network is configured yet. Ask the administrator to add wallet credentials." />
+              <EmptyState emoji="📲" message="No mobile-money network is configured yet. Ask the administrator to add wallet credentials." />
             </div>
           ) : (
             <form action={startPayment} className="mt-5 grid gap-4">

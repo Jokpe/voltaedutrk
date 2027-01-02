@@ -17,13 +17,13 @@ export default async function MemoryGamePage() {
         - Back to the arcade
       </Link>
       <PageHeader
-        emoji=""
+        emoji="🧠"
         title="Maths Memory"
         subtitle={`Match 8 sums with their answers - up to ${GAME_LIMITS.MEMORY_MATHS.maxXp} XP`}
       />
       <MemoryGame cards={cards} />
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-         A memory game builds your Maths brain. Fewer moves = more XP!
+        🧠 A memory game builds your Maths brain. Fewer moves = more XP!
       </p>
     </>
   );

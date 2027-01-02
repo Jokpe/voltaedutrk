@@ -8,10 +8,10 @@ import { requireScope } from "@/lib/scope";
 export const dynamic = "force-dynamic";
 
 const LABEL: Record<AttendanceStatus, string> = {
-  PRESENT: " Present",
-  ABSENT: " Absent",
-  LATE: " Late",
-  EXCUSED: " Excused",
+  PRESENT: "✅ Present",
+  ABSENT: "❌ Absent",
+  LATE: "⏰ Late",
+  EXCUSED: "📝 Excused",
 };
 
 export default async function MyAttendancePage({
@@ -39,8 +39,8 @@ export default async function MyAttendancePage({
   if (!learners.length) {
     return (
       <>
-        <PageHeader emoji="" title="My attendance" subtitle="Daily register" action={<AreaBadge compact />} />
-        <Card><EmptyState emoji="" message="No learner is linked to this account yet." /></Card>
+        <PageHeader emoji="✅" title="My attendance" subtitle="Daily register" action={<AreaBadge compact />} />
+        <Card><EmptyState emoji="📭" message="No learner is linked to this account yet." /></Card>
       </>
     );
   }
@@ -65,31 +65,31 @@ export default async function MyAttendancePage({
 
   return (
     <>
-      <PageHeader emoji="" title="My attendance" subtitle={`${selected.name} - ${selected.class?.name ?? "No class"}`} action={<AreaBadge compact />} />
+      <PageHeader emoji="✅" title="My attendance" subtitle={`${selected.name} - ${selected.class?.name ?? "No class"}`} action={<AreaBadge compact />} />
 
       <div className="space-y-6">
         {learners.length > 1 && (
           <Card tint="sky">
             <form method="get" className="grid gap-3 sm:max-w-md">
-              <Field label="Learner " htmlFor="att-learner">
+              <Field label="Learner 🧒" htmlFor="att-learner">
                 <select id="att-learner" name="learnerId" defaultValue={selected.id} className={inputClass}>
                   {learners.map((learner) => <option key={learner.id} value={learner.id}>{learner.emoji} {learner.name}</option>)}
                 </select>
               </Field>
-              <Button type="submit" tone="grape"> Show register</Button>
+              <Button type="submit" tone="grape">🔎 Show register</Button>
             </form>
           </Card>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Object.values(AttendanceStatus).map((status, index) => (
-            <StatCard key={status} emoji={["", "", "", ""][index]} label={status} value={counts[status] ?? 0} index={index} />
+            <StatCard key={status} emoji={["✅", "❌", "⏰", "📝"][index]} label={status} value={counts[status] ?? 0} index={index} />
           ))}
         </div>
 
         <Card tint="mint">
           <p className="text-lg font-black text-ink">
-             Attendance rate: {rate === null ? "-" : `${rate}%`} across {total} school day{total === 1 ? "" : "s"}.
+            🌟 Attendance rate: {rate === null ? "-" : `${rate}%`} across {total} school day{total === 1 ? "" : "s"}.
           </p>
           <p className="mt-1 text-sm font-semibold text-ink/60">Only your own register is shown - never another learner&apos;s.</p>
         </Card>
@@ -98,7 +98,7 @@ export default async function MyAttendancePage({
           <thead><tr><th className={thClass}>Date</th><th className={thClass}>Status</th><th className={thClass}>Class</th><th className={thClass}>Note</th></tr></thead>
           <tbody>
             {records.length === 0 ? (
-              <tr><td className={tdClass} colSpan={4}><EmptyState emoji="" message="No attendance recorded yet." /></td></tr>
+              <tr><td className={tdClass} colSpan={4}><EmptyState emoji="📭" message="No attendance recorded yet." /></td></tr>
             ) : records.map((record) => (
               <tr key={record.id}>
                 <td className={tdClass}>{new Date(record.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</td>

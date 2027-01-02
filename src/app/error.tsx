@@ -22,7 +22,7 @@ export default function ErrorPage({
   return (
     <main className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-lg rounded-3xl border-4 border-ink bg-white p-8 text-center shadow-pop">
-        <div className="text-6xl" aria-hidden="true"></div>
+        <div className="text-6xl" aria-hidden="true">🧰</div>
         <h1 className="mt-4 text-3xl font-black text-ink">Something went wrong</h1>
         <p className="mt-3 text-sm font-bold leading-relaxed text-ink/65">
           Your work was not lost. Try again, or return to your dashboard and continue from there.

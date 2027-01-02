@@ -53,7 +53,7 @@ export function InviteGenerator({
 
   const mailto = result?.ok && result.email
     ? `mailto:${result.email}?subject=${encodeURIComponent(`Your JOKPE EDUTRK ${roleLabel} invite`)}&body=${encodeURIComponent(
-        `Hello!\n\nHere is your ${roleLabel} invite link. It expires in 7 days:\n${result.url}\n\nSee you soon! `
+        `Hello!\n\nHere is your ${roleLabel} invite link. It expires in 7 days:\n${result.url}\n\nSee you soon! 🌊`
       )}`
     : null;
 
@@ -74,7 +74,7 @@ export function InviteGenerator({
           <input id="invite-email" name="email" type="email" placeholder="name@jokpe-edu.gov.gh" className={inputClass} />
         </Field>
         <Field label="Short note (optional)" htmlFor="invite-message">
-          <input id="invite-message" name="message" maxLength={160} placeholder="e.g. Welcome to the team! " className={inputClass} />
+          <input id="invite-message" name="message" maxLength={160} placeholder="e.g. Welcome to the team! 🎉" className={inputClass} />
         </Field>
 
         {role === "TEACHER" && classes.length > 0 && (
@@ -93,32 +93,32 @@ export function InviteGenerator({
 
         <div className="sm:col-span-2">
           <Button type="submit" tone="grape" className="w-full text-lg" disabled={pending}>
-            {pending ? "Creating your link..." : ` Generate ${emoji} ${roleLabel} invite`}
+            {pending ? "Creating your link..." : `🔗 Generate ${emoji} ${roleLabel} invite`}
           </Button>
         </div>
       </form>
 
       {result && !result.ok && (
-        <div className="mt-4"><Alert kind="error"> {result.error}</Alert></div>
+        <div className="mt-4"><Alert kind="error">🚫 {result.error}</Alert></div>
       )}
 
       {result?.ok && (
         <div className="mt-5 rounded-blob border-[3px] border-mint bg-mint/15 p-5">
-          <p className="text-sm font-black text-ink"> Invite ready - expires in 7 days!</p>
+          <p className="text-sm font-black text-ink">✅ Invite ready - expires in 7 days!</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <code className="min-w-0 flex-1 break-all rounded-2xl border-2 border-ink/10 bg-white px-4 py-3 text-sm font-black text-grape">
               {result.url}
             </code>
             <Button type="button" tone="mint" onClick={copy}>
-              {copied ? " Copied!" : " Copy"}
+              {copied ? "✅ Copied!" : "📋 Copy"}
             </Button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm font-bold text-ink/70">
-            <span> Token: <strong className="text-ink">{result.token}</strong></span>
-            {result.email && <span> For: <strong className="text-ink">{result.email}</strong></span>}
+            <span>🔑 Token: <strong className="text-ink">{result.token}</strong></span>
+            {result.email && <span>📧 For: <strong className="text-ink">{result.email}</strong></span>}
             {mailto && (
               <a href={mailto} className="rounded-xl bg-white px-3 py-1.5 font-black text-grape underline decoration-2">
-                 Open email
+                ✉️ Open email
               </a>
             )}
           </div>

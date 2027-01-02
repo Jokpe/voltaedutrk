@@ -226,7 +226,7 @@ export async function requestTransfer(formData: FormData) {
   if (!student || student.role !== Role.STUDENT)
     throw new Error("That learner could not be found.");
   if (student.schoolId !== scope.schoolId)
-    throw new Error(" You can only transfer learners from your own school.");
+    throw new Error("🚫 You can only transfer learners from your own school.");
   if (!student.classId || !student.class)
     throw new Error("This learner has no current class. Add them to a class first.");
   if (student.schoolId === toSchoolId)
@@ -344,7 +344,7 @@ export async function decideTransfer(formData: FormData) {
   if (
     !canDecide(plan, transfer.currentStage, decidedApproverIds(transfer.approvals), actor)
   ) {
-    throw new Error(" It is not your turn to decide this transfer, or you have already signed it.");
+    throw new Error("🚫 It is not your turn to decide this transfer, or you have already signed it.");
   }
 
   const stage = plan[transfer.currentStage];

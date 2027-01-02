@@ -72,7 +72,7 @@ export function ResourceCard({
             {band.emoji} {band.label}
           </span>
         ) : (
-          <span className="rounded-full bg-mint/20 px-2.5 py-1"> All classes</span>
+          <span className="rounded-full bg-mint/20 px-2.5 py-1">🌍 All classes</span>
         )}
         {resource.subject && (
           <span className="rounded-full bg-sky/20 px-2.5 py-1">
@@ -80,11 +80,11 @@ export function ResourceCard({
           </span>
         )}
         {resource.class ? (
-          <span className="rounded-full bg-cream px-2.5 py-1"> {resource.class.name}</span>
+          <span className="rounded-full bg-cream px-2.5 py-1">🎒 {resource.class.name}</span>
         ) : resource.school ? (
-          <span className="rounded-full bg-cream px-2.5 py-1"> {resource.school.name}</span>
+          <span className="rounded-full bg-cream px-2.5 py-1">🏫 {resource.school.name}</span>
         ) : (
-          <span className="rounded-full bg-cream px-2.5 py-1"> National</span>
+          <span className="rounded-full bg-cream px-2.5 py-1">🇬🇭 National</span>
         )}
         {resource.sizeBytes ? (
           <span className="rounded-full bg-cream px-2.5 py-1">{formatBytes(resource.sizeBytes)}</span>
@@ -123,7 +123,7 @@ export function ResourceCard({
             download={isLocal(resource.url) ? resource.fileName ?? true : undefined}
             className="inline-flex min-h-10 items-center justify-center rounded-2xl border-2 border-ink/10 bg-sunshine px-4 py-2 text-sm font-black text-ink shadow-pop transition hover:-translate-y-0.5"
           >
-            v Download for offline
+            ⬇️ Download for offline
           </a>
           <a
             href={resource.url}
@@ -131,7 +131,7 @@ export function ResourceCard({
             rel="noreferrer"
             className="inline-flex min-h-10 items-center justify-center rounded-2xl border-2 border-ink/10 bg-white px-4 py-2 text-sm font-black text-grape transition hover:bg-cream"
           >
-             Open / preview
+            👀 Open / preview
           </a>
         </div>
       )}
@@ -144,11 +144,11 @@ export function ResourceCard({
             tone={liked ? "bubblegum" : "white"}
             className="min-h-10 px-3 py-2 text-sm"
           >
-            {liked ? "" : ""} {resource._count.likes}
+            {liked ? "❤️" : "🤍"} {resource._count.likes}
           </Button>
         </form>
         <span className="text-xs font-bold text-ink/45">
-           {resource._count.comments} - {resource.uploadedBy.emoji} {resource.uploadedBy.name}
+          💬 {resource._count.comments} - {resource.uploadedBy.emoji} {resource.uploadedBy.name}
         </span>
       </div>
 
@@ -176,7 +176,7 @@ export function ResourceCard({
             className="min-w-0 flex-1 rounded-xl border-2 border-ink/10 bg-white px-3 py-2 text-sm font-semibold text-ink outline-none focus:border-grape"
           />
           <Button type="submit" tone="sky" className="min-h-10 shrink-0 px-3 py-2 text-sm">
-             Send
+            💬 Send
           </Button>
         </form>
       </div>

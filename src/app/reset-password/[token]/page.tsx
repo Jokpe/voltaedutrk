@@ -64,7 +64,7 @@ export default async function ResetPasswordPage({
   if (!record) {
     return (
       <Problem
-        emoji=""
+        emoji="⌛"
         title="This link has expired"
         message="Reset links work once and only for 45 minutes. Ask for a fresh one - it only takes a moment."
       />
@@ -74,7 +74,7 @@ export default async function ResetPasswordPage({
   if (await getAreaSuspension(record.user.id)) {
     return (
       <Problem
-        emoji=""
+        emoji="⛔"
         title="This area is paused"
         message="Passwords cannot be reset while a region, district or school is paused. Contact your GES office and try again once the area is restored."
         action="Contact support"
@@ -92,14 +92,14 @@ export default async function ResetPasswordPage({
       <div className="mt-8 grid flex-1 items-start gap-7 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <Card tint="sky">
           <BrandLogo variant="tagline" className="mb-5 h-auto w-full max-w-[300px]" />
-          <span className="text-5xl animate-wiggle" aria-hidden></span>
+          <span className="text-5xl animate-wiggle" aria-hidden>🔐</span>
           <h1 className="mt-4 text-4xl font-black text-ink">Choose a new password</h1>
           <p className="mt-3 max-w-md text-base font-semibold leading-relaxed text-ink/70">
             This private link is only for you. When you save a new password, every other device
             signed in to this account is signed out.
           </p>
           <div className="mt-6 rounded-2xl border-2 border-ink/10 bg-white/70 px-4 py-3">
-            <p className="text-sm font-extrabold text-ink"> Make it memorable and private</p>
+            <p className="text-sm font-extrabold text-ink">💡 Make it memorable and private</p>
             <p className="mt-1 text-xs font-bold text-ink/60">
               Use 8+ characters with at least three of: lowercase, uppercase, number, symbol. Do not reuse a password
               from another website.
@@ -108,7 +108,7 @@ export default async function ResetPasswordPage({
         </Card>
 
         <Card tint="white">
-          <h2 className="text-2xl font-black text-ink"> New password</h2>
+          <h2 className="text-2xl font-black text-ink">🔑 New password</h2>
           <p className="mt-1 text-sm font-semibold text-ink/60">
             Type it twice so we know there are no typos.
           </p>

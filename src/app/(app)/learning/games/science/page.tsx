@@ -15,13 +15,13 @@ export default async function ScienceGamePage() {
         - Back to the arcade
       </Link>
       <PageHeader
-        emoji=""
+        emoji="🔬"
         title="Science Trivia"
         subtitle={`Five curious questions - up to ${GAME_LIMITS.SCIENCE_TRIVIA.maxXp} XP`}
       />
       <ChoiceGame game="SCIENCE_TRIVIA" questions={scienceQuestions()} accent="grape" />
       <p className="mt-4 text-center text-xs font-semibold text-ink/50">
-         Look around you - science is everywhere in the Volta Region!
+        🔬 Look around you - science is everywhere in the Volta Region!
       </p>
     </>
   );

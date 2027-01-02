@@ -1,4 +1,4 @@
-# JOKPE EDUTRK - School Management Platform 
+# JOKPE EDUTRK - School Management Platform 🇬🇭
 
 A colourful, child-friendly school management platform shaped around the **Ghana Education Service** structure. Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma**, **PostgreSQL** and **NextAuth** (credentials + bcrypt).
 
@@ -9,14 +9,14 @@ A colourful, child-friendly school management platform shaped around the **Ghana
 ## The chain of command
 
 ```
-Developer / Super Admin     everything
-+- Region Admin             all Districts in their Region
-   +- District Admin        all Circuits in their District
-      +- Circuit Admin      all Schools in their Circuit
-         +- School Admin    Teachers, Students, Classes in their School
-            +- Teacher      Scores, Attendance, Assignments
-               +- Student   Results, Resources, Games
-                  +- Parent   Views their child's progress
+Developer / Super Admin  👑   everything
++- Region Admin          🌍   all Districts in their Region
+   +- District Admin     🏙️   all Circuits in their District
+      +- Circuit Admin   🧭   all Schools in their Circuit
+         +- School Admin 🏫   Teachers, Students, Classes in their School
+            +- Teacher   👩‍🏫   Scores, Attendance, Assignments
+               +- Student 🧒  Results, Resources, Games
+                  +- Parent 👨‍👩‍👧  Views their child's progress
 ```
 
 **Golden rule:** a user can only see and manage data **below** them. A Region Admin can never see another Region; a School Admin can never see another School. This is enforced in three places:
@@ -48,11 +48,11 @@ npm run test:rbac   # 72 RBAC + 17 school-rule + 29 transfer + 12 invite + 18 we
 One link grows the GES family tree. Each admin can only invite the role **directly below** them:
 
 ```
-Developer   --invite-->  Region Admin   -->  District Admin 
-      -->  Circuit Admin   -->  School Admin   -->  Teacher 
+Developer 👑  --invite-->  Region Admin 🌍  -->  District Admin 🏙️
+      -->  Circuit Admin 🧭  -->  School Admin 🏫  -->  Teacher 👩‍🏫
 ```
 
-- **Generate:** the dashboard shows a ` Invite ...` button; `/invites` lets the admin choose which district / circuit / school to hand over, optionally type an email and a note, and produces a unique 6-character link like `/join/district/HOH9DC` with a Copy button and ready-to-send `mailto:`.
+- **Generate:** the dashboard shows a `🔗 Invite ...` button; `/invites` lets the admin choose which district / circuit / school to hand over, optionally type an email and a note, and produces a unique 6-character link like `/join/district/HOH9DC` with a Copy button and ready-to-send `mailto:`.
 - **Register:** `/join/[role]/[token]` is public (middleware allows it). The token proves authority: the account is created with that role and the inviter's geo scope automatically, then the user is signed straight into the dashboard. Email-specific links only accept that address.
 - **Expiry + control:** links last 7 days, can be deactivated by their creator (or a developer), and display **Pending / Accepted / Expired / Deactivated** - expiry is derived from the timestamp, so old links change status on their own.
 - **Family tree:** `/invites` renders a nested "who invited who" tree, counts by status, a full link table, and the admin's own invite line. Only invites created inside the viewer's area are visible.
@@ -65,7 +65,7 @@ The link base URL comes from `NEXT_PUBLIC_APP_URL` (see `.env.example`) - set it
 Forgotten passwords use **one-time links**, never a password sent by email or typed by an admin.
 
 - **Self-service:** `/forgot-password` emails a reset link. Add a `RESEND_API_KEY` (or point `EMAIL_WEBHOOK_URL` at any HTTPS email bridge) and set `MAIL_FROM`. The response is identical for real and unknown addresses, so the form cannot be used to discover who has an account.
-- **Admin-assisted:** on **People**, a manager sees a  button next to everyone below them. It generates the same one-time link for the admin to hand over privately. The admin never sees or chooses the final password. This works even when the school has no email.
+- **Admin-assisted:** on **People**, a manager sees a 🔑 button next to everyone below them. It generates the same one-time link for the admin to hand over privately. The admin never sees or chooses the final password. This works even when the school has no email.
 - **Safety:** tokens are 256-bit random values; only their SHA-256 hash is stored. A link is single-use and expires after **45 minutes**. Creating a new link cancels older unused links for that person. Requests are rate-limited per email, per IP and per link. Every request, link and completed reset is written to the audit log.
 - **Sessions:** a completed reset increments `User.sessionVersion`, so every older browser/device is signed out immediately (no waiting for the 12-hour JWT to expire).
 - **Lockout recovery:** `npm run admin:reset -- --email super@jokpe-edu.gov.gh` prints a one-time link on the server console. It never prints or sets a password.
@@ -100,7 +100,7 @@ A learner can move to another school in the same circuit, another circuit or dis
 
 **Teacher** (`/teaching`):
 
-- **One-click attendance** - tap // per learner, or "Mark all present" for the whole class in one click.
+- **One-click attendance** - tap ✅/❌/⏰ per learner, or "Mark all present" for the whole class in one click.
 - **Scores** - enter **Classwork (30%)** and **Exam (70%)**; the total is previewed live and recalculated on the server. Both marks are required.
 - **Report cards** - a real downloadable PDF (`jspdf`) with subject breakdown, average and attendance summary, from `/learning/results`.
 - **Assignments** - post work, grade submissions, and see class performance charts at `/teaching/performance`.
@@ -135,19 +135,19 @@ The **Developer / Super Admin** can publish learning resources to **every school
 
 | What the Developer can publish | Details |
 | --- | --- |
-|  Audio | MP3 / WAV / OGG / M4A, up to 25 MB |
-|  Video | MP4 / WEBM / MOV, up to 120 MB |
-|  PDF | Worksheets and notes, up to 25 MB |
-|  Photo | PNG / JPG / WEBP / GIF, up to 10 MB |
-|  Quiz | No-code builder with up to 20 multiple-choice questions |
-|  Link | A safe external `https://` resource |
+| 🎧 Audio | MP3 / WAV / OGG / M4A, up to 25 MB |
+| 🎬 Video | MP4 / WEBM / MOV, up to 120 MB |
+| 📄 PDF | Worksheets and notes, up to 25 MB |
+| 🖼️ Photo | PNG / JPG / WEBP / GIF, up to 10 MB |
+| 🧠 Quiz | No-code builder with up to 20 multiple-choice questions |
+| 🔗 Link | A safe external `https://` resource |
 
 - **Global by design:** developer resources have no `schoolId` and no `classId`, so every school receives them immediately. They are visible to signed-in learners only.
 - **Categorised by:** **Class band** (KG, Primary, JHS, SHS - or all classes), **Subject** (English, Maths, Science, etc.) and **Type** (audio, video, PDF, photo, quiz, link).
 - **Student phone experience:** `/learning/resources` opens as **New Resources For You**, defaulting to the learner's own class band (KG / Primary / JHS / SHS). Parents see their children's bands. Teachers and admins can browse everything.
 - **Search & filter:** text search, type, class band and subject filters run on the server.
 - **Download for offline:** uploaded files are served from `public/uploads/resources` with a download button, so they can be saved for later. Quizzes play instantly in the page.
-- **Likes & comments:** each learner can tap  once per resource and leave a friendly comment; counts and the latest comments appear on the card.
+- **Likes & comments:** each learner can tap ❤️ once per resource and leave a friendly comment; counts and the latest comments appear on the card.
 - **Quiz builder:** `/manage/resources/quiz` lets the Developer add/remove questions, type four options per question and mark the correct answer. Learners see their score immediately and can try again.
 - **Safety:** only the Developer can open `/manage/resources`; every like/comment re-checks the resource's school/class tenancy. Comments and learner names are only visible to signed-in users.
 - **Seed demo:** a phonics audio, water-cycle video, English PDF, photo, maths link and a Fractions quiz are seeded so the feed is alive on first login.
@@ -158,13 +158,13 @@ A bright, game-like learner space at `/learning/games`, built for a cheap Androi
 
 | Game | How it plays | XP |
 | --- | --- | --- |
-|  **Daily Quiz** | 5 shared questions each day, with a perfect-score bonus | up to 60 |
-|  **Maths Memory** | Flip 16 cards to pair 8 sums with their answers | up to 70 |
-|  **Spelling Bee** | Read the clue and tap letters to build 5 words | up to 70 |
-|  **Science Trivia** | 5 questions about plants, animals, water and the body | up to 60 |
+| ☀️ **Daily Quiz** | 5 shared questions each day, with a perfect-score bonus | up to 60 |
+| 🧠 **Maths Memory** | Flip 16 cards to pair 8 sums with their answers | up to 70 |
+| 🐝 **Spelling Bee** | Read the clue and tap letters to build 5 words | up to 70 |
+| 🔬 **Science Trivia** | 5 questions about plants, animals, water and the body | up to 60 |
 
 - **XP, levels and badges:** every finished round awards XP, levels run from *Little Sprout* to *Mega Star*, and 9 badges reward perfect rounds, streaks and milestones.
-- **Avatars:** 9 buddies unlock with XP, from  at 0 XP to  at 1200 XP. A learner can switch to any buddy they have unlocked.
+- **Avatars:** 9 buddies unlock with XP, from 🐣 at 0 XP to 🐲 at 1200 XP. A learner can switch to any buddy they have unlocked.
 - **Leaderboards:** a top-XP board and a daily-quiz board. A learner sees only their own class; parents see their children's classes; staff see their own area. Names are shortened to first name + surname initial.
 - **Daily rule:** a Daily Quiz can only be scored once per calendar day, and the server recomputes XP from the shared game rules, so a forged browser score cannot award more than the game maximum.
 - **Fast on cheap phones:** all question banks are bundled with the app (no image/audio downloads), the games are small client components, and animations are short Framer Motion transitions that respect reduced data use. The only network call is the final score submission.
@@ -174,7 +174,7 @@ A bright, game-like learner space at `/learning/games`, built for a cheap Androi
 
 ### PROMPT 7 - The Nuclear Control Room (implemented)
 
-The Developer / Super Admin has a dedicated national console at `/manage/control` ( in the sidebar). It is a dark, glowing "reactor" view that is deliberately different from the friendly school pages, and it is fully responsive.
+The Developer / Super Admin has a dedicated national console at `/manage/control` (☢️ in the sidebar). It is a dark, glowing "reactor" view that is deliberately different from the friendly school pages, and it is fully responsive.
 
 - **Real-time numbers:** Regions, Districts, Circuits, Schools, Teachers and Students appear as big glowing tiles, plus people, active-today, invites, announcements and paused areas. Two charts show the GES family-tree scale and a 30-day region activity ranking; the window refreshes itself every 60 seconds.
 - **Most active Region:** an explainable activity index weights recent logins (5), arcade rounds (2), updated marks (4) and attendance entries (1). The winner card explains why it won, and every ranked region shows its share of the leader's score.

@@ -15,5 +15,5 @@ export function requireAtMost(scope: Scope, maxLevel: number): void {
 
 /** Throws inside server actions instead of redirecting. */
 export function assertRoles(scope: Scope, allowed: Role[]): void {
-  if (!allowed.includes(scope.role)) throw new Error(" You are not allowed to do that.");
+  if (!allowed.includes(scope.role)) throw new Error("🚫 You are not allowed to do that.");
 }

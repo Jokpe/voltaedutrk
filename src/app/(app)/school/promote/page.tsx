@@ -38,41 +38,41 @@ export default async function PromotePage({
   return (
     <>
       <PageHeader
-        emoji=""
+        emoji="🎓"
         title="Promote learners"
         subtitle="Move a class up one level - KG 1 - KG 2 - Basic - JHS - SHS."
         action={<AreaBadge compact />}
       />
 
       {classes.length === 0 ? (
-        <Card><EmptyState emoji="" message="Create classes first, then promote learners between them." /></Card>
+        <Card><EmptyState emoji="🎒" message="Create classes first, then promote learners between them." /></Card>
       ) : (
         <>
           <Card tint="sunshine">
             <form method="get" className="grid gap-3 sm:max-w-md">
-              <Field label="Starting class " htmlFor="promote-from">
+              <Field label="Starting class 🏫" htmlFor="promote-from">
                 <select id="promote-from" name="classId" defaultValue={from.id} className={inputClass}>
                   {classes.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
                 </select>
               </Field>
-              <Button type="submit" tone="grape"> Show learners</Button>
+              <Button type="submit" tone="grape">🔎 Show learners</Button>
             </form>
             <p className="mt-3 text-sm font-bold text-ink/60">
-              Next level after <strong>{from.level}</strong>: {nextLevel(from.level) ?? "graduation "}
+              Next level after <strong>{from.level}</strong>: {nextLevel(from.level) ?? "graduation 🎓"}
             </p>
           </Card>
 
           {targets.length === 0 ? (
-            <div className="mt-6"><Alert kind="info"> This class is at the end of the ladder or the next class has not been created yet. Create the next level in Classes.</Alert></div>
+            <div className="mt-6"><Alert kind="info">🎓 This class is at the end of the ladder or the next class has not been created yet. Create the next level in Classes.</Alert></div>
           ) : students.length === 0 ? (
-            <div className="mt-6"><Card><EmptyState emoji="" message="There are no learners in this class yet." /></Card></div>
+            <div className="mt-6"><Card><EmptyState emoji="🧒" message="There are no learners in this class yet." /></Card></div>
           ) : (
             <Card tint="mint" className="mt-6">
-              <h2 className="text-xl font-black text-ink"> Promote from {from.name}</h2>
+              <h2 className="text-xl font-black text-ink">🎓 Promote from {from.name}</h2>
               <form action={promoteStudents} className="mt-5">
                 <input type="hidden" name="classId" value={from.id} />
                 <input type="hidden" name="year" value={new Date().getUTCFullYear()} />
-                <Field label="Promote them to " htmlFor="promote-target">
+                <Field label="Promote them to 🎒" htmlFor="promote-target">
                   <select id="promote-target" name="targetClassId" required className={inputClass}>
                     <option value="">Choose the next class...</option>
                     {targets.map((item) => <option key={item.id} value={item.id}>{classLabel(item.name, item.level)}</option>)}
@@ -95,7 +95,7 @@ export default async function PromotePage({
                   </table>
                 </div>
                 <div className="mt-5">
-                  <Button type="submit" tone="grape" className="w-full text-lg"> Promote selected learners</Button>
+                  <Button type="submit" tone="grape" className="w-full text-lg">🎓 Promote selected learners</Button>
                 </div>
               </form>
               <p className="mt-4 text-xs font-bold text-ink/50">Tick the learners who passed; their old enrolment is closed and a new one is opened automatically.</p>

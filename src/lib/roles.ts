@@ -24,14 +24,14 @@ export const ROLE_LABEL: Record<Role, string> = {
 };
 
 export const ROLE_EMOJI: Record<Role, string> = {
-  SUPER_ADMIN: "",
-  REGION_ADMIN: "",
-  DISTRICT_ADMIN: "",
-  CIRCUIT_ADMIN: "",
-  SCHOOL_ADMIN: "",
-  TEACHER: "",
-  STUDENT: "",
-  PARENT: "",
+  SUPER_ADMIN: "👑",
+  REGION_ADMIN: "🌍",
+  DISTRICT_ADMIN: "🏙️",
+  CIRCUIT_ADMIN: "🧭",
+  SCHOOL_ADMIN: "🏫",
+  TEACHER: "👩‍🏫",
+  STUDENT: "🧒",
+  PARENT: "👨‍👩‍👧",
 };
 
 export const ROLE_COLOR: Record<Role, string> = {

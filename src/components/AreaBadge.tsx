@@ -9,7 +9,7 @@ export async function AreaBadge({ compact = false }: { compact?: boolean }) {
   if (chain.length === 0) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-grape/10 px-3 py-1.5 text-xs font-black text-grape">
-         National
+        🌐 National
       </span>
     );
   }
@@ -48,7 +48,7 @@ export async function AreaFooter() {
       href="/profile"
       className="block truncate rounded-xl bg-cream px-3 py-2 text-center text-xs font-extrabold text-ink/70 hover:bg-sunshine/25"
     >
-       Your area: {label}
+      📍 Your area: {label}
     </Link>
   );
 }

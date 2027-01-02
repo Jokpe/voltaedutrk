@@ -95,7 +95,7 @@ async function main() {
     await login();
     assert.equal((await session()).user, undefined, "Suspended users cannot sign in again.");
 
-    console.log(" Suspension: an existing session is blocked, /suspended explains why, and login is refused.");
+    console.log("✅ Suspension: an existing session is blocked, /suspended explains why, and login is refused.");
   } finally {
     await prisma.region.update({
       where: { id: region.id },
@@ -109,12 +109,12 @@ async function main() {
     headers: { cookie: cookieHeader() },
   });
   assert.equal(after.status, 200, "Restoring the region lets the admin back in.");
-  console.log(" Restoration: the region admin can use the platform again.");
+  console.log("✅ Restoration: the region admin can use the platform again.");
 }
 
 main()
   .catch((error) => {
-    console.error(" Suspension check failed:", error);
+    console.error("❌ Suspension check failed:", error);
     process.exitCode = 1;
   })
   .finally(async () => {

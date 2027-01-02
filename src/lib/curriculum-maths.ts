@@ -79,7 +79,7 @@ function numbersQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
       const n = randInt(2, 5, random);
       const m = randInt(1, 5, random);
       return [
-        numericChoice(`Count the dots: ${"* ".repeat(n).trim()}`, n, random, "Count each dot one by one."),
+        numericChoice(`Count the dots: ${"● ".repeat(n).trim()}`, n, random, "Count each dot one by one."),
         numericChoice(`What number comes after ${m}?`, m + 1, random, "The next counting number is one more."),
         textChoice(`Which number is the smallest?`, "1", ["5", "3", "4"], "1 comes first when we count."),
         numericChoice(`How many fingers are on one hand?`, 5, random, "Each hand has 5 fingers."),
@@ -344,7 +344,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
     case "KG 2": {
       return [
         numericChoice(`How many sides does a rectangle have?`, 4, random, "Two long sides and two short sides."),
-        textChoice(`Which pattern comes next: red blue red blue red __`, "Blue", ["Red", "Yellow", "Green"], "The colours alternate red, blue."),
+        textChoice(`Which pattern comes next: 🔴 🔵 🔴 🔵 🔴 __`, "🔵", ["🔴", "🟡", "🟢"], "The colours alternate red, blue."),
         textChoice(`Which object is heavier?`, "A sack of rice", ["A feather", "A leaf", "A pencil"], "A full sack of rice has greater mass."),
         textChoice(`What tool measures length?`, "Ruler", ["Spoon", "Cup", "Plate"], "A ruler measures how long something is."),
         textChoice(`Morning comes __ night.`, "after", ["before", "during", "with"], "We wake up in the morning after the night."),
@@ -379,7 +379,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
         numericChoice(`Perimeter of that rectangle?`, 2 * (l + w), random, "Perimeter = 2 x (length + width)."),
         numericChoice(`How many tonnes is 2 000 kg?`, 2, random, "1 tonne = 1 000 kg."),
         textChoice(`How many litres in a jerrycan of 1 500 ml?`, "1.5 litres", ["15 litres", "0.15 litres", "150 litres"], "1 000 ml = 1 litre."),
-        textChoice(`Which angle is smaller than a right angle?`, "Acute angle", ["Obtuse angle", "Reflex angle", "Straight angle"], "An acute angle is less than 90 deg."),
+        textChoice(`Which angle is smaller than a right angle?`, "Acute angle", ["Obtuse angle", "Reflex angle", "Straight angle"], "An acute angle is less than 90 deg ."),
       ];
     }
     case "Basic 4": {
@@ -389,7 +389,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
         numericChoice(`Find the area of a rectangle ${l} m by ${w} m.`, l * w, random, "Area = length x width.", " m^2"),
         numericChoice(`A square has side ${w} cm. Perimeter?`, 4 * w, random, "4 equal sides: 4 x " + w + ".", " cm"),
         numericChoice(`Convert ${l} m to centimetres.`, l * 100, random, "1 m = 100 cm.", " cm"),
-        textChoice(`A right angle measures...`, "90 deg", ["45 deg", "180 deg", "360 deg"], "A right angle is a quarter turn = 90 deg."),
+        textChoice(`A right angle measures...`, "90 deg ", ["45 deg ", "180 deg ", "360 deg "], "A right angle is a quarter turn = 90 deg ."),
         textChoice(`Which graph best shows favourite fruits in a class?`, "Bar chart", ["Line graph", "Pie chart", "Map"], "Bar charts compare categories easily."),
       ];
     }
@@ -398,7 +398,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
       const h = randInt(3, 8, random);
       return [
         numericChoice(`Area of a triangle with base ${b} cm and height ${h} cm?`, (b * h) / 2, random, "Area = 1/2 x base x height.", " cm^2"),
-        numericChoice(`Angles in a triangle add up to...`, 180, random, "The interior angles total 180 deg.", " deg"),
+        numericChoice(`Angles in a triangle add up to...`, 180, random, "The interior angles total 180 deg .", " deg "),
         numericChoice(`Perimeter of a circle with radius 7 cm (pi = 22/7)?`, 44, random, "C = 2pir = 2 x 22/7 x 7 = 44 cm.", " cm"),
         textChoice(`Which solid has a curved surface and a flat circular base?`, "Cylinder", ["Cube", "Cuboid", "Pyramid"], "A cylinder has two circular ends and a curved side."),
         numericChoice(`Convert 2.5 hours to minutes.`, 150, random, "2.5 x 60 = 150 minutes."),
@@ -410,7 +410,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
       const h = randInt(2, 5, random);
       return [
         numericChoice(`Volume of a cuboid ${l} cm x ${w} cm x ${h} cm?`, l * w * h, random, "Volume = length x width x height.", " cm^3"),
-        numericChoice(`Sum of angles in a quadrilateral?`, 360, random, "Any quadrilateral's angles total 360 deg.", " deg"),
+        numericChoice(`Sum of angles in a quadrilateral?`, 360, random, "Any quadrilateral's angles total 360 deg .", " deg "),
         numericChoice(`Area of a parallelogram with base ${l} cm and height ${h} cm?`, l * h, random, "Area = base x perpendicular height.", " cm^2"),
         textChoice(`Which triangle has all three sides equal?`, "Equilateral", ["Isosceles", "Scalene", "Right-angled"], "Equilateral means all sides equal."),
         numericChoice(`Find the mean of ${l}, ${l + 2}, ${l + 4} and ${l + 6}.`, l + 3, random, "Add the four numbers and divide by 4."),
@@ -419,8 +419,8 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
     case "JHS 1": {
       const l = randInt(6, 12, random);
       return [
-        numericChoice(`Angles on a straight line add up to...`, 180, random, "A straight angle is 180 deg.", " deg"),
-        numericChoice(`An isosceles triangle has two equal angles of 60 deg. Third angle?`, 60, random, "180 - 60 - 60 = 60 deg.", " deg"),
+        numericChoice(`Angles on a straight line add up to...`, 180, random, "A straight angle is 180 deg .", " deg "),
+        numericChoice(`An isosceles triangle has two equal angles of 60 deg . Third angle?`, 60, random, "180 - 60 - 60 = 60 deg .", " deg "),
         numericChoice(`Area of a trapezium with parallel sides ${l} cm and ${l + 4} cm, height 6 cm?`, 3 * (2 * l + 4), random, "Area = 1/2(a + b)h.", " cm^2"),
         textChoice(`Which triangle satisfies a^2 + b^2 = c^2?`, "Right-angled triangle", ["Equilateral triangle", "Obtuse triangle", "Isosceles triangle"], "Pythagoras' theorem applies to right-angled triangles."),
         numericChoice(`Convert 3.5 km to metres.`, 3500, random, "1 km = 1 000 m.", " m"),
@@ -430,8 +430,8 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
       const triple = pickOne([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]] as const, random);
       return [
         numericChoice(`A right triangle has legs ${triple[0]} cm and ${triple[1]} cm. Hypotenuse?`, triple[2], random, "Use c^2 = a^2 + b^2.", " cm"),
-        numericChoice(`Sum of interior angles of a pentagon (5 sides)?`, 540, random, "(n - 2) x 180 = 3 x 180 = 540 deg.", " deg"),
-        numericChoice(`Angle at the centre of a circle is 120 deg. Angle at circumference?`, 60, random, "Angle at centre = 2 x angle at circumference.", " deg"),
+        numericChoice(`Sum of interior angles of a pentagon (5 sides)?`, 540, random, "(n - 2) x 180 = 3 x 180 = 540 deg .", " deg "),
+        numericChoice(`Angle at the centre of a circle is 120 deg . Angle at circumference?`, 60, random, "Angle at centre = 2 x angle at circumference.", " deg "),
         numericChoice(`Circumference of a circle of radius 7 cm (pi = 22/7)?`, 44, random, "C = 2pir = 2 x 22/7 x 7 = 44 cm.", " cm"),
         textChoice(`Which transformation flips a shape over a line?`, "Reflection", ["Translation", "Rotation", "Enlargement"], "A reflection produces a mirror image."),
       ];
@@ -440,7 +440,7 @@ function shapesQuestions(level: BasicLevel, random: RandomFn): QuizSeed[] {
       const a = randInt(3, 8, random);
       return [
         numericChoice(`In a right triangle, hypotenuse is ${a * 5} cm and one leg is ${a * 3} cm. Other leg?`, a * 4, random, "3-4-5 Pythagorean triple scaled by " + a + ".", " cm"),
-        numericChoice(`Find the bearing measured clockwise from North to East.`, 90, random, "East is a quarter turn clockwise from North.", " deg"),
+        numericChoice(`Find the bearing measured clockwise from North to East.`, 90, random, "East is a quarter turn clockwise from North.", " deg "),
         numericChoice(`Volume of a cylinder radius 7 cm, height ${a} cm (pi = 22/7)?`, 154 * a, random, "V = pir^2h = 22/7 x 49 x " + a + ".", " cm^3"),
         numericChoice(`Mean of 5, 7, 9, 11 and ${a + 10} is 9. Find ${a + 10}.`, a + 10, random, "Total must be 45; 45 - 32 = 13 only when a = 3."),
         textChoice(`Which graph shows change over time best?`, "Line graph", ["Pictograph", "Bar chart", "Tally table"], "A line graph shows trends across time."),

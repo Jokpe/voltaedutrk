@@ -139,7 +139,7 @@ export function ReportCardPdf({ report }: { report: ReportData }) {
 
   return (
     <Button type="button" tone="grape" onClick={download}>
-       Download report card PDF
+      📄 Download report card PDF
     </Button>
   );
 }

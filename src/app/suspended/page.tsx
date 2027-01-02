@@ -30,7 +30,7 @@ export default async function SuspendedPage() {
           <BrandLogo variant="print" className="h-14 w-auto" />
         </div>
         <div className="text-7xl" aria-hidden>
-          
+          ⛔
         </div>
         <p className="mt-4 text-xs font-black uppercase tracking-[0.22em] text-bubblegum">
           Access paused - {AREA_STATUS_LABEL[suspension.pending ? "PENDING" : "SUSPENDED"]}
@@ -62,7 +62,7 @@ export default async function SuspendedPage() {
             href="mailto:support@jokpe-edu.gov.gh"
             className="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-white/15 bg-white/10 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-white/20"
           >
-             Contact support
+            ✉️ Contact support
           </a>
           <SignOutButton label="Log out" />
         </div>

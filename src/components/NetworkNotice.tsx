@@ -39,7 +39,7 @@ export function NetworkNotice() {
       role="alert"
       className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border-4 border-ink bg-bubblegum px-4 py-3 text-sm font-extrabold text-white shadow-pop"
     >
-      <span> Connection interrupted - your last click may not have saved. Check your network and retry.</span>
+      <span>📶 Connection interrupted - your last click may not have saved. Check your network and retry.</span>
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -57,7 +57,7 @@ export function NetworkNotice() {
           aria-label="Dismiss network notice"
           className="rounded-xl border-2 border-white/50 px-2.5 py-1.5 text-xs font-black text-white"
         >
-          
+          ✕
         </button>
       </div>
     </div>
